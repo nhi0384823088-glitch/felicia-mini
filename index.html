@@ -446,6 +446,7 @@ button,.tabs a{border-radius:0;box-shadow:2px 3px 0 rgba(0,0,0,.2);background:va
 button:active{box-shadow:1px 1px 0 rgba(0,0,0,.2)}
 input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{border-radius:0;box-shadow:2px 3px 0 rgba(0,0,0,.2)}
 .tabs a{background:var(--paper)}
+#earBar{position:fixed;z-index:999;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;background:#fbe27a;color:#2a2622;padding:8px 14px;font-size:16px;line-height:1.3}
 [hidden]{display:none!important}
 .drbar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #chatScroll .tools button{background:#fff}
@@ -1339,7 +1340,7 @@ const Brain=(()=>{
 })();
 /* The browser's own speech recognition, in the shape the app's microphone code expects.
    It listens only on the learner's turn: a phone cannot record and speak well at the same time. */
-const Ear=(()=>{
+const WebEar=(()=>{
   const R=self.SpeechRecognition||self.webkitSpeechRecognition;
   if(!R||navigator.standalone===true) return null; // from the Home Screen iOS starts it but never hears anything
   const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
@@ -1386,6 +1387,54 @@ const Ear=(()=>{
     stop:()=>{ const was=want; want=false; const f=first; first=null; if(f) f.rej({code:'stopped'}); const fin=()=>{ if(was) emit('state',{state:'idle',reason:'stopped'}); };
       if(!rec){ fin(); return Promise.resolve(); } const r=rec; return new Promise(res=>{ const t=setTimeout(res,1200); ended.push(()=>{ clearTimeout(t); res(); }); try{ r.stop(); }catch{ res(); } }).then(fin); },
     cut:()=>{ if(!rec) return; if(ios) rec.deaf(); else rec.kill(); }};
+})();
+/* On an iPhone, Safari often opens its own recognition and hears nothing. There the page records the voice itself
+   and nghe/nghe.js writes it down on the phone. Same shape as WebEar. */
+const Ear=(()=>{
+  const phone=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+  const home=/\.github\.io$|^localhost$/.test(location.hostname), AC=self.AudioContext||self.webkitAudioContext;
+  if(!phone||!home||!AC||!navigator.mediaDevices||!self.DecompressionStream) return WebEar;
+  const on={partial:[],final:[],state:[]}, emit=(k,v)=>on[k].slice().forEach(f=>f(v)), sub=k=>f=>{ on[k].push(f); return ()=>on[k].splice(on[k].indexOf(f),1); };
+  let want=false, run=0, stream=null, ctx=null, node=null, w=null, ready=false, p=0, gen=0, feeding=false, t0=0, peak=0, flushed=null, log='';
+  const hold=()=>!!call&&(call.st!=='listen'||Date.now()-(call.spokeEnd||0)<250);
+  const bar=document.createElement('div'); bar.id='earBar'; bar.hidden=true; bar.setAttribute('role','status'); document.body.append(bar);
+  const show=()=>{ bar.hidden=!want||ready; bar.textContent=p<1?'Đang tải bộ nghe, chỉ lần đầu thôi: '+Math.floor(p*100)+'%':'Đang mở bộ nghe…'; };
+  function reset(){ gen++; if(ready) w.postMessage({k:'reset',gen}); }
+  function boot(){ if(w) return; p=0; ready=false; w=new Worker('nghe/nghe.js'); w.onerror=()=>gone('worker');
+    w.onmessage=e=>{ const m=e.data;
+      if(m.k==='load'){ p=m.p; show(); } else if(m.k==='ready'){ ready=true; reset(); show(); }
+      else if(m.k==='fail') gone(m.why);
+      else if(m.k==='flushed'){ if(flushed) flushed(); }
+      else if(m.gen!==gen) return; // said before the turn ended
+      else if(m.k==='text'){ emit('state',{state:'quiet'}); if(m.text) emit('final',{text:m.text+' '}); }
+      else emit('state',{state:m.k}); }; }
+  function gone(why){ log=why; if(w) w.terminate(); w=null; ready=false; if(flushed) flushed(); if(want) quit('deaf'); }
+  function close(){ if(node){ node.onaudioprocess=null; try{ node.disconnect(); }catch{} } if(stream) stream.getTracks().forEach(t=>{ t.onended=null; t.stop(); }); if(ctx) ctx.close().catch(()=>{}); node=stream=ctx=null; feeding=false; show(); }
+  function quit(reason){ want=false; run++; close(); emit('state',{state:'idle',reason}); }
+  async function start(){
+    if(want){ want=false; close(); } want=true; const me=++run; feeding=false; show(); boot();
+    try{
+      ctx=new AC(); const c=ctx; c.resume().catch(()=>{});
+      const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});
+      if(me!==run){ s.getTracks().forEach(t=>t.stop()); throw {code:'stopped'}; }
+      stream=s; s.getTracks()[0].onended=()=>{ if(me===run) quit('upstream_error'); };
+      c.resume().catch(()=>{}); node=c.createScriptProcessor(4096,1,1); node.onaudioprocess=e=>{
+        const now=want&&ready&&!hold(); if(now&&!feeding){ reset(); t0=Date.now(); peak=0; } feeding=now; if(!now) return;
+        const x=new Float32Array(e.inputBuffer.getChannelData(0)); if(!peak) for(const v of x) if(v){ peak=1; break; }
+        if(!peak&&Date.now()-t0>6000){ log='im lang'; return quit('deaf'); }
+        w.postMessage({k:'sound',gen,rate:c.sampleRate,x},[x.buffer]); };
+      c.createMediaStreamSource(s).connect(node); node.connect(c.destination);
+      emit('state',{state:'listening'});
+    }catch(e){ if(me===run){ want=false; close(); } throw {code:e&&e.code==='stopped'?'stopped':e&&/NotAllowed|Security/.test(e.name)?'not_granted':'unavailable'}; }
+  }
+  async function stop(){
+    if(!want) return; want=false; run++; const was=feeding; close();
+    if(was&&ready) await new Promise(r=>{ const t=setTimeout(r,8000); flushed=()=>{ clearTimeout(t); r(); }; w.postMessage({k:'flush'}); }); flushed=null;
+    if(!want) emit('state',{state:'idle',reason:'stopped'});
+  }
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden&&want) quit('hidden'); });
+  setInterval(()=>{ if(want&&ctx&&ctx.state!=='running') ctx.resume().catch(()=>{}); },1000);
+  return {own:true,active:()=>want,ready:()=>ready,onPartial:sub('partial'),onFinal:sub('final'),onState:sub('state'),trace:()=>log,start,stop,cut:()=>reset()};
 })();
 let S={...DEF}, day=null, days={}, nb={mistakes:[],memory:[],vocab:[]}, sample=null, tts=null, dict=null, busy=false;
 
@@ -2520,7 +2569,7 @@ function callHeld(){ // words said while the page could not take them yet
   const h=call.held; call.held=''; if(h&&call.st==='listen'){ call.spokeEnd=0; callHear(h,true); } }
 function callUI(){
   $('call').classList.toggle('kb',call.mode==='kb'); $('callKb').hidden=call.mode!=='kb';
-  ['callMute','callLang'].forEach(i=>$(i).hidden=call.mode==='kb'); $('callMute').hidden=call.mode!=='free';
+  ['callMute','callLang'].forEach(i=>$(i).hidden=call.mode==='kb'); $('callMute').hidden=call.mode!=='free'; if(dict&&dict.own) $('callLang').hidden=true;
   $('callMode').hidden=true;
   $('callMode').textContent=call.mode==='free'?'Đổi sang giọng Claude (mỗi lượt chạm 1 cái)':'Đổi sang rảnh tay (giọng của máy)';
   $('callMute').setAttribute('aria-pressed',String(call.mute)); $('callMute').lastElementChild.textContent=call.mute?'Bật mic':'Tắt mic';
@@ -2570,7 +2619,7 @@ function callHear(text,fin){
     const w=norm(text).split(' ').filter(Boolean), said=' '+norm(call.said)+' '; if(!w.length||w.filter(x=>said.includes(' '+x+' ')).length>=w.length*.7){ call.part=''; clearTimeout(call.quiet); $('callYou').textContent=''; return; } }
   if(fin){ call.buf+=text; call.part=''; } else call.part=text;
   const all=(call.buf+' '+call.part).replace(/\s+/g,' ').trim(); $('callYou').textContent=all?'Bé: '+all:''; callDiag();
-  clearTimeout(call.quiet); if(all) call.quiet=setTimeout(()=>callSend(all),dict&&dict.ios?(call.part?7000:350):call.part?2000:1100);
+  clearTimeout(call.quiet); if(all) call.quiet=setTimeout(()=>callSend(all),dict&&dict.own?900:dict&&dict.ios?(call.part?7000:350):call.part?2000:1100);
 }
 function callSend(text){
   if(!call||busy||!text.trim()) return; clearTimeout(call.quiet);
@@ -2579,6 +2628,7 @@ function callSend(text){
   send(text);
 }
 function callMicState(state,reason){
+  if(state==='hearing'||state==='writing'||state==='quiet'){ if(call.st==='listen'){ if(state==='hearing') clearTimeout(call.quiet); else if(state==='quiet'&&call.buf) call.quiet=setTimeout(()=>callSend(call.buf),900); $('callSt').textContent={hearing:'Đang nghe bé nói…',writing:'Đang chép lại lời bé…',quiet:CST.listen}[state]; } return; }
   if(state==='listening'&&call.mode==='tap'){ callSet('listen'); return; }
   if(state==='idle'&&!call.starting&&reason&&reason!=='stopped') call.why=reason;
   callDiag(); if(state!=='idle'||call.starting) return;
