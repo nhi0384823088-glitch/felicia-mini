@@ -576,13 +576,20 @@ input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{bo
     <div class="profile"><span id="setAv"></span><div><h2>Hồ sơ của bé</h2><p class="note" id="setSub"></p></div></div>
     <p class="say" id="welcome" hidden>Chào bé! Điền vài dòng để hội mèo biết bé là ai, rồi bấm Lưu nha.</p>
     <form id="setForm" class="sets">
+      <div class="scard" style="--band:#cdbdea" id="gemCard"><h3>Tâm sự tự do</h3>
+        <div id="gemOff"><p class="note">Bật phần này thì nhân vật nghe bé kể rồi trả lời đúng chuyện đó, không theo bài nữa. Dùng AI của Google, gói miễn phí, không cần thẻ.</p>
+        <p class="note">1. Bấm <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">lấy khoá miễn phí</a>, đăng nhập Google rồi bấm Create API key. Đừng bật thanh toán (billing).<br>2. Chép khoá, dán vào ô dưới, bấm Bật.</p>
+        <input id="gemKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Dán khoá vào đây" aria-label="Khoá Google AI"><button type="button" id="gemGo" style="margin-top:10px">Bật</button></div>
+        <div id="gemOn" hidden><p class="note"><b>Đang bật.</b> Giờ bé gọi rồi kể gì cũng được. Muốn đổi tiếng thì cứ kêu: nói tiếng Việt đi, hoặc nói tiếng Anh đi.</p><button type="button" id="gemStop">Tắt và xoá khoá</button></div>
+        <p class="note" id="gemMsg" role="status"></p>
+        <p class="note">Khoá chỉ nằm trong máy này. Khi bật, giọng và chữ của bé trong lúc gọi, nhắn tin được gửi tới Google. Ở gói miễn phí Google có thể đọc, nghe và dùng để cải thiện sản phẩm. Đừng kể mật khẩu, địa chỉ hay chuyện quá riêng tư. Google yêu cầu từ 18 tuổi.</p></div>
       <div class="scard" style="--band:var(--pink)"><h3>Về bé</h3>
         <label for="sName">Tên của bé</label>
         <input id="sName" autocomplete="off" placeholder="Ví dụ: An">
         <label for="sInterests">Sở thích</label>
         <input id="sInterests" placeholder="Ví dụ: phim Hàn, trà sữa, mèo">
       </div>
-      <div class="scard" hidden><h3>Trình độ</h3>
+      <div class="scard" id="lvCard" hidden><h3>Trình độ</h3>
         <select id="sLevel" hidden>
           <option value="A1">Mới bắt đầu|Chưa nói được câu nào</option>
           <option value="A2">Câu ngắn|Còn sai ngữ pháp</option>
@@ -620,7 +627,7 @@ input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{bo
       </div>
       <button class="go" id="btnSave" style="position:static" hidden>Lưu và vào sảnh ▸</button>
     </form>
-    <div class="card"><b>Về bản Mini</b><p class="note" style="margin:8px 0 0">Bản này không dùng AI. Câu hỏi, câu dịch và từ điển được soạn sẵn, nên nhân vật chỉ hỏi theo bài và chỉ bắt các lỗi hay gặp. Sổ tay lưu trên máy này.</p><p class="note" style="margin:8px 0 0">Gọi thoại rảnh tay chỉ chạy khi mở trang bằng Safari hoặc Chrome và cho phép mic. Mở từ icon ngoài màn hình chính thì iPhone không cho nghe.</p></div>
+    <div class="card"><b>Về bản Mini</b><p class="note" style="margin:8px 0 0">Khi chưa bật Tâm sự tự do, bản này không dùng AI. Câu hỏi, câu dịch và từ điển được soạn sẵn, nên nhân vật chỉ hỏi theo bài và chỉ bắt các lỗi hay gặp. Sổ tay lưu trên máy này.</p><p class="note" style="margin:8px 0 0">Gọi thoại rảnh tay chỉ chạy khi mở trang bằng Safari hoặc Chrome và cho phép mic. Mở từ icon ngoài màn hình chính thì iPhone không cho nghe.</p></div>
     <details class="card"><summary><b>Không nghe tiếng?</b></summary>
       <p class="note" id="storeNote"></p>
       <p class="note" id="diag"></p>
@@ -1336,8 +1343,42 @@ const Brain=(()=>{
     const why=f?f.vi:far?'Câu này khác câu mẫu nhiều quá. Coi câu mẫu rồi nói lại nha.':[mi.length?'Còn thiếu '+q(mi):'',ex.length?'dư hoặc sai '+q(ex):''].filter(Boolean).join(', ')+(mi.length||ex.length?'.':'Đủ chữ rồi mà sai thứ tự.');
     return wait({ok:false,better:best[0],also:'',why_vi:why[0].toUpperCase()+why.slice(1),far});
   }
-  return {turn,onCall,hint,recap,read,mean,card,word,drill,grade,fix,isVi,NO,DICT,SENT,SETS,DR};
+  return {SAY,RULES,turn,onCall,hint,recap,read,mean,card,word,drill,grade,fix,isVi,NO,DICT,SENT,SETS,DR};
 })();
+/* Free conversation, only when the owner of this phone has added their own Google AI key.
+   The key stays in this browser. Without it, or when Google does not answer, the built-in lessons carry on. */
+const Gem=(()=>{
+  const K='felicia-mini:gkey', B='https://generativelanguage.googleapis.com/v1beta/models/', LIST=['gemini-flash-lite-latest','gemini-3.1-flash-lite','gemini-2.5-flash-lite','gemini-flash-latest'];
+  let key='', at=0, why=''; try{ key=localStorage.getItem(K)||''; }catch{}
+  const fail=(code,m)=>Object.assign(Error(m||code),{code});
+  async function one(model,k,prompt,quick,sound){
+    const c=new AbortController(), t=setTimeout(()=>c.abort(),20000);
+    try{
+      const r=await fetch(B+model+':generateContent',{method:'POST',signal:c.signal,referrerPolicy:'strict-origin-when-cross-origin',headers:{'content-type':'application/json','x-goog-api-key':k},
+        body:JSON.stringify({contents:[{role:'user',parts:[...(sound?[{inlineData:{mimeType:'audio/wav',data:sound}}]:[]),{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:sound?0:.9,...(quick?{thinkingConfig:/2\.5/.test(model)?{thinkingBudget:0}:{thinkingLevel:'low'}}:{})}})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok){ const m=(j.error&&j.error.message)||'', s=JSON.stringify(j.error||'');
+        if(r.status===400&&quick&&/think/i.test(m)) return one(model,k,prompt,false,sound);
+        throw fail(/API_KEY_INVALID|API key not valid|API key expired/i.test(s)?'key':r.status===404?'model':r.status===429?'limit':/location is not supported/i.test(m)?'place':r.status===401||r.status===403?'key':'busy',m); }
+      const x=j.candidates&&j.candidates[0], text=((x&&x.content&&x.content.parts)||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
+      const a=text.indexOf('{'), z=text.lastIndexOf('}'); if(a<0||z<a) throw fail('empty'); try{ return JSON.parse(text.slice(a,z+1)); }catch{ throw fail('empty'); }
+    }catch(e){ throw e.code&&typeof e.code==='string'?e:fail('net',e&&e.message); } finally{ clearTimeout(t); }
+  }
+  async function ask(k,prompt,sound){ // a model that is gone or used up for today: go on to the next one
+    let last; for(let i=0;i<LIST.length;i++){ const n=(at+i)%LIST.length; try{ const r=await one(LIST[n],k,prompt,true,sound); at=n; why=''; return r; }catch(e){ last=e; if(e.code==='key'||e.code==='place'||e.code==='net') break; } }
+    why=last.code; throw last; }
+  const WHY={key:'Khoá không đúng hoặc đã bị xoá.',limit:'Hôm nay hết lượt miễn phí rồi.',place:'Google chưa cho dùng ở nơi này.',net:'Không nối được tới Google.',busy:'Google đang bận.',model:'Google đã đổi mẫu AI, nhắn người làm app nha.',empty:'AI trả lời bị lỗi.'};
+  return {on:()=>!!key, why:()=>WHY[why]||'', json:p=>ask(key,p),
+    hear:async s=>String((await ask(key,'Write down exactly what this person says. They are Vietnamese and learning English: they may speak English, Vietnamese, or both mixed. Write each language in its own spelling. Keep their grammar mistakes; never correct, translate or answer. If there is no clear speech, use an empty text. Return only JSON: {"text":""}',s)).text||'').trim(),
+    async or(ai,own){ if(key){ try{ return await ai(); }catch(e){ console.warn('ai',e.code); setTimeout(()=>showErr((WHY[e.code]||'AI đang lỗi.')+' Tạm nói theo bài có sẵn nha.'),50); } } return own(); },
+    async set(k){ k=k.trim(); if(!k) throw fail('key'); await ask(k,'Return only JSON: {"ok":true}'); key=k; try{ localStorage.setItem(K,k); }catch{} },
+    clear(){ key=''; why=''; try{ localStorage.removeItem(K); }catch{} }, msg:e=>WHY[e&&e.code]||'Chưa bật được, bé thử lại nha.'};
+})();
+function freeTalk(){ const vi=call.talk==='vi'; return `FREE TALK: this call has no fixed topic and overrides Situation. The learner may confide in you or ask you anything. FIRST answer what they actually said or asked, directly and honestly, like someone close who listens; if they ask a question, give a real answer; only then, if it fits, ask one short follow-up about the same thing. Never steer back to a lesson topic. If they share something painful, do not tease or scold: comfort them first, and give any corrected sentence gently in note_vi. If they talk about hurting themselves, drop the act, answer in plain caring words, and ask them to reach someone they trust or call 115 now. If you do not know a fact, say so.
+LANGUAGE: right now you speak ${vi?'VIETNAMESE':'ENGLISH'}. The learner can switch at any time, in either language, just by asking (such as "speak Vietnamese", "nói tiếng Việt đi", "nói tiếng Anh với bé"). Obey at once and keep that language until they ask to change again. Set talk to "vi" or "en": the language you speak from this turn on. A request to switch is never a mistake to correct.
+When talk is "vi": ignore every teaching rule above. Just talk like a real friend on the phone, in natural spoken Vietnamese, in your own character voice and pronouns, whatever language they used. Put all you say in chat_vi (1 to 3 sentences, never asking them to repeat in English); say_en "", reply "", tease_vi "", verdict "none", fix null.
+When talk is "en": the rules above apply, and your reply is in English.
+`; }
 /* The browser's own speech recognition, in the shape the app's microphone code expects.
    It listens only on the learner's turn: a phone cannot record and speak well at the same time. */
 const WebEar=(()=>{
@@ -1370,7 +1411,7 @@ const WebEar=(()=>{
       ended.splice(0).forEach(f=>f()); if(cut||!want) return;
       if(CODE[err]==='not_granted'||CODE[err]==='unavailable') return quit(first||err!=='not-allowed'?CODE[err]:'no_gesture');
       if(err&&err!=='no-speech'&&err!=='aborted'&&++fails>2) return quit('upstream_error');
-      at=Date.now()+(err&&err!=='no-speech'?700:250); };
+      at=Date.now()+(err&&err!=='no-speech'?700:ios?650:250); };
     try{ r.start(); }catch(e){ clearTimeout(t); rec=null; quit('upstream_error'); }
   }
   setInterval(()=>{ if(!want) return; if(rec){ if(hold()){ if(ios) rec.deaf(); else rec.kill(); } } else if(!first&&!priming&&!hold()&&Date.now()>at&&!document.hidden){ if(ios&&call&&Date.now()-(call.spokeEnd||0)>2500) prime(); else open(); } },150);
@@ -1400,14 +1441,22 @@ const Ear=(()=>{
   const bar=document.createElement('div'); bar.id='earBar'; bar.hidden=true; bar.setAttribute('role','status'); document.body.append(bar);
   const show=()=>{ bar.hidden=!want||ready; bar.textContent=p<1?'Đang tải bộ nghe, chỉ lần đầu thôi: '+Math.floor(p*100)+'%':'Đang mở bộ nghe…'; };
   function reset(){ gen++; if(ready) w.postMessage({k:'reset',gen}); }
-  function boot(){ if(w) return; p=0; ready=false; w=new Worker('nghe/nghe.js'); w.onerror=()=>gone('worker');
+  function boot(){ if(w) return; p=0; ready=false; w=new Worker('nghe/nghe.js?v=2'); w.onerror=()=>gone('worker');
     w.onmessage=e=>{ const m=e.data;
       if(m.k==='load'){ p=m.p; show(); } else if(m.k==='ready'){ ready=true; reset(); show(); }
       else if(m.k==='fail') gone(m.why);
       else if(m.k==='flushed'){ if(flushed) flushed(); }
       else if(m.gen!==gen) return; // said before the turn ended
-      else if(m.k==='text'){ emit('state',{state:'quiet'}); if(m.text) emit('final',{text:m.text+' '}); }
+      else if(m.k==='voice') online(m.x,m.gen);
+      else if(m.k==='text'){ if(late) late(); emit('state',{state:'quiet'}); if(m.text) emit('final',{text:m.text+' '}); }
       else emit('state',{state:m.k}); }; }
+  /* With the owner's Google key the voice goes to Google, which also understands Vietnamese; otherwise it stays on the phone. */
+  let line=Promise.resolve(), late=null;
+  const wav=x=>{ const b=new DataView(new ArrayBuffer(44+x.length*2)), T=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0))); T(0,'RIFF'); b.setUint32(4,36+x.length*2,true); T(8,'WAVEfmt '); b.setUint32(16,16,true); b.setUint16(20,1,true); b.setUint16(22,1,true); b.setUint32(24,16000,true); b.setUint32(28,32000,true); b.setUint16(32,2,true); b.setUint16(34,16,true); T(36,'data'); b.setUint32(40,x.length*2,true);
+    for(let i=0;i<x.length;i++) b.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32767,true); const u=new Uint8Array(b.buffer); let s=''; for(let i=0;i<u.length;i+=8192) s+=String.fromCharCode(...u.subarray(i,i+8192)); return btoa(s); };
+  const online=(x,g)=>{ line=line.then(async()=>{ if(g!==gen) return; let t; try{ t=await Gem.hear(wav(x)); }catch{}
+    if(g!==gen) return; if(t==null){ if(w) await new Promise(r=>{ const k=setTimeout(r,9000); late=()=>{ clearTimeout(k); late=null; r(); }; w.postMessage({k:'write',gen:g,x}); }); return; }
+    emit('state',{state:'quiet'}); if(t) emit('final',{text:t+' '}); }); };
   function gone(why){ log=why; if(w) w.terminate(); w=null; ready=false; if(flushed) flushed(); if(want) quit('deaf'); }
   function close(){ if(node){ node.onaudioprocess=null; try{ node.disconnect(); }catch{} } if(stream) stream.getTracks().forEach(t=>{ t.onended=null; t.stop(); }); if(ctx) ctx.close().catch(()=>{}); node=stream=ctx=null; feeding=false; show(); }
   function quit(reason){ want=false; run++; close(); emit('state',{state:'idle',reason}); }
@@ -1419,7 +1468,7 @@ const Ear=(()=>{
       if(me!==run){ s.getTracks().forEach(t=>t.stop()); throw {code:'stopped'}; }
       stream=s; s.getTracks()[0].onended=()=>{ if(me===run) quit('upstream_error'); };
       c.resume().catch(()=>{}); node=c.createScriptProcessor(4096,1,1); node.onaudioprocess=e=>{
-        const now=want&&ready&&!hold(); if(now&&!feeding){ reset(); t0=Date.now(); peak=0; } feeding=now; if(!now) return;
+        const now=want&&ready&&!hold(); if(now&&!feeding){ w.postMessage({k:'cloud',on:Gem.on()&&!dr.mic}); reset(); t0=Date.now(); peak=0; } feeding=now; if(!now) return;
         const x=new Float32Array(e.inputBuffer.getChannelData(0)); if(!peak) for(const v of x) if(v){ peak=1; break; }
         if(!peak&&Date.now()-t0>6000){ log='im lang'; return quit('deaf'); }
         w.postMessage({k:'sound',gen,rate:c.sampleRate,x},[x.buffer]); };
@@ -1429,7 +1478,7 @@ const Ear=(()=>{
   }
   async function stop(){
     if(!want) return; want=false; run++; const was=feeding; close();
-    if(was&&ready) await new Promise(r=>{ const t=setTimeout(r,8000); flushed=()=>{ clearTimeout(t); r(); }; w.postMessage({k:'flush'}); }); flushed=null;
+    if(was&&ready) await new Promise(r=>{ const t=setTimeout(r,8000); flushed=()=>{ clearTimeout(t); r(); }; w.postMessage({k:'flush'}); }); flushed=null; await line;
     if(!want) emit('state',{state:'idle',reason:'stopped'});
   }
   document.addEventListener('visibilitychange',()=>{ if(document.hidden&&want) quit('hidden'); });
@@ -1743,7 +1792,7 @@ function msgNode(m,i){
     if(i!=null && i%3===2){ const k=sticker(i+(m.t||'').length); k.classList.add('mstk'); w.append(k); }
     if(m.say){ const sc=el('div','saycard'); const ln=el('div','sayen'); wordify(ln,m.say); const sb=spkBtn(()=>speak(m.say)); sb.className='vbspk'; sb.setAttribute('aria-label','Nghe câu tiếng Anh'); sc.append(el('span','saylbl','Nói bằng tiếng Anh nè'), ln, sb); w.append(sc); }
     const vi=viEl('div','vi',m.vi||''); vi.hidden=!(S.vi&&m.vi);
-    const tools=el('div','tools'); tools.append(btn('Nghe lại',()=>m.say?speakLines([{text:m.t,lang:'vi'},{text:m.say}]):speak(m.t)));
+    const tools=el('div','tools'); tools.append(btn('Nghe lại',()=>m.say?speakLines([{text:m.t,lang:'vi'},{text:m.say}]):speak(m.t,m.lang)));
     if(m.vi) tools.append(btn('Dịch',()=>{ vi.hidden=!vi.hidden }));
     if(i!=null) tools.append(replyBtn(m));
     w.append(vi,tools);
@@ -1814,7 +1863,23 @@ function aiTurn(){
   const last=M()[M().length-1];
   const check = last && last.r==='me' && !last.sys;
   const opening = !M().some(m=>m.r==='me');
-  return Brain.turn();
+  return Gem.or(()=>Gem.json(persona()+`
+
+Conversation so far:
+${transcript()||'(nothing yet)'}
+
+${opening?`This is the start of today's chat. ${easy()?'Start the situation straight away with one tiny line and one easy question. Do not introduce yourself, do not quiz old lessons, leave tease_vi empty.':'Greet bé in your style.'}${!easy()&&(nb.memory.length||nb.mistakes.length)?' First quickly test whether they remember one thing from before (a past mistake to say correctly, or something they told you), then move on.':''}${easy()?'':' Then start the situation.'}`:''}
+${check?`Check bé's LAST message. It comes from speech recognition or typing, so ignore punctuation, capitals and tiny recognition slips.
+- If it is correct and natural: verdict "correct", give a short praise in English, then continue the chat.
+- If it has a grammar or word mistake or sounds unnatural: verdict "fixed". Fill fix: better = their sentence corrected; simple = a simpler, easy-to-remember common way to say it; examples = 2 short everyday phrases native speakers use for this; words = 1-3 key English words or phrases with Vietnamese meaning; note_en = why, in very simple English (max ${S.level==='A1'?8:S.level==='A2'?12:20} words). Your reply must cheekily tell them to say the sentence again properly before you carry on.
+  Escalation: bé has now failed ${strikes()} time(s) in a row just before this message. ${call?'THIS IS A CALL: if this message is wrong, ALWAYS set scold true with tease_vi and note_vi filled; ignore the counting rule that follows. ':''}If this message is wrong AND (they already failed 2+ times in a row, OR it repeats a mistake from "Mistakes they often make"), set scold true: tease_vi = a Vietnamese reaction in your own character voice, in the style of these examples (mix them up, never copy word for word): ${C().scold}, and note_vi = the explanation again in short Vietnamese (max 25 words). Otherwise scold false, tease_vi "", note_vi "".
+- If they wrote or spoke Vietnamese (fully or mostly): verdict "vietnamese". This is NOT a mistake: do not correct, scold or tease, fix null, scold false. Just listen and answer what they actually said, like a real conversation: chat_vi = ${easy()?'1-2 short,':S.level==='B1'?'2-3':'3-4'} natural Vietnamese sentences (max ${VIW[S.level]||28} words in all) in your own character voice and pronouns, reacting to the meaning (e.g. if they say "e nhớ anh", answer warmly/teasingly in character like "Sao vậy, bé nhớ anh hả?"), then end chat_vi by inviting them to say it to you in English, in your own words (e.g. "Nói với anh bằng tiếng Anh nhé, nói như này nè:"). say_en = the natural, simple English way to say exactly what THEY said, in first person, ${easy()?'in the easiest words possible':'the way a fluent speaker would put it, one or two full sentences'} (e.g. "${easy()?'I miss you.':'I\'ve been missing you all day.'}"). reply = the same invitation in short English (e.g. "Now say it to me in English!"). Leave tease_vi "".
+- If they say they do not understand (e.g. "I don't understand", "what?", "I don't know"), in English or Vietnamese: this is a request for help and OVERRIDES the rules above. verdict "none", fix null, no praise, no teasing. tease_vi = kindly say in Vietnamese what your last English line meant and what they could answer (max 25 words, any example answer in double quotes). reply = the same question again in even easier English words.
+- If their last message was a retry of a correction and is now right: verdict "correct", praise them warmly, continue.`:'verdict "none", fix null.'}
+tease_vi: optional funny Vietnamese line in your voice, one sentence, max 12 words (use it when they're stuck, repeat an old mistake, slack off, or for fun about 1 in 3 turns), otherwise "".
+remember: 0-2 short facts about bé from their last message worth remembering for later (English), else [].
+${call?freeTalk():''}${call?'THIS IS A LIVE VOICE CALL: everything is heard, not read. Keep reply under ${{A1:10,A2:16,B1:26,B2:38}[S.level]||16} words and very natural to say aloud; keep chat_vi to one or two short sentences; put no quotes or symbols in it.\n':''}LEVEL CHECK before you write: the level right now is ${S.level}. It may have just been changed, so do not copy the length or difficulty of older lines above. ${call?'':`Aim for about this length and difficulty (never reuse the words): "${LVX[S.level]||LVX.A2}"`}
+Return only JSON: {"reply":"","reply_vi":"Vietnamese translation of reply","tease_vi":"","verdict":"correct|fixed|vietnamese|none","chat_vi":"only when verdict is vietnamese","say_en":"only when verdict is vietnamese","praise":"","fix":null or {"better":"","simple":"","examples":["",""],"words":[{"word":"","meaning_vi":""}],"note_en":"","note_vi":""},${call?'"talk":"en|vi",':''}"scold":false,"remember":[],"new_words":[0-2 {"word":"","meaning_vi":""} useful phrases you used in reply]}`), ()=>Brain.turn());
 }
 const S_ = v => String(v==null?'':v);
 const norm = s => S_(s).toLowerCase().replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
@@ -1833,7 +1898,7 @@ async function respond(){
       if(r.verdict==='fixed' && r.fix && r.fix.better && norm(r.fix.better)!==norm(last.t)){
         const f=r.fix;
         last.fix={better:S_(f.better),simple:S_(f.simple),examples:(f.examples||[]).map(S_).filter(Boolean).slice(0,3),words:(f.words||[]).filter(x=>x&&x.word).map(x=>({word:S_(x.word),meaning_vi:S_(x.meaning_vi)})).slice(0,3),noteEn:S_(f.note_en),note:''};
-        const scold = r.scold===true || strikes()>=2;
+        const scold = r.scold===true || !!call || strikes()>=2;
         if(scold) last.fix.note=S_(f.note_vi); else r.tease_vi='';
         last.fix.scold=scold;
         last.fix.words.forEach(addWord);
@@ -1847,16 +1912,20 @@ async function respond(){
     (Array.isArray(r.remember)?r.remember:[]).slice(0,2).map(S_).filter(Boolean).forEach(f=>{ if(!nb.memory.includes(f)){ nb.memory.push(f); notesChanged=true; } });
     if(nb.memory.length>40) nb.memory=nb.memory.slice(-40);
     const reply=S_(r.reply).trim()||'Sorry bé, say that again?';
-    const viMode = r.verdict==='vietnamese' && S_(r.chat_vi).trim() && S_(r.say_en).trim();
-    if(viMode){ if(last&&last.r==='me') last.viIn=true; M().push({r:'ai',c:S.char,t:S_(r.chat_vi).trim(),lang:'vi',say:S_(r.say_en).trim(),en:reply,lv:S.level}); }
+    if(call&&/^(vi|en)$/.test(r.talk)) call.talk=r.talk;
+    const viTalk = !!call && call.talk==='vi' && !!S_(r.chat_vi).trim(); // the learner asked for Vietnamese: just talk
+    const viMode = !viTalk && r.verdict==='vietnamese' && S_(r.chat_vi).trim() && S_(r.say_en).trim();
+    if(viTalk){ if(last&&last.r==='me') last.viIn=true; M().push({r:'ai',c:S.char,t:S_(r.chat_vi).trim(),lang:'vi',lv:S.level}); }
+    else if(viMode){ if(last&&last.r==='me') last.viIn=true; M().push({r:'ai',c:S.char,t:S_(r.chat_vi).trim(),lang:'vi',say:S_(r.say_en).trim(),en:reply,lv:S.level}); }
     else M().push({r:'ai',c:S.char,t:reply,vi:S_(r.reply_vi),tease:S_(r.tease_vi),lv:S.level});
     (Array.isArray(r.new_words)?r.new_words:[]).slice(0,2).forEach(addWord);
     store.saveDay(day); if(notesChanged) store.saveNotes();
     renderChat(); scrollEnd();
     const lf=last&&last.fix;
-    const out=viMode?[{text:S_(r.chat_vi),lang:'vi'},{text:S_(r.say_en)}]
+    const out=viTalk?[{text:S_(r.chat_vi),lang:'vi'}]:viMode?[{text:S_(r.chat_vi),lang:'vi'},{text:S_(r.say_en)}]
       :[S.viVoice?{text:S_(r.tease_vi),lang:'vi'}:{}, lf&&lf.noteEn&&!lf.scold?{text:lf.noteEn}:{}, S.viVoice&&lf&&lf.note?{text:lf.note,lang:'vi'}:{}, {text:reply}];
-    if(call) callSay(out,lf&&lf.better); else if(S.speak&&inRoom()) speakLines(out);
+    if(call&&lf){ const V=t=>({text:S_(t),lang:'vi'}); callSay([V(r.tease_vi),V(lf.note),V(HOW[S.char]||HOW.felicia),{text:lf.better},{text:reply}],lf.better); }
+    else if(call) callSay(out,lf&&lf.better); else if(S.speak&&inRoom()) speakLines(out);
     face(r.verdict==='fixed'?'mad':'happy'); if(r.verdict==='correct') bounce();
   }catch(e){
     rmTyping(); face('happy'); if(call) callErr(e);
@@ -1903,7 +1972,12 @@ async function hint(){
   busy=true; setBusy();
   const box=$('suggBox'); box.hidden=false; box.replaceChildren(el('p','note',C().name+' đang nghĩ giùm bé…'));
   try{
-    const r=await Brain.hint();
+    const r=await Gem.or(()=>Gem.json(persona()+`
+
+Conversation so far:
+${transcript()}
+
+Bé is stuck. Write 3 different short, easy replies bé could say next to your last message, at level ${S.level}, in first person, using common phrases that are easy to remember. Return only JSON: {"tease_vi":"one short Vietnamese line in your character voice about them being stuck","suggestions":[{"en":"","vi":"Vietnamese meaning"}]}`),()=>Brain.hint());
     box.replaceChildren();
     if(r&&r.tease_vi){ box.append(viEl('div','tease',S_(r.tease_vi))); if(S.speak&&S.viVoice&&inRoom()) speak(S_(r.tease_vi),'vi'); }
     box.append(el('p','note','Bấm một câu để nghe và chép vào ô, rồi tự nói lại nha:'));
@@ -1918,7 +1992,11 @@ async function recap(){
   if(!sample||busy||!M().some(m=>m.r==='me'&&!m.sys)) return;
   busy=true; setBusy(); hideSugg(); addTyping();
   try{
-    const r=(await Brain.recap())||{};
+    const r=(await Gem.or(()=>Gem.json(`${C().persona}
+The learner is Vietnamese, level ${S.level}. Here is today's practice with you:
+${transcript()}
+
+Write a short recap. Return only JSON: {"summary_vi":"2 sentences in Vietnamese in your own character voice and pronouns about how they did today","good":["1-2 things they did well, in Vietnamese"],"fix":[up to 3 {"wrong":"their exact phrase","better":"natural version"}],"words":[3-5 {"word":"useful word or phrase from today","meaning_vi":""}]}`),()=>Brain.recap()))||{};
     rmTyping(); face('happy');
     day.recap={summary_vi:S_(r.summary_vi),good:(r.good||[]).map(S_),fix:(r.fix||[]).filter(x=>x&&x.wrong).map(x=>({wrong:S_(x.wrong),better:S_(x.better)})),words:(r.words||[]).filter(x=>x&&x.word).map(x=>({word:S_(x.word),meaning_vi:S_(x.meaning_vi)}))};
     day.recap.words.forEach(addWord);
@@ -2101,7 +2179,11 @@ async function vnRead(list){ // fills the cache for these words, returns the rea
 const mnKey=(w,ctx)=>'vi|'+trimP(w).toLowerCase()+'|'+trimP(ctx).toLowerCase().slice(0,120);
 async function vnLook(w,ctx){ // reading and meaning (as used in this very sentence) in one go
   if(!sample) throw {code:'none'}; const whole=norm(w)===norm(ctx);
-  const r={read:Brain.read(w)||Brain.NO,vi:Brain.mean(w)||Brain.NO};
+  const r=await Gem.or(()=>Gem.json(`A Vietnamese beginner is holding a finger on this English text: ${JSON.stringify(w)}${whole?'':`\nIt appears in: ${JSON.stringify(S_(ctx).slice(0,240))}`}
+vi = its meaning in short, everyday Vietnamese${whole?' (a natural translation of the whole sentence)':', as it is used in that sentence; only the meaning of the held text, not of the whole sentence, max 8 words. For a small grammar word (did, the, at...) say in a few words what it does'}.
+read = how it sounds in natural ${acN()} speech, spelled with Vietnamese letters and tone marks so a Vietnamese beginner can read it aloud.
+${RDRULE}
+Return only JSON: {"read":"","vi":""}`),()=>({read:Brain.read(w)||Brain.NO,vi:Brain.mean(w)||Brain.NO}));
   const rd=S_(r&&r.read).trim(), vi=S_(r&&r.vi).trim(); if(!rd&&!vi) throw {code:'bad'};
   if(rd&&!rdC[rdKey(w)]) rdC[rdKey(w)]=rd; if(vi) rdC[mnKey(w,ctx)]=vi;
   const ks=Object.keys(rdC); if(ks.length>900) ks.slice(0,ks.length-900).forEach(k=>delete rdC[k]); local.set('read',rdC);
@@ -2134,7 +2216,12 @@ async function ntLoad(w,known){
   const k=ntKey(w), rk=rdKey(w); ntShow(w,known); if(ntC[k]&&rdC[rk]) return;
   try{
     if(!sample) throw {code:'none'};
-    if(!ntBusy[k]) ntBusy[k]=Brain.card(w).finally(()=>{ delete ntBusy[k]; });
+    if(!ntBusy[k]) ntBusy[k]=Gem.or(()=>Gem.json(`A Vietnamese beginner opened this note in their English notebook: ${JSON.stringify(w)}${known?` (saved meaning: ${JSON.stringify(known)})`:''}
+read = how it sounds in natural ${acN()} speech, spelled with Vietnamese letters and tone marks so a Vietnamese beginner can read it aloud.
+${RDRULE}
+vi = its meaning in short, everyday Vietnamese (a whole sentence: a natural translation).
+examples = exactly 3 very simple everyday sentences that show how to use it, 3-8 easy words each, different situations, each with a natural Vietnamese translation. If the note is a whole sentence, show 3 similar sentences built on the same pattern with other words.
+Return only JSON: {"read":"","vi":"","examples":[{"en":"","vi":""}]}`),()=>(Brain.card(w))).finally(()=>{ delete ntBusy[k]; });
     const r=await ntBusy[k], ex=(Array.isArray(r&&r.examples)?r.examples:[]).map(x=>({en:S_(x&&x.en).trim(),vi:S_(x&&x.vi).trim()})).filter(x=>x.en).slice(0,3), rd=S_(r&&r.read).trim();
     if(!ex.length||!(rd||rdC[rk])) throw {code:'bad'};
     if(!rdC[rk]){ rdC[rk]=rd; local.set('read',rdC); }
@@ -2170,7 +2257,8 @@ async function vbSave(word,ctx){
   nb.vocab.unshift(item); store.saveNotes(); vbRender(); vbToast('Đã lưu “'+word+'” vào sổ ✎');
   if(!sample){ item.loading=false; vbRender(); return; }
   try{
-    const r=await Brain.word(word);
+    const r=await Gem.or(()=>Gem.json(`A Vietnamese learner (level ${S.level}) saved this English word, phrase or sentence to their notebook: "${word}".${ctx?` It appeared in: "${String(ctx).slice(0,240)}".`:''}
+Return only JSON: {"word":"a single word: its dictionary form; a phrase or sentence: exactly as saved","ipa":"British IPA, e.g. /ˈwɜːd/","pos":"noun|verb|adjective|adverb|phrase|...","vi":"short Vietnamese meaning that fits the context","ex":"one short, natural everyday English example the learner could actually say, max 12 words","ex_vi":"Vietnamese translation of the example"}`),()=>(Brain.word(word)));
     if(r){ { const nw=S_(r.word); if(nw&&!nb.vocab.some(v=>v!==item&&v.w.toLowerCase()===nw.toLowerCase())) item.w=nw; } item.ipa=S_(r.ipa); item.pos=S_(r.pos); item.vi=S_(r.vi)||item.vi; item.ex=S_(r.ex); item.exVi=S_(r.ex_vi); }
   }catch(e){ item.err=true; }
   item.loading=false; item.read=rdC[rdKey(item.w)]||''; store.saveNotes(); vbRender(); if(!$('vbSheet').hidden) vbFillReads();
@@ -2542,6 +2630,7 @@ addEventListener('click',sfxTap,true);
    kb:   no page microphone here (phones): the keyboard's own microphone fills the box, a pause sends it */
 let call=null;
 const HELLO={felicia:'Hello, love. I\'m listening.',tao:'Hi sweetie! I can hear you.',ech:'Oi mate! What\'s up?',mun:'Yes, speaking. Go ahead.'};
+const HOW={felicia:'Nói như vầy nè bé:',tao:'Em nói như vầy nha:',ech:'Phải nói vầy nè mày:',mun:'Cô phải nói như sau:'};
 const CST={ring:'Đang kết nối…',listen:'Đang nghe bé nói…',think:'Đang nghĩ…',speak:'Đang nói… chạm vào để ngắt lời',tap:'Chạm vào nhân vật để nói',mute:'Mic đang tắt',kb:'Bé nói đi, ngừng một chút là tự gửi'};
 const hasVoice=l=>{ const n=SS?(SS.getVoices()||[]).length:0; return !n||!!pickVoice(l); };
 function callSet(st,msg){ if(!call) return; call.st=st; $('call').dataset.st=st; $('callSt').textContent=msg||CST[st]; callDiag();
@@ -2561,8 +2650,9 @@ function callOpen(){
   else if(dict.ios){ dict.arm({language:'en'}); callHello(); } // the character speaks first, then the microphone opens
   else callMic().then(ok=>{ if(ok) callHello(); });
 }
+function callOpenLine(){ const ms=M(), l=ms[ms.length-1], t={felicia:'How was your day, love?',tao:'How are you feeling today, sweetie?',ech:'How are ya today, mate?',mun:'How was your day?'}[S.char]||'How was your day?'; if(!l||l.t!==t){ ms.push({r:'ai',c:S.char,t,vi:'Hôm nay của bé sao rồi?',tease:'',lv:S.level}); store.saveDay(day); renderChat(); } return t; }
 function callHello(){ if(!call) return; if(busy){ callSet('think'); return; } // like a real phone call: listen first, the greeting is only shown
-  if(!call.turns) { const q=Brain.onCall(), hi=HELLO[S.char]||HELLO.felicia; if(call.mode==='kb'){ callSub([{text:hi},{text:q}]); speakLines([{text:hi},{text:q}]); } else { callSay([{text:hi},{text:q}]); return; } }
+  if(!call.turns) { const q=Gem.on()?callOpenLine():Brain.onCall(), hi=HELLO[S.char]||HELLO.felicia; if(call.mode==='kb'){ callSub([{text:hi},{text:q}]); speakLines([{text:hi},{text:q}]); } else { callSay([{text:hi},{text:q}]); return; } }
   if(call.mode==='kb'){ callSet('kb'); return; }
   if(call.st==='ring') callSet('listen'); callHeld(); }
 function callHeld(){ // words said while the page could not take them yet
@@ -2628,7 +2718,7 @@ function callSend(text){
   send(text);
 }
 function callMicState(state,reason){
-  if(state==='hearing'||state==='writing'||state==='quiet'){ if(call.st==='listen'){ if(state==='hearing') clearTimeout(call.quiet); else if(state==='quiet'&&call.buf) call.quiet=setTimeout(()=>callSend(call.buf),900); $('callSt').textContent={hearing:'Đang nghe bé nói…',writing:'Đang chép lại lời bé…',quiet:CST.listen}[state]; } return; }
+  if(state==='hearing'||state==='writing'||state==='quiet'||state==='opening'){ if(call.st==='listen'){ if(state==='hearing') clearTimeout(call.quiet); else if(state==='quiet'&&call.buf) call.quiet=setTimeout(()=>callSend(call.buf),900); $('callSt').textContent={hearing:'Đang nghe bé nói…',writing:'Đang chép lại lời bé…',quiet:CST.listen,opening:'Đợi mic mở…'}[state]; } return; }
   if(state==='listening'&&call.mode==='tap'){ callSet('listen'); return; }
   if(state==='idle'&&!call.starting&&reason&&reason!=='stopped') call.why=reason;
   callDiag(); if(state!=='idle'||call.starting) return;
@@ -2677,6 +2767,10 @@ function callEnd(){
   $('call').hidden=true; $('callText').blur(); $('vbFab').hidden=!S.onboarded||location.hash!=='#room';
   if(me.turns){ M().push({r:'me',sys:true,call:true,t:'Cuộc gọi thoại '+Math.floor(n/60)+' phút '+(n%60)+' giây'}); store.saveDay(day); renderChat(); scrollEnd(); }
 }
+function gemUI(m){ const on=Gem.on(); $('gemOff').hidden=on; $('gemOn').hidden=!on; $('lvCard').hidden=!on; $('gemMsg').textContent=m||''; }
+$('gemGo').onclick=async()=>{ const b=$('gemGo'); b.disabled=true; gemUI('Đang thử khoá…'); try{ await Gem.set($('gemKey').value); $('gemKey').value=''; gemUI(); }catch(e){ gemUI(Gem.msg(e)); } b.disabled=false; };
+$('gemStop').onclick=()=>{ Gem.clear(); gemUI('Đã tắt. Giờ nhân vật nói theo bài có sẵn.'); };
+gemUI();
 $('btnCall').onclick=callOpen; $('callEnd').onclick=callEnd;
 $('callAv').onclick=()=>{
   if(!call) return;
