@@ -1344,21 +1344,27 @@ const Ear=(()=>{
   if(!R||navigator.standalone===true) return null; // from the Home Screen iOS starts it but never hears anything
   const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
   const on={partial:[],final:[],state:[]}, emit=(k,v)=>on[k].slice().forEach(f=>f(v));
+  /* iPhone (WebKit bug 321436): a session that is cut short, or that starts after other sound, can leave the next ones deaf.
+     So there a session always ends by itself, one spoken line comes right before each start, and the music engine is closed. */
+  let log=[]; const note=x=>{ log.push(x); if(log.length>9) log.shift(); };
   let want=false, rec=null, lang='en-US', first=null, fails=0, at=0, ended=[];
   const CODE={'not-allowed':'not_granted','service-not-allowed':'unavailable','language-not-supported':'unavailable','audio-capture':'upstream_error',network:'upstream_error'};
   const hold=()=>!!call&&!['listen','ring'].includes(call.st);
   function quit(reason){ want=false; const f=first; first=null; if(f) f.rej({code:reason}); emit('state',{state:'idle',reason}); }
   function open(){
-    const r=rec=new R(); let part='', done=0, cut=false, err='';
+    const r=rec=new R(); let part='', done=0, cut=false, err=''; note('mo');
     r.lang=lang; r.interimResults=true; r.continuous=!ios; r.maxAlternatives=1;
-    const t=setTimeout(()=>{ if(rec===r&&first){ r.kill(); quit('upstream_error'); } },7000);
+    const t=setTimeout(()=>{ if(rec===r&&first){ r.kill(); quit('upstream_error'); } },ios?25000:7000); // the first time, the phone is still asking for permission
+    r.deaf=()=>{ cut=true; };
     r.kill=()=>{ cut=true; try{ r.abort(); }catch{} if(rec===r) rec=null; };
-    r.onstart=()=>{ if(rec!==r) return; clearTimeout(t); const f=first; first=null; if(f) f.res(); emit('state',{state:'listening'}); };
-    r.onresult=e=>{ if(cut||rec!==r) return; fails=0; part='';
+    let heard=0; if(ios) ['audiostart','soundstart','speechstart'].forEach(k=>r['on'+k]=()=>note(k.replace('start','')));
+    const wd=ios?setTimeout(()=>{ if(rec===r&&!heard&&!first&&want){ note('diec'); r.kill(); quit('deaf'); } },16000):0;
+    r.onstart=()=>{ note('chay'); if(rec!==r) return; clearTimeout(t); const f=first; first=null; if(f) f.res(); emit('state',{state:'listening'}); };
+    r.onresult=e=>{ if(!heard++) note('nghe'); if(cut||rec!==r) return; fails=0; part='';
       for(let i=done;i<e.results.length;i++){ const x=e.results[i], s=x[0].transcript; if(x.isFinal){ done=i+1; if(s.trim()) emit('final',{text:s.trim()+' '}); } else part+=s; }
       if(part.trim()) emit('partial',{text:part.trim()}); };
-    r.onerror=e=>{ err=e.error; };
-    r.onend=()=>{ clearTimeout(t); if(rec===r) rec=null;
+    r.onerror=e=>{ err=e.error; note(err); };
+    r.onend=()=>{ note('het'); clearTimeout(t); clearTimeout(wd); if(rec===r) rec=null;
       if(!cut&&part.trim()){ const p=part.trim()+' '; part=''; emit('final',{text:p}); } // Safari may stop without marking the last words as final
       ended.splice(0).forEach(f=>f()); if(cut||!want) return;
       if(CODE[err]==='not_granted'||CODE[err]==='unavailable') return quit(first||err!=='not-allowed'?CODE[err]:'no_gesture');
@@ -1366,14 +1372,20 @@ const Ear=(()=>{
       at=Date.now()+(err&&err!=='no-speech'?700:250); };
     try{ r.start(); }catch(e){ clearTimeout(t); rec=null; quit('upstream_error'); }
   }
-  setInterval(()=>{ if(!want) return; if(rec){ if(hold()) rec.kill(); } else if(!first&&!hold()&&Date.now()>at&&!document.hidden) open(); },200);
+  setInterval(()=>{ if(!want) return; if(rec){ if(hold()){ if(ios) rec.deaf(); else rec.kill(); } } else if(!first&&!priming&&!hold()&&Date.now()>at&&!document.hidden){ if(ios&&call&&Date.now()-(call.spokeEnd||0)>2500) prime(); else open(); } },150);
+  let priming=false;
+  function prime(){ priming=true; const go=()=>{ if(!priming) return; priming=false; clearTimeout(t); if(want&&!rec&&!hold()) open(); }, t=setTimeout(go,1500); note('moi');
+    try{ const u=new SpeechSynthesisUtterance('ok'); u.lang='en-GB'; u.volume=.01; u.onend=go; u.onerror=go; SS.speak(u); }catch{ go(); } }
   addEventListener('visibilitychange',()=>{ if(document.hidden&&want){ if(rec) rec.kill(); quit('hidden'); } });
   const sub=k=>f=>{ on[k].push(f); return ()=>on[k].splice(on[k].indexOf(f),1); };
   return {active:()=>want,onPartial:sub('partial'),onFinal:sub('final'),onState:sub('state'),
+    ios, trace:()=>log.join('>'),
+    arm:o=>{ lang=o&&o.language==='vi'?'vi-VN':'en-US'; want=true; fails=0; at=0; },
+    rest:()=>!rec?Promise.resolve():new Promise(res=>{ const t=setTimeout(()=>{ if(rec) rec.kill(); res(); },3000); ended.push(()=>{ clearTimeout(t); res(); }); }),
     start:o=>{ if(rec) rec.kill(); lang=o&&o.language==='vi'?'vi-VN':'en-US'; want=true; fails=0; return new Promise((res,rej)=>{ first={res,rej}; open(); }); },
     stop:()=>{ const was=want; want=false; const f=first; first=null; if(f) f.rej({code:'stopped'}); const fin=()=>{ if(was) emit('state',{state:'idle',reason:'stopped'}); };
       if(!rec){ fin(); return Promise.resolve(); } const r=rec; return new Promise(res=>{ const t=setTimeout(res,1200); ended.push(()=>{ clearTimeout(t); res(); }); try{ r.stop(); }catch{ res(); } }).then(fin); },
-    cut:()=>{ if(rec) rec.kill(); }};
+    cut:()=>{ if(!rec) return; if(ios) rec.deaf(); else rec.kill(); }};
 })();
 let S={...DEF}, day=null, days={}, nb={mistakes:[],memory:[],vocab:[]}, sample=null, tts=null, dict=null, busy=false;
 
@@ -1498,7 +1510,7 @@ function pickVoice(lang){
   return vs.filter(v=>vLang(v).startsWith(l.slice(0,2))).sort((a,b)=>voiceScore(b,l)-voiceScore(a,l))[0]||null;
 }
 function ssSpeak(lines){
-  if(!SS) return; try{ SS.cancel(); }catch{}
+  if(!SS) return; try{ if(SS.speaking||SS.pending) SS.cancel(); }catch{}
   return lines.map(x=>{ const u=new SpeechSynthesisUtterance(x.text); const lang=x.lang==='vi'?'vi-VN':ACCENT; u.lang=lang; const v=pickVoice(lang); if(v) u.voice=v; u.rate=rateOf(true); SS.speak(u); return u; });
 }
 function diag(){
@@ -1511,7 +1523,7 @@ function unlockSS(){ if(ssUnlocked||!SS) return; ssUnlocked=true; try{ const u=n
 addEventListener('pointerdown',unlockSS,{capture:true}); addEventListener('keydown',unlockSS,{capture:true});
 // be quiet now: also cancels a line still being prepared and its fallback to the device voice
 let spk=0, spkNow=false;
-function hush(){ spk++; spkNow=false; try{ if(tts) Promise.resolve(tts.stop()).catch(()=>{}); }catch{} try{ if(SS) SS.cancel(); }catch{} }
+function hush(){ spk++; spkNow=false; try{ if(tts) Promise.resolve(tts.stop()).catch(()=>{}); }catch{} try{ if(SS&&(SS.speaking||SS.pending)) SS.cancel(); }catch{} }
 const inRoom=()=>location.hash==='#room';
 function speakLines(lines){
   const L=lines.filter(x=>x&&x.text);
@@ -2405,7 +2417,7 @@ async function tuneRender(k,SR,OAC){
   }
   let pk=0; for(let x=0;x<n;x++) pk=Math.max(pk,Math.abs(d[x])); let e=0; for(let x=0;x<n;x++){ d[x]=Math.tanh(d[x]*1.9/pk); e+=d[x]*d[x]; } const g=Math.min(.95,.19/Math.sqrt(e/n)); for(let x=0;x<n;x++) d[x]*=g; return d;
 }
-const musWant=()=>!document.hidden&&S.onboarded&&mus().on;
+const musWant=()=>!document.hidden&&!call&&!micOn&&!dr.mic&&S.onboarded&&mus().on;
 function musLevel(){ if(call||micOn||dr.mic) return 0; const v=(MVOL[mus().vol]||MVOL.mid)[1]; return mTts||(SS&&SS.speaking)?v*.22:v; }
 async function musTick(){
   if(!mCtx) return;
@@ -2418,6 +2430,7 @@ async function musTick(){
 }
 let mOffT=null;
 function musCtx(){ mCtx=new AC(); mGain=mCtx.createGain(); mGain.gain.value=0; mGain.connect(mCtx.destination); mTimer=setInterval(musTick,250); }
+function musClose(){ if(!mCtx) return; const x=mCtx; clearInterval(mTimer); clearTimeout(mOffT); mOffT=null; mCtx=mGain=mSrc=sGain=null; mKey=''; mBuf={}; try{ x.close().catch(()=>{}); }catch{} } // the phone cannot listen while the page holds the speaker
 function musWake(){ // browsers only allow sound after a tap
   if(!AC||!OAC||!musWant()) return;
   if(!mCtx){ try{ musCtx(); }catch{ return; } }
@@ -2460,7 +2473,7 @@ function sfxTap(e){
   if(!e.isTrusted||S.sfx===false||!AC||call||micOn||dr.mic) return; // never while a microphone is listening
   const b=e.target.closest&&e.target.closest('button,nav.tabs a,summary,label.sw'); if(!b||b.disabled) return;
   if(b.matches('label.sw')&&e.target.tagName==='INPUT') return; // a label tap also clicks its box: one sound
-  if(b.matches('.mic,.vbspk,.testv')||b.closest('#sfxSets')) return; // these listen or speak themselves
+  if(b.matches('#btnCall,.mic,.vbspk,.testv')||b.closest('#sfxSets')) return; // these listen or speak themselves
   const tab=b.matches('nav.tabs a'), kind=tab?'tab':b.matches('.backbtn,#btnBack,#drBack,#vbClose,#ntClose,#vbNo,#lobClose,#replyX')?'back':'ic';
   sfxGo(kind,tab?[...b.parentNode.children].indexOf(b):0);
 }
@@ -2487,8 +2500,8 @@ function callSet(st,msg){ if(!call) return; call.st=st; $('call').dataset.st=st;
 function callOpen(){
   if(call) return;
   micOn=false; micUI(); $('draft').blur();
-  try{ if(tts) tts.stop().catch(()=>{}); if(SS) SS.cancel(); }catch{}
-  const c=C(), mode=dict?'free':'kb';
+  try{ if(tts) tts.stop().catch(()=>{}); if(SS&&(SS.speaking||SS.pending)) SS.cancel(); }catch{}
+  musClose(); const c=C(), mode=dict?'free':'kb';
   call={mode,st:'ring',lang:'en',buf:'',part:'',t0:Date.now(),turns:0,id:Date.now(),mute:false,spokeEnd:0,said:''};
   $('callName').textContent=c.name; $('callAv').innerHTML=avatar(S.char,200,false); $('callYou').textContent=''; $('callSub').replaceChildren();
   $('callTime').textContent='00:00'; call.tick=setInterval(()=>{ const n=Math.floor((Date.now()-call.t0)/1000); $('callTime').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'); },1000);
@@ -2496,6 +2509,7 @@ function callOpen(){
   if(!matchMedia('(pointer:coarse)').matches) $('callText').placeholder='Trình duyệt này không cho trang dùng mic. Bấm phím Windows + H rồi nói, hoặc mở bằng Chrome, Edge.';
   if(mode==='kb'){ $('callText').value=''; $('callText').focus(); callHello(); }
   else if(busy&&mode==='tap') callHello();
+  else if(dict.ios){ dict.arm({language:'en'}); callHello(); } // the character speaks first, then the microphone opens
   else callMic().then(ok=>{ if(ok) callHello(); });
 }
 function callHello(){ if(!call) return; if(busy){ callSet('think'); return; } // like a real phone call: listen first, the greeting is only shown
@@ -2512,10 +2526,10 @@ function callUI(){
   $('callMute').setAttribute('aria-pressed',String(call.mute)); $('callMute').lastElementChild.textContent=call.mute?'Bật mic':'Tắt mic';
   $('callLangT').textContent=call.lang==='en'?'Anh':'Việt';
 }
-const MICWHY={upstream_error:'Mic hoặc dịch vụ nghe bị lỗi.',rate_limited:'Mic đang bận ở chỗ khác.',unavailable:'Máy này chưa hỗ trợ nghe thứ tiếng đang chọn.',not_granted:'Trang chưa được cho phép dùng mic.',dismissed:'Bé chưa bấm Cho phép mic.',viewer_stopped:'Mic đã bị bấm dừng.',time_limit:'Mic mở quá lâu nên tự tắt.',hidden:'Mic tắt vì bé rời trang.',no_gesture:'Cần chạm vào nhân vật để mở mic.'};
+const MICWHY={upstream_error:'Mic hoặc dịch vụ nghe bị lỗi.',rate_limited:'Mic đang bận ở chỗ khác.',unavailable:'Máy này chưa hỗ trợ nghe thứ tiếng đang chọn.',not_granted:'Trang chưa được cho phép dùng mic.',dismissed:'Bé chưa bấm Cho phép mic.',viewer_stopped:'Mic đã bị bấm dừng.',time_limit:'Mic mở quá lâu nên tự tắt.',hidden:'Mic tắt vì bé rời trang.',deaf:'iPhone không đưa tiếng của bé vào trang.',no_gesture:'Cần chạm vào nhân vật để mở mic.'};
 function callDiag(){ if(!call||call.mode==='kb') return; clearTimeout(call.dt);
   const on=dict&&dict.active(), n=call.heard||0;
-  $('callDiag').textContent=(on?'Mic đang mở':'Mic đang đóng')+' · '+(n?'đã nghe được '+n+' lần':'chưa nghe được tiếng nào')+(call.why?' · '+(MICWHY[call.why]||'Lỗi mic')+' ('+call.why+')':'');
+  $('callDiag').textContent=(on?'Mic đang mở':'Mic đang đóng')+' · '+(n?'đã nghe được '+n+' lần':'chưa nghe được tiếng nào')+(call.why?' · '+(MICWHY[call.why]||'Lỗi mic')+' ('+call.why+(dict&&dict.ios?' '+dict.trace():'')+')':'');
   if(on&&call.st==='listen'&&!call.buf&&!call.part) call.dt=setTimeout(()=>{ if(call&&call.st==='listen'&&!call.buf&&!call.part) $('callDiag').textContent='Chưa nghe thấy tiếng bé. Coi lại máy có đang chọn đúng mic không, rồi nói to hơn chút nha.'; },8000);
 }
 // must run straight from a click: dictation refuses to start otherwise
@@ -2549,14 +2563,14 @@ function callHear(text,fin){
     if(!mine.length||mine.length<w.length*.6) return;
     if(mine.length<2){ if(fin) call.held=text; return; } // one short word: keep it for the learner's turn
     call.held='';
-    call.turn++; try{ SS&&SS.cancel(); }catch{} call.buf=''; call.part=''; call.spokeEnd=0; callSet('listen');
+    call.turn++; try{ SS&&(SS.speaking||SS.pending)&&SS.cancel(); }catch{} call.buf=''; call.part=''; call.spokeEnd=0; callSet('listen');
   }
   if(call.st!=='listen'){ if(fin&&call.mode==='free'&&(call.st==='ring'||call.st==='think')&&!(call.sent||'').includes(norm(text))) call.held=(call.held||'')+text; return; }
   if(fin&&Date.now()-call.spokeEnd<700){ // the tail of the character's own voice, picked up by the microphone
     const w=norm(text).split(' ').filter(Boolean), said=' '+norm(call.said)+' '; if(!w.length||w.filter(x=>said.includes(' '+x+' ')).length>=w.length*.7){ call.part=''; clearTimeout(call.quiet); $('callYou').textContent=''; return; } }
   if(fin){ call.buf+=text; call.part=''; } else call.part=text;
   const all=(call.buf+' '+call.part).replace(/\s+/g,' ').trim(); $('callYou').textContent=all?'Bé: '+all:''; callDiag();
-  clearTimeout(call.quiet); if(all) call.quiet=setTimeout(()=>callSend(all),call.part?2000:1100);
+  clearTimeout(call.quiet); if(all) call.quiet=setTimeout(()=>callSend(all),dict&&dict.ios?(call.part?7000:350):call.part?2000:1100);
 }
 function callSend(text){
   if(!call||busy||!text.trim()) return; clearTimeout(call.quiet);
@@ -2568,6 +2582,7 @@ function callMicState(state,reason){
   if(state==='listening'&&call.mode==='tap'){ callSet('listen'); return; }
   if(state==='idle'&&!call.starting&&reason&&reason!=='stopped') call.why=reason;
   callDiag(); if(state!=='idle'||call.starting) return;
+  if(reason==='deaf'){ call.mode='kb'; callUI(); callSet('kb','iPhone chưa cho trang nghe. Bé bấm micro trên bàn phím rồi nói, ngừng một chút là tự gửi.'); $('callDiag').textContent='Mã kiểm tra: '+dict.trace(); return; }
   if(call.st==='listen'){ if(call.buf||call.part) callSend((call.buf+' '+call.part).trim()); else callSet('tap',reason==='hidden'?'Bé quay lại rồi! Chạm vào để nói tiếp.':undefined); }
 }
 function callSub(lines,better){ const b=$('callSub'); b.replaceChildren(); if(better) b.append(enEl('p','cfix',better,'Nói đúng là: ')); lines.forEach(x=>b.append(x.lang==='vi'?viEl('p','cvi',x.text):enEl('p','cen',x.text))); b.scrollTop=0; }
@@ -2575,6 +2590,7 @@ async function callSay(lines,better){
   const L=lines.filter(x=>x&&x.text&&x.text.trim()); if(!call) return; const me=call, turn=(me.turn=(me.turn||0)+1);
   callSub(L,better); callSet('speak'); me.said=L.map(x=>x.text).join(' ');
   if(me.stopping){ await me.stopping; me.stopping=null; }
+  if(dict&&dict.rest) await dict.rest();
   const live=()=>call===me&&me.turn===turn&&me.st==='speak';
   if(!live()) return;
   let ok=false;
@@ -2598,7 +2614,7 @@ function ssSay(L){ // device voice that resolves when it is done; a language thi
     if(!SS) return setTimeout(res,1500);
     const say=L.filter(x=>hasVoice(x.lang==='vi'?'vi-VN':ACCENT)||x.lang!=='vi');
     if(!say.length) return setTimeout(res,2500);
-    try{ SS.cancel(); }catch{}
+    try{ if(SS.speaking||SS.pending) SS.cancel(); }catch{}
     const us=ssSpeak(say), chars=say.reduce((a,x)=>a+x.text.length,0), t=setTimeout(()=>fin(),4000+chars*130/rateOf(true));
     const last=us[us.length-1], fin=()=>{ clearTimeout(t); clearInterval(iv); res(); }; let quiet=0;
     // some browsers never report the end of speech: also watch whether anything is still being said
@@ -2607,14 +2623,14 @@ function ssSay(L){ // device voice that resolves when it is done; a language thi
 function callErr(e){ if(!call) return; callSub([{text:e&&e.code==='rate_limited'?'Đường truyền hơi bận, bé đợi vài giây rồi nói lại nha.':'Rớt mạng xíu, bé nói lại câu đó nha.',lang:'vi'}]); call.st='speak'; callListen(); }
 function callEnd(){
   if(!call) return; const me=call, n=Math.floor((Date.now()-me.t0)/1000); clearInterval(me.tick); clearTimeout(me.quiet); clearTimeout(me.kt); call=null;
-  try{ if(dict) dict.stop().catch(()=>{}); if(tts) tts.stop().catch(()=>{}); if(SS) SS.cancel(); }catch{}
+  try{ if(dict) dict.stop().catch(()=>{}); if(tts) tts.stop().catch(()=>{}); if(SS&&(SS.speaking||SS.pending)) SS.cancel(); }catch{}
   $('call').hidden=true; $('callText').blur(); $('vbFab').hidden=!S.onboarded||location.hash!=='#room';
   if(me.turns){ M().push({r:'me',sys:true,call:true,t:'Cuộc gọi thoại '+Math.floor(n/60)+' phút '+(n%60)+' giây'}); store.saveDay(day); renderChat(); scrollEnd(); }
 }
 $('btnCall').onclick=callOpen; $('callEnd').onclick=callEnd;
 $('callAv').onclick=()=>{
   if(!call) return;
-  if(call.st==='speak'){ call.turn++; try{ if(tts) tts.stop().catch(()=>{}); if(SS) SS.cancel(); }catch{} call.spokeEnd=Date.now(); callListen(); if(call.mode!=='tap') return; }
+  if(call.st==='speak'){ call.turn++; try{ if(tts) tts.stop().catch(()=>{}); if(SS&&(SS.speaking||SS.pending)) SS.cancel(); }catch{} call.spokeEnd=Date.now(); callListen(); if(call.mode!=='tap') return; }
   if(call.mode==='kb'){ $('callText').focus(); return; }
   if(call.st==='mute'){ $('callMute').click(); return; }
   if(call.st==='listen'&&call.mode==='tap'){ if((call.buf+call.part).trim()) callSend((call.buf+' '+call.part).trim()); return; }
@@ -2628,7 +2644,7 @@ $('callMode').onclick=()=>{ if(!call) return; const f=call.mode!=='free'; call.m
 // the phone keyboard may put the sentence just sent back into the box: leave that part out
 function kbFresh(){ const v=$('callText').value.trim(), l=call.kbLast||''; return l&&v.startsWith(l)?v.slice(l.length).trim():v; }
 $('callText').addEventListener('input',()=>{ if(!call) return; clearTimeout(call.kt);
-  if(call.st!=='kb'){ call.early=true; if(call.mode==='kb'&&call.st==='speak'&&kbFresh().length>1){ call.turn++; try{ if(tts) tts.stop().catch(()=>{}); if(SS) SS.cancel(); }catch{} callListen(); } return; } const v=$('callText').value; if(v.trim()) call.kt=setTimeout(callKbSend,2200); });
+  if(call.st!=='kb'){ call.early=true; if(call.mode==='kb'&&call.st==='speak'&&kbFresh().length>1){ call.turn++; try{ if(tts) tts.stop().catch(()=>{}); if(SS&&(SS.speaking||SS.pending)) SS.cancel(); }catch{} callListen(); } return; } const v=$('callText').value; if(v.trim()) call.kt=setTimeout(callKbSend,2200); });
 function callKbSend(){ if(!call||call.st!=='kb') return; clearTimeout(call.kt); const v=$('callText').value.trim(); if(!v) return; $('callText').value=''; call.kbLast=v; callSend(v); }
 $('callKb').addEventListener('submit',e=>{ e.preventDefault(); callKbSend(); });
 
