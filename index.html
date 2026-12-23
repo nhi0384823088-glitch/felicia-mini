@@ -446,6 +446,8 @@ button,.tabs a{border-radius:0;box-shadow:2px 3px 0 rgba(0,0,0,.2);background:va
 button:active{box-shadow:1px 1px 0 rgba(0,0,0,.2)}
 input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{border-radius:0;box-shadow:2px 3px 0 rgba(0,0,0,.2)}
 .tabs a{background:var(--paper)}
+#call.kb #callWho{grid-column:1/-1}
+#callWho{margin:2px 24px 0;text-align:center;font-size:15px;line-height:1.3;color:#fff}
 #earBar{position:fixed;z-index:999;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;background:#fbe27a;color:#2a2622;padding:8px 14px;font-size:16px;line-height:1.3}
 [hidden]{display:none!important}
 .drbar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1233,10 +1235,10 @@ const Brain=(()=>{
   const pick=a=>a[Math.floor(Math.random()*a.length)], shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
   /* each character's own way of reacting */
   const SAY={
-    felicia:{ok:[['Good.','Tốt.'],['Not bad, love.','Không tệ nha cưng.'],['Fine. I like that.','Được. Anh thích vậy.']],mm:[['I see.','Ra vậy.'],['Okay, love.','Rồi, cưng.']],again:['Say it again properly, love.','Nói lại cho đúng coi cưng.'],pr:['Chuẩn luôn!','Vợ anh có khác.'],vi:'Anh hiểu mà. Nói tiếng Anh thử đi bé, ví dụ như này nè:',help:'Câu này nghĩa là',stuck:'Bí hả bé? Anh chỉ cho nè.',sc:['Sai rồi beee ơiii!','Tập trung coi bé!'],sum:n=>`Hôm nay bé nói với anh ${n} câu. Mai vô nói tiếp, anh chờ.`,end:['That is all for this topic. Pick another one, love.','Hết chủ đề này rồi. Chọn cái khác đi cưng.']},
-    tao:{ok:[['Very good!','Giỏi lắm!'],['Well done, sweetie!','Làm tốt lắm em!'],['Lovely answer!','Câu trả lời hay lắm!']],mm:[['I see, sweetie.','Cô hiểu rồi.'],['Thank you for telling me.','Cảm ơn em đã kể.']],again:['Almost! Try one more time.','Gần đúng rồi! Thử lại lần nữa nha.'],pr:['Giỏi quá em!','Đúng rồi nè!'],vi:'Cô hiểu rồi. Mình thử nói bằng tiếng Anh nha em, ví dụ:',help:'Câu này nghĩa là',stuck:'Không sao đâu em, cô gợi ý nè.',sc:['Không sao đâu em, mình thử lại nha!','Em gần đúng rồi đó!'],sum:n=>`Hôm nay em nói được ${n} câu với cô. Mai mình học tiếp nha.`,end:['That is all for this topic. Pick a new one, sweetie!','Hết chủ đề này rồi. Em chọn chủ đề mới nha!']},
-    ech:{ok:[['Nice one, mate!','Ngon nha mày!'],['Ha! Good one!','Ha! Được đó!'],['No way, really?','Ủa thiệt hả?']],mm:[['Righto, mate.','Rồi, ok mày.'],['Fair enough.','Nghe cũng được.']],again:['Oi, say that again, mate!','Ê, nói lại coi mày!'],pr:['Đỉnh nha mày!','Ghê ta!'],vi:'Tao hiểu rồi. Mà nói tiếng Anh đi mày, kiểu vầy nè:',help:'Câu này nghĩa là',stuck:'Bí hả? Tao chỉ cho, nhớ trả tao ly trà sữa.',sc:['U là trời, nói lại coi!','Xỉu ngang luôn á mày!'],sum:n=>`Nay mày nói được ${n} câu. Cũng ra gì đó, mai vô tiếp.`,end:['That is it, mate! Pick another topic.','Hết rồi mày! Chọn chủ đề khác đi.']},
-    mun:{ok:[['Acceptable.','Chấp nhận được.'],['Correct. Next.','Đúng. Tiếp theo.'],['Good. Continue.','Tốt. Tiếp tục.']],mm:[['Noted.','Tôi đã ghi nhận.'],['Very well.','Được rồi.']],again:['Incorrect. Say it again.','Chưa đúng. Nói lại.'],pr:['Đạt.','Chính xác.'],vi:'Tôi hiểu. Cô hãy nói bằng tiếng Anh, ví dụ:',help:'Câu này nghĩa là',stuck:'Tôi chỉ một lần thôi, nghe cho kỹ.',sc:['Sai. Cô nói lại cho tôi.','Cô có đang tập trung không?'],sum:n=>`Hôm nay cô báo cáo ${n} câu. Mai tiếp tục đúng giờ.`,end:['This topic is finished. Choose another.','Chủ đề này đã xong. Cô chọn chủ đề khác.']}};
+    felicia:{short:'Bé nói thiếu ý rồi, nói nguyên câu cho anh nghe.',off:'Ủa anh đâu có hỏi vậy. Anh hỏi là',ok:[['Good.','Tốt.'],['Not bad, love.','Không tệ nha cưng.'],['Fine. I like that.','Được. Anh thích vậy.']],mm:[['I see.','Ra vậy.'],['Okay, love.','Rồi, cưng.']],again:['Say it again properly, love.','Nói lại cho đúng coi cưng.'],pr:['Chuẩn luôn!','Vợ anh có khác.'],vi:'Anh hiểu mà. Nói tiếng Anh thử đi bé, ví dụ như này nè:',help:'Câu này nghĩa là',stuck:'Bí hả bé? Anh chỉ cho nè.',sc:['Sai rồi beee ơiii!','Tập trung coi bé!'],sum:n=>`Hôm nay bé nói với anh ${n} câu. Mai vô nói tiếp, anh chờ.`,end:['That is all for this topic. Pick another one, love.','Hết chủ đề này rồi. Chọn cái khác đi cưng.']},
+    tao:{short:'Em nói còn thiếu ý nè, mình nói đủ câu nha.',off:'Hình như em trả lời lạc đề rồi. Cô hỏi là',ok:[['Very good!','Giỏi lắm!'],['Well done, sweetie!','Làm tốt lắm em!'],['Lovely answer!','Câu trả lời hay lắm!']],mm:[['I see, sweetie.','Cô hiểu rồi.'],['Thank you for telling me.','Cảm ơn em đã kể.']],again:['Almost! Try one more time.','Gần đúng rồi! Thử lại lần nữa nha.'],pr:['Giỏi quá em!','Đúng rồi nè!'],vi:'Cô hiểu rồi. Mình thử nói bằng tiếng Anh nha em, ví dụ:',help:'Câu này nghĩa là',stuck:'Không sao đâu em, cô gợi ý nè.',sc:['Không sao đâu em, mình thử lại nha!','Em gần đúng rồi đó!'],sum:n=>`Hôm nay em nói được ${n} câu với cô. Mai mình học tiếp nha.`,end:['That is all for this topic. Pick a new one, sweetie!','Hết chủ đề này rồi. Em chọn chủ đề mới nha!']},
+    ech:{short:'Nói cụt ngủn vậy má, nói nguyên câu coi.',off:'Ủa trả lời gì kỳ vậy. Tao hỏi là',ok:[['Nice one, mate!','Ngon nha mày!'],['Ha! Good one!','Ha! Được đó!'],['No way, really?','Ủa thiệt hả?']],mm:[['Righto, mate.','Rồi, ok mày.'],['Fair enough.','Nghe cũng được.']],again:['Oi, say that again, mate!','Ê, nói lại coi mày!'],pr:['Đỉnh nha mày!','Ghê ta!'],vi:'Tao hiểu rồi. Mà nói tiếng Anh đi mày, kiểu vầy nè:',help:'Câu này nghĩa là',stuck:'Bí hả? Tao chỉ cho, nhớ trả tao ly trà sữa.',sc:['U là trời, nói lại coi!','Xỉu ngang luôn á mày!'],sum:n=>`Nay mày nói được ${n} câu. Cũng ra gì đó, mai vô tiếp.`,end:['That is it, mate! Pick another topic.','Hết rồi mày! Chọn chủ đề khác đi.']},
+    mun:{short:'Câu trả lời thiếu ý. Cô nói đủ câu cho tôi.',off:'Cô trả lời sai trọng tâm. Tôi hỏi là',ok:[['Acceptable.','Chấp nhận được.'],['Correct. Next.','Đúng. Tiếp theo.'],['Good. Continue.','Tốt. Tiếp tục.']],mm:[['Noted.','Tôi đã ghi nhận.'],['Very well.','Được rồi.']],again:['Incorrect. Say it again.','Chưa đúng. Nói lại.'],pr:['Đạt.','Chính xác.'],vi:'Tôi hiểu. Cô hãy nói bằng tiếng Anh, ví dụ:',help:'Câu này nghĩa là',stuck:'Tôi chỉ một lần thôi, nghe cho kỹ.',sc:['Sai. Cô nói lại cho tôi.','Cô có đang tập trung không?'],sum:n=>`Hôm nay cô báo cáo ${n} câu. Mai tiếp tục đúng giờ.`,end:['This topic is finished. Choose another.','Chủ đề này đã xong. Cô chọn chủ đề khác.']}};
   /* mistakes Vietnamese learners make most: [pattern, correction, why in English, why in Vietnamese] */
   const BASE='go|like|love|want|need|have|live|work|think|know|eat|drink|play|study|learn|miss|agree|cook|sleep|feel|make|watch|listen|hate|buy|see';
   const V3={go:'goes',have:'has',do:'does',watch:'watches',miss:'misses',study:'studies'}, third=v=>V3[v]||v+'s';
@@ -1280,6 +1282,44 @@ const Brain=(()=>{
     if(t===from) return null;
     return {better:nice(t)+(/[?]\s*$/.test(text)?'?':'.'),en:why[0][0],vi:why[0][1]};
   }
+  /* The learner's own answer, set beside the sample answers: small words that are missing, extra or changed are put right,
+     and the learner's own content (another time, food, person) is kept. */
+  const SMALL=/^(a|an|the|to|at|in|on|of|for|with|by|is|am|are|was|were|do|does|did|my|and|i|it|he|she|they|we)$/;
+  function near(t,x){
+    const A=clean(t).split(' ').filter(Boolean); let best=null;
+    const eq=(p,q)=>p===q||p.replace(/s$/,'')===q.replace(/s$/,'')&&p.length>3;
+    for(const s of x.a){ const B=clean(s.en).split(' '), n=A.length, m=B.length, D=Array.from({length:n+1},(_,i)=>Array.from({length:m+1},(_,j)=>i&&j?0:i+j));
+      const c=(p,q)=>p===q?0:eq(p,q)?.4:SMALL.test(p)!==SMALL.test(q)?2:1;
+      for(let i=1;i<=n;i++) for(let j=1;j<=m;j++) D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+c(A[i-1],B[j-1]));
+      const ops=[]; let i=n,j=m; while(i||j){ if(i&&j&&D[i][j]===D[i-1][j-1]+c(A[i-1],B[j-1])) ops.unshift([A[--i],B[--j]]); else if(j&&D[i][j]===D[i][j-1]+1) ops.unshift([null,B[--j]]); else ops.unshift([A[--i],null]); }
+      const hit=ops.filter(([p,q])=>p&&q&&!SMALL.test(q)&&!/^(yes|no)$/.test(q)&&eq(p,q)).length;
+      if(hit&&(!best||hit-D[n][m]*.5>best.k)) best={k:hit-D[n][m]*.5,ops,s}; }
+    if(!best) return null; const O=best.ops, out=[], add=[], wrong=[];
+    O.forEach(([p,q],i)=>{ const l=O[i-1], g=O[i+1], ok=z=>!z||(z[0]&&z[1]);
+      if(p&&q){ if(p!==q&&SMALL.test(p)&&SMALL.test(q)&&!/^(my|and|i|it|he|she|they|we)$/.test(p)&&!/^(my|and|i|it|he|she|they|we)$/.test(q)&&!(/^(a|an|the)$/.test(p)&&/^(a|an|the)$/.test(q))){ out.push(q); wrong.push([p,q]); } else out.push(p); }
+      else if(q){ if(SMALL.test(q)&&!/^(and)$/.test(q)&&ok(l)&&ok(g)&&(g||l)){ out.push(q); add.push(q); } }
+      else out.push(p); });
+    if(!add.length&&!wrong.length) return null; const w=(add[0]||wrong[0][1]);
+    return {better:nice(out.join(' ').replace(/^(yes|no) (?=i\b|he|she|it|they|we)/,'$1, '))+'.',en:'One small word is missing or wrong.',vi:add.length?'Bé thiếu chữ "'+add.slice(0,2).join('", "')+'".':'Chỗ này dùng "'+w+'", không dùng "'+wrong[0][0]+'".'};
+  }
+  const VERB=new RegExp("\\b(am|is|are|was|were|be|do|does|did|have|has|had|can|could|will|would|should|must|let|let's|don't|doesn't|didn't|can't|won't|isn't|aren't|wasn't|i'm|i'll|i've|i'd|it's|he's|she's|they're|we're|you're|there's|"+BASE+"|"+Object.keys(PAST).join('|')+"|"+Object.values(PAST).join('|')+"|wake|get|got|walk|listen|clean|give|gave|take|took|come|came|say|said|tell|told|call|try|help|stay|sit|run|read|write|teach|speak|use|wear|enjoy|prefer|start|finish|rain|rains|wait|cry|laugh|smile|travel|visit|bring|put|keep|ask|leave|sing|dance|swim|drive|ride)(s|es|ing|ed)?\\b");
+  /* what is wrong with an answer that breaks no grammar rule: too short, or about something else */
+  function lack(t,x){
+    const w=clean(t), n=w.split(' ').filter(Boolean).length; if(x.strict) return null;
+    if(/^(yes|no|yeah|yep|nope|maybe|ok|okay|sure|of course|not really)?( (i|he|she|it|they|we|you|there) (do|does|did|am|is|are|was|were|can|have|has|will|would)( not)?| (i|he|she|it|they|we) (don't|doesn't|didn't|can't|haven't|won't|wasn't|isn't)| i'm not| of course| please| thank you)$/.test(' '+w)||/^(yes|no) (i|he|she|it|they|we)( a|')?[a-z' ]+$/.test(w)&&n<=4&&VERB.test(w)) return null;
+    const yn=/^(yes|yeah|yep|sure|of course|no|nope|not really|maybe|ok|okay)$/.test(w), no=/^(no|nope|not)/.test(w), s=(yn&&x.a.find(a=>no?/^no\b/i.test(a.en):/^yes\b/i.test(a.en)))||x.a[0];
+    if(yn) return {k:'short',s}; if(!VERB.test(w)){ if(x.a.some(a=>!VERB.test(clean(a.en)))) return null; // "Cold, please." is a whole answer
+      if(/^no\b/.test(w)){ const y=x.a.find(a=>/^no\b/i.test(a.en)); return y?{k:'short',s:y}:null; }
+      if(/^(i|he|she|it|they|we|you|my|yes)\b/.test(w)) return {k:'short',s};
+      for(const a of x.a){ if(/^(yes|no)\b/i.test(a.en)) continue; const p=clean(a.en).split(' '); let c=-1; p.forEach((z,i)=>{ if(VERB.test(z)||/^(at|by)$/.test(z)) c=i; }); if(c<0||c===p.length-1) continue; // put the learner's own words into the sample
+        const h=p.slice(0,c+1), l=w.split(' '); while(l.length>1&&h.includes(l[0])) l.shift(); if(/^(at|in|on|by|to|with|for|from)$/.test(l[0])) break; return {k:'short',s:{en:nice(h.concat(l).join(' '))+'.'}}; }
+      return {k:'short',s}; }
+    if(new RegExp('^('+BASE+') ').test(w)&&/^i\b/i.test(x.a[0].en)&&!/^(let|thank)/.test(w)) return {k:'short',s:{en:nice('i '+w)+'.'}}; // "watch TV": who?
+    if(x.a.some(a=>{ const p=flat(a.en).split(' '), q=flat(t).split(' '); return p[0]===q[0]&&p[1]===q[1]&&!/^(yes|no)$/.test(p[0]); })) return null;
+    const key=new Set([x.q,...x.a.map(a=>a.en)].join(' ').split(' ').map(clean).map(z=>z.replace(/s$/,'')).filter(z=>z&&!STOP.test(z)&&!SMALL.test(z)&&!/^(yes|no|what|who|where|when|why|how|can|will|would|have|has|had|go|get|some|there|tell)$/.test(z)));
+    const kin=/\b(because|time|day|night|morning|today|always|sometimes|usually|never|often)\b/.test(w);
+    return w.split(' ').some(z=>key.has(z.replace(/s$/,''))||[...key].some(q=>PAST[q]===z))||kin||n>=6?null:{k:'off',s:x.a[0]};
+  }
   const VW=/^(em|anh|bé|toi|tôi|khong|không|ko|yeu|nho|nha|di|đi|roi|la|gi|vay|cung|muon|thich|minh|co|an|uong|ngu|met|vui|buon|dang|chua|cam|on|xin|loi)$/;
   const isVi=t=>/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i.test(t)||(()=>{ const w=clean(t).split(' ').filter(Boolean); return w.length>0&&w.filter(x=>VW.test(x)).length/w.length>.6; })();
   const key=()=>day.mode==='daily'?'daily:'+(SETS['daily:'+day.topic]?day.topic:'Food you love'):day.mode;
@@ -1297,6 +1337,11 @@ const Brain=(()=>{
     if(/^(what|huh|i don'?t (know|understand)|i do not (know|understand)|help|sorry what)$/.test(w)) return wait({...ask(null,x),verdict:'none',tease_vi:c.help+' "'+x.vi+'" Bé có thể nói "'+x.a[0].en+'"'});
     const good=x.a.some(a=>same(a.en,w)); let f=good?null:fix(t);
     if(!f&&x.strict&&!good) f={better:x.a[0].en,en:'Look at the right answer.',vi:'Coi lại câu đúng nha.'};
+    const miss=ms=>{ let c=0; for(let i=ms.length-2;i>=0;i--){ if(ms[i].r==='ai'&&/\?\s*$/.test(ms[i].t)) break; if(ms[i].r!=='me'||ms[i].sys) continue; if(ms[i].fix) c++; else break; } return c; };
+    if(!f&&!good){ const pr=M().slice(0,-1).reverse().find(m=>m.r==='me'&&!m.sys), again=pr&&pr.fix&&same(pr.fix.better,w); if(!again) f=near(t,x)||null; }
+    if(!f&&!good&&miss(M())<2){ const pr=M().slice(0,-1).reverse().find(m=>m.r==='me'&&!m.sys), again=pr&&pr.fix&&same(pr.fix.better,w), z=again?null:lack(t,x);
+      if(z) f=z.k==='short'?{better:z.s.en,en:'Say a full sentence.',vi:c.short}:{better:z.s.en,en:'That does not answer the question.',vi:c.off+' "'+x.vi+'"'}; }
+    if(f&&miss(M())>=3) f=null; // three goes at one sentence is enough
     if(f){ const ws=words(f.better).slice(0,2); return wait({reply:c.again[0],reply_vi:c.again[1],verdict:'fixed',tease_vi:pick(c.sc),fix:{better:f.better,simple:'',examples:x.a.map(a=>a.en).filter(e=>!same(e,f.better)).slice(0,2),words:ws,note_en:f.en,note_vi:f.vi}}); }
     const prev=M().slice(0,-1).reverse().find(m=>m.r==='me'&&!m.sys), sure=good||(prev&&prev.fix&&same(prev.fix.better,w));
     const s=pick(sure?c.ok:c.mm), n=L[i+1]||(call?hop():null); // a call goes straight on to the next topic
@@ -1339,17 +1384,23 @@ const Brain=(()=>{
     const A=flat(a).split(' '), best=alts.map(x=>[x,dist(A,flat(x).split(' '))]).sort((p,q)=>p[1]-q[1])[0], B=flat(best[0]).split(' ');
     if(isVi(a)) return wait({ok:false,better:best[0],also:'',why_vi:'Câu này cần nói bằng tiếng Anh nha.',far:true});
     const mi=B.filter(w=>!A.includes(w)), ex=A.filter(w=>!B.includes(w)), f=fix(a), q=l=>l.slice(0,3).map(w=>'"'+w+'"').join(', ');
-    const far=best[1]>Math.max(2,B.length*.5);
+    const far=best[1]>Math.max(2,B.length*.5)||!A.some(w=>B.includes(w));
     const why=f?f.vi:far?'Câu này khác câu mẫu nhiều quá. Coi câu mẫu rồi nói lại nha.':[mi.length?'Còn thiếu '+q(mi):'',ex.length?'dư hoặc sai '+q(ex):''].filter(Boolean).join(', ')+(mi.length||ex.length?'.':'Đủ chữ rồi mà sai thứ tự.');
     return wait({ok:false,better:best[0],also:'',why_vi:why[0].toUpperCase()+why.slice(1),far});
   }
-  return {SAY,RULES,turn,onCall,hint,recap,read,mean,card,word,drill,grade,fix,isVi,NO,DICT,SENT,SETS,DR};
+  return {SAY,RULES,turn,onCall,hint,recap,read,mean,card,word,drill,grade,fix,near,lack,isVi,NO,DICT,SENT,SETS,DR};
 })();
 /* Free conversation, only when the owner of this phone has added their own Google AI key.
    The key stays in this browser. Without it, or when Google does not answer, the built-in lessons carry on. */
 const Gem=(()=>{
   const K='felicia-mini:gkey', B='https://generativelanguage.googleapis.com/v1beta/models/', LIST=['gemini-flash-lite-latest','gemini-3.1-flash-lite','gemini-2.5-flash-lite','gemini-flash-latest'];
   let key='', at=0, why=''; try{ key=localStorage.getItem(K)||''; }catch{}
+  const known=()=>{ try{ return JSON.parse(localStorage.getItem(K+'-m'))||[]; }catch{ return []; } }; { const m=known(); if(m.length) LIST.splice(0,LIST.length,...m); }
+  async function look(k){ // the names change over time: ask Google for the small, fast text models of this key
+    const j=await (await fetch(B.slice(0,-1)+'?pageSize=200',{headers:{'x-goog-api-key':k}})).json(), v=n=>parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/)||[])[1]||0);
+    const l=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/','')).filter(n=>/^gemini-.*flash/.test(n)&&!/image|tts|audio|live|embed|robot|computer|preview|exp/.test(n));
+    const lite=l.filter(n=>/lite/.test(n)).sort((a,b)=>v(b)-v(a)), full=l.filter(n=>!/lite/.test(n)).sort((a,b)=>v(b)-v(a)), m=[...lite.slice(0,3),...full.slice(0,3)];
+    if(m.length){ LIST.splice(0,LIST.length,...m); at=0; try{ localStorage.setItem(K+'-m',JSON.stringify(m)); }catch{} } }
   const fail=(code,m)=>Object.assign(Error(m||code),{code});
   async function one(model,k,prompt,quick,sound){
     const c=new AbortController(), t=setTimeout(()=>c.abort(),20000);
@@ -1371,13 +1422,13 @@ const Gem=(()=>{
   return {on:()=>!!key, why:()=>WHY[why]||'', json:p=>ask(key,p),
     hear:async s=>String((await ask(key,'Write down exactly what this person says. They are Vietnamese and learning English: they may speak English, Vietnamese, or both mixed. Write each language in its own spelling. Keep their grammar mistakes; never correct, translate or answer. If there is no clear speech, use an empty text. Return only JSON: {"text":""}',s)).text||'').trim(),
     async or(ai,own){ if(key){ try{ return await ai(); }catch(e){ console.warn('ai',e.code); setTimeout(()=>showErr((WHY[e.code]||'AI đang lỗi.')+' Tạm nói theo bài có sẵn nha.'),50); } } return own(); },
-    async set(k){ k=k.trim(); if(!k) throw fail('key'); await ask(k,'Return only JSON: {"ok":true}'); key=k; try{ localStorage.setItem(K,k); }catch{} },
-    clear(){ key=''; why=''; try{ localStorage.removeItem(K); }catch{} }, msg:e=>WHY[e&&e.code]||'Chưa bật được, bé thử lại nha.'};
+    async set(k){ k=k.trim(); if(!k) throw fail('key'); await look(k).catch(()=>{}); await ask(k,'Return only JSON: {"ok":true}'); key=k; try{ localStorage.setItem(K,k); }catch{} },
+    clear(){ key=''; why=''; try{ localStorage.removeItem(K); localStorage.removeItem(K+'-m'); }catch{} }, msg:e=>WHY[e&&e.code]||'Chưa bật được, bé thử lại nha.'};
 })();
 function freeTalk(){ const vi=call.talk==='vi'; return `FREE TALK: this call has no fixed topic and overrides Situation. The learner may confide in you or ask you anything. FIRST answer what they actually said or asked, directly and honestly, like someone close who listens; if they ask a question, give a real answer; only then, if it fits, ask one short follow-up about the same thing. Never steer back to a lesson topic. If they share something painful, do not tease or scold: comfort them first, and give any corrected sentence gently in note_vi. If they talk about hurting themselves, drop the act, answer in plain caring words, and ask them to reach someone they trust or call 115 now. If you do not know a fact, say so.
 LANGUAGE: right now you speak ${vi?'VIETNAMESE':'ENGLISH'}. The learner can switch at any time, in either language, just by asking (such as "speak Vietnamese", "nói tiếng Việt đi", "nói tiếng Anh với bé"). Obey at once and keep that language until they ask to change again. Set talk to "vi" or "en": the language you speak from this turn on. A request to switch is never a mistake to correct.
 When talk is "vi": ignore every teaching rule above. Just talk like a real friend on the phone, in natural spoken Vietnamese, in your own character voice and pronouns, whatever language they used. Put all you say in chat_vi (1 to 3 sentences, never asking them to repeat in English); say_en "", reply "", tease_vi "", verdict "none", fix null.
-When talk is "en": the rules above apply, and your reply is in English.
+When talk is "en": the rules above apply, and your reply is in English. Do not let mistakes pass: check grammar, missing words and word choice in EVERY sentence. A bare word or a cut-off answer that needs a full sentence is also "fixed": say in note_vi what is missing, and make better a full sentence that keeps their own meaning. If they did not answer your question, say so in character before going on. Fix first; ask nothing new until they have said it again. After two tries at the same sentence, let it go and carry on. Real short answers people do give ("Yes, I do.", "Not really.") are fine.
 `; }
 /* The browser's own speech recognition, in the shape the app's microphone code expects.
    It listens only on the learner's turn: a phone cannot record and speak well at the same time. */
@@ -1969,7 +2020,7 @@ async function respond(){
     const lf=last&&last.fix;
     const out=viTalk?[{text:S_(r.chat_vi),lang:'vi'}]:viMode?[{text:S_(r.chat_vi),lang:'vi'},{text:S_(r.say_en)}]
       :[S.viVoice?{text:S_(r.tease_vi),lang:'vi'}:{}, lf&&lf.noteEn&&!lf.scold?{text:lf.noteEn}:{}, S.viVoice&&lf&&lf.note?{text:lf.note,lang:'vi'}:{}, {text:reply}];
-    if(call&&lf){ const V=t=>({text:S_(t),lang:'vi'}); callSay([V(r.tease_vi),V(lf.note),V(HOW[S.char]||HOW.felicia),{text:lf.better},{text:reply}],lf.better); }
+    if(call&&lf){ const V=t=>({text:S_(t),lang:'vi'}); callSay([V(r.tease_vi),V(lf.note),{...V(HOW[S.char]||HOW.felicia),hide:1},{text:lf.better,hide:1},{text:reply}],lf.better); }
     else if(call) callSay(out,lf&&lf.better); else if(S.speak&&inRoom()) speakLines(out);
     face(r.verdict==='fixed'?'mad':'happy'); if(r.verdict==='correct') bounce();
   }catch(e){
@@ -2700,12 +2751,14 @@ function callHello(){ if(!call) return; if(busy){ callSet('think'); return; } //
   if(!call.turns) { const q=Gem.on()?callOpenLine():Brain.onCall(), hi=HELLO[S.char]||HELLO.felicia; if(call.mode==='kb'){ callSub([{text:hi},{text:q}]); speakLines([{text:hi},{text:q}]); } else { callSay([{text:hi},{text:q}]); return; } }
   if(call.mode==='kb'){ callSet('kb'); return; }
   if(call.st==='ring') callSet('listen'); callHeld(); }
+function callWho(){ let b=$('callWho'); if(!b){ b=el('p'); b.id='callWho'; $('callTime').after(b); } const w=Gem.on()&&Gem.why(); b.textContent=!Gem.on()?'Nói theo bài có sẵn (AI chưa bật)':w?w+' Tạm nói theo bài có sẵn.':'AI đang bật, bé nói gì cũng được'; }
 function callHeld(){ // words said while the page could not take them yet
   const h=call.held; call.held=''; if(h&&call.st==='listen'){ call.spokeEnd=0; callHear(h,true); } }
 function callUI(){
   $('call').classList.toggle('kb',call.mode==='kb'); $('callKb').hidden=call.mode!=='kb';
   ['callMute','callLang'].forEach(i=>$(i).hidden=call.mode==='kb'); $('callMute').hidden=call.mode!=='free'; if(dict&&dict.own) $('callLang').hidden=true;
   $('callMode').hidden=true;
+  callWho();
   $('callMode').textContent=call.mode==='free'?'Đổi sang giọng Claude (mỗi lượt chạm 1 cái)':'Đổi sang rảnh tay (giọng của máy)';
   $('callMute').setAttribute('aria-pressed',String(call.mute)); $('callMute').lastElementChild.textContent=call.mute?'Bật mic':'Tắt mic';
   $('callLangT').textContent=call.lang==='en'?'Anh':'Việt';
@@ -2771,8 +2824,8 @@ function callMicState(state,reason){
   if(reason==='deaf'){ call.mode='kb'; callUI(); callSet('kb','iPhone chưa cho trang nghe. Bé bấm micro trên bàn phím rồi nói, ngừng một chút là tự gửi.'); $('callDiag').textContent='Mã kiểm tra: '+dict.trace(); return; }
   if(call.st==='listen'){ if(call.buf||call.part) callSend((call.buf+' '+call.part).trim()); else callSet('tap',reason==='hidden'?'Bé quay lại rồi! Chạm vào để nói tiếp.':undefined); }
 }
-function callSub(lines,better){ const b=$('callSub'); b.replaceChildren(); if(better) b.append(enEl('p','cfix',better,'Nói đúng là: ')); lines.forEach(x=>b.append(x.lang==='vi'?viEl('p','cvi',x.text):enEl('p','cen',x.text))); b.scrollTop=0; }
-async function callSay(lines,better){
+function callSub(lines,better){ const b=$('callSub'); b.replaceChildren(); if(better) b.append(enEl('p','cfix',better,'Nói đúng là: ')); lines.filter(x=>!x.hide).forEach(x=>b.append(x.lang==='vi'?viEl('p','cvi',x.text):enEl('p','cen',x.text))); b.scrollTop=0; }
+async function callSay(lines,better){ if(call) callWho();
   const L=lines.filter(x=>x&&x.text&&x.text.trim()); if(!call) return; const me=call, turn=(me.turn=(me.turn||0)+1);
   callSub(L,better); callSet('speak'); me.said=L.map(x=>x.text).join(' ');
   if(me.stopping){ await me.stopping; me.stopping=null; }
