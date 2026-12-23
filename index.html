@@ -1436,8 +1436,8 @@ const Ear=(()=>{
   const home=/\.github\.io$|^localhost$/.test(location.hostname), AC=self.AudioContext||self.webkitAudioContext;
   if(!phone||!home||!AC||!navigator.mediaDevices||!self.DecompressionStream) return WebEar;
   const on={partial:[],final:[],state:[]}, emit=(k,v)=>on[k].slice().forEach(f=>f(v)), sub=k=>f=>{ on[k].push(f); return ()=>on[k].splice(on[k].indexOf(f),1); };
-  let want=false, run=0, stream=null, ctx=null, node=null, w=null, ready=false, p=0, gen=0, feeding=false, t0=0, peak=0, flushed=null, log='';
-  const hold=()=>!!call&&(call.st!=='listen'||Date.now()-(call.spokeEnd||0)<250);
+  let want=false, run=0, stream=null, ctx=null, node=null, src=null, w=null, ready=false, p=0, gen=0, feeding=false, t0=0, peak=0, flushed=null, log='';
+  const hold=()=>!!call&&call.st!=='listen';
   const bar=document.createElement('div'); bar.id='earBar'; bar.hidden=true; bar.setAttribute('role','status'); document.body.append(bar);
   const show=()=>{ bar.hidden=!want||ready; bar.textContent=p<1?'Đang tải bộ nghe, chỉ lần đầu thôi: '+Math.floor(p*100)+'%':'Đang mở bộ nghe…'; };
   function reset(){ gen++; if(ready) w.postMessage({k:'reset',gen}); }
@@ -1458,24 +1458,35 @@ const Ear=(()=>{
     if(g!==gen) return; if(t==null){ if(w) await new Promise(r=>{ const k=setTimeout(r,9000); late=()=>{ clearTimeout(k); late=null; r(); }; w.postMessage({k:'write',gen:g,x}); }); return; }
     emit('state',{state:'quiet'}); if(t) emit('final',{text:t+' '}); }); };
   function gone(why){ log=why; if(w) w.terminate(); w=null; ready=false; if(flushed) flushed(); if(want) quit('deaf'); }
-  function close(){ if(node){ node.onaudioprocess=null; try{ node.disconnect(); }catch{} } if(stream) stream.getTracks().forEach(t=>{ t.onended=null; t.stop(); }); if(ctx) ctx.close().catch(()=>{}); node=stream=ctx=null; feeding=false; show(); }
+  function close(){ release(); if(ctx) ctx.close().catch(()=>{}); ctx=null; sound('auto'); show(); }
   function quit(reason){ want=false; run++; close(); emit('state',{state:'idle',reason}); }
   async function start(){
     if(want){ want=false; close(); } want=true; const me=++run; feeding=false; show(); boot();
-    try{
-      ctx=new AC(); const c=ctx; c.resume().catch(()=>{});
+    try{ if(!ctx) ctx=new AC(); ctx.resume().catch(()=>{}); await mic(me); emit('state',{state:'listening'}); }
+    catch(e){ if(me===run){ want=false; close(); } throw {code:e&&e.code==='stopped'?'stopped':e&&/NotAllowed|Security/.test(e.name)?'not_granted':'unavailable'}; }
+  }
+  /* The phone plays nothing aloud while it records: the microphone is let go for the character's turn and taken again after it. */
+  const sound=k=>{ try{ if(navigator.audioSession) navigator.audioSession.type=k; }catch{} }; // 'playback' is heard even with the ringer off
+  let opening=false;
+  async function mic(me){
+    if(stream||opening) return; opening=true; const c=ctx;
+    try{ sound('auto');
       const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});
-      if(me!==run){ s.getTracks().forEach(t=>t.stop()); throw {code:'stopped'}; }
+      if(me!==run||!want){ s.getTracks().forEach(t=>t.stop()); throw {code:'stopped'}; }
       stream=s; s.getTracks()[0].onended=()=>{ if(me===run) quit('upstream_error'); };
       c.resume().catch(()=>{}); node=c.createScriptProcessor(4096,1,1); node.onaudioprocess=e=>{
         const now=want&&ready&&!hold(); if(now&&!feeding){ w.postMessage({k:'cloud',on:Gem.on()&&!dr.mic}); reset(); t0=Date.now(); peak=0; } feeding=now; if(!now) return;
         const x=new Float32Array(e.inputBuffer.getChannelData(0)); if(!peak) for(const v of x) if(v){ peak=1; break; }
         if(!peak&&Date.now()-t0>6000){ log='im lang'; return quit('deaf'); }
         w.postMessage({k:'sound',gen,rate:c.sampleRate,x},[x.buffer]); };
-      c.createMediaStreamSource(s).connect(node); node.connect(c.destination);
-      emit('state',{state:'listening'});
-    }catch(e){ if(me===run){ want=false; close(); } throw {code:e&&e.code==='stopped'?'stopped':e&&/NotAllowed|Security/.test(e.name)?'not_granted':'unavailable'}; }
+      src=c.createMediaStreamSource(s); src.connect(node); node.connect(c.destination);
+    } finally { opening=false; }
   }
+  function release(){ feeding=false; if(node){ node.onaudioprocess=null; try{ node.disconnect(); src.disconnect(); }catch{} } if(stream) stream.getTracks().forEach(t=>{ t.onended=null; t.stop(); }); node=stream=src=null; }
+  const rest=async()=>{ if(want&&stream){ release(); await new Promise(r=>setTimeout(r,150)); } if(want){ sound('playback'); await new Promise(r=>setTimeout(r,80)); } }; // before the character speaks
+  setInterval(()=>{ if(!want||!ctx||document.hidden) return;
+    if(call&&call.st==='speak'){ if(stream){ release(); sound('playback'); } }
+    else if(!stream&&!opening&&(!call||call.st==='listen')){ const me=run; emit('state',{state:'opening'}); mic(me).then(()=>emit('state',{state:'quiet'})).catch(()=>{ if(me===run&&want) quit('no_gesture'); }); } },120);
   async function stop(){
     if(!want) return; want=false; run++; const was=feeding; close();
     if(was&&ready) await new Promise(r=>{ const t=setTimeout(r,8000); flushed=()=>{ clearTimeout(t); r(); }; w.postMessage({k:'flush'}); }); flushed=null; await line;
@@ -1483,7 +1494,7 @@ const Ear=(()=>{
   }
   document.addEventListener('visibilitychange',()=>{ if(document.hidden&&want) quit('hidden'); });
   setInterval(()=>{ if(want&&ctx&&ctx.state!=='running') ctx.resume().catch(()=>{}); },1000);
-  return {own:true,active:()=>want,ready:()=>ready,onPartial:sub('partial'),onFinal:sub('final'),onState:sub('state'),trace:()=>log,start,stop,cut:()=>reset()};
+  return {own:true,active:()=>want,ready:()=>ready,onPartial:sub('partial'),onFinal:sub('final'),onState:sub('state'),trace:()=>log,rest,start,stop,cut:()=>reset()};
 })();
 let S={...DEF}, day=null, days={}, nb={mistakes:[],memory:[],vocab:[]}, sample=null, tts=null, dict=null, busy=false;
 
@@ -1587,7 +1598,41 @@ function streak(){
 }
 const mins = () => Math.floor(day.seconds/60);
 /* voice: Claude's voice when offered, else the phone's or browser's own voice */
-const SS = window.speechSynthesis || null;
+/* The lessons are read from recordings in giong/ (one British voice), so the character is heard on every phone.
+   Same shape as speechSynthesis; a sentence without a recording goes to the device's own voice. */
+const Loa=(()=>{
+  if(!/\.github\.io$|^localhost$/.test(location.hostname)||!self.Audio) return null;
+  const dev=window.speechSynthesis||null, a=new Audio(), q=[]; a.preload='auto';
+  let map=null, pack=null, now=null, url='', blessed=false;
+  const key=t=>t.replace(/[‘’]/g,"'").toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+  const load=fetch('giong/giong.json').then(r=>r.json()).then(async m=>{ pack=await (await fetch('giong/giong.mp3?v='+m.v)).blob(); map=m.at; }).catch(()=>{});
+  function clip(u){ // the whole line as one sound, or null
+    if(Gem.on()||!map||!pack||/^vi/i.test(u.lang||'')) return null;
+    const p=(map[key(u.text)]?[u.text]:u.text.split(/(?<=[.?!])\s+/)).map(key).filter(Boolean), at=p.map(k=>map[k]);
+    return at.length&&at.every(Boolean)?new Blob(at.map(([s,n])=>pack.slice(s,s+n)),{type:'audio/mpeg'}):null;
+  }
+  /* The device's voice can be silenced by the ringer switch. A quiet sound playing beside it puts the page on the media volume. */
+  const still=new Audio(); still.loop=true; still.src=URL.createObjectURL(new Blob([(()=>{ const n=8000, b=new DataView(new ArrayBuffer(44+n)), T=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0))); T(0,'RIFF'); b.setUint32(4,36+n,true); T(8,'WAVEfmt '); b.setUint32(16,16,true); b.setUint16(20,1,true); b.setUint16(22,1,true); b.setUint32(24,8000,true); b.setUint32(28,8000,true); b.setUint16(32,1,true); b.setUint16(34,8,true); T(36,'data'); b.setUint32(40,n,true); for(let i=0;i<n;i++) b.setUint8(44+i,128); return b.buffer; })()],{type:'audio/wav'}));
+  const phone=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1); let hushT=0;
+  const beside=on=>{ if(!phone) return; clearTimeout(hushT); if(on){ if(still.paused){ const p=still.play(); if(p) p.catch(()=>{}); } } else hushT=setTimeout(()=>still.pause(),150); };
+  const rate=r=>r==null||r>=.95?1:r>.5?.85:.7;
+  function next(){
+    if(now||!q.length) return; const u=now=q.shift(), done=()=>{ if(now!==u) return; now=null; beside(false); a.onended=a.onerror=null; try{ u.onend&&u.onend({}); }catch{} next(); };
+    const own=()=>{ if(now!==u) return; if(!dev) return done(); u.byDev=true; const d=new SpeechSynthesisUtterance(u.text); d.lang=u.lang; if(u.voice) d.voice=u.voice; d.rate=u.rate; d.volume=u.volume; d.onend=d.onerror=done; u.dev=d; beside(true); dev.speak(d); };
+    const b=u.text.trim()&&clip(u); if(!b) return own();
+    if(url) URL.revokeObjectURL(url); a.src=url=URL.createObjectURL(b); a.muted=false; a.preservesPitch=true; a.defaultPlaybackRate=a.playbackRate=rate(u.rate); a.onended=done; a.onerror=own;
+    const p=a.play(); if(p) p.catch(()=>{ if(now===u){ a.onended=a.onerror=null; own(); } });
+  }
+  // a phone lets a page play later on only if this player was first used inside a tap
+  addEventListener('click',()=>{ if(phone&&!still.blessed){ still.blessed=true; const p=still.play(); if(p) p.then(()=>{ if(!now) still.pause(); }).catch(()=>{ still.blessed=false; }); }
+    if(blessed||now||q.length||!pack||Gem.on()) return; blessed=true; const b=clip({text:'Yes.'})||clip({text:'Good.'}); if(!b) return; url=URL.createObjectURL(b); a.muted=true; a.src=url; const p=a.play(); if(p) p.then(()=>{ if(!now) a.pause(); a.muted=false; }).catch(()=>{ blessed=false; a.muted=false; }); },true);
+  return {has:t=>!!clip({text:t}), load,
+    get speaking(){ return !!now; }, get pending(){ return q.length>0; }, get paused(){ return false; },
+    getVoices:()=>dev?dev.getVoices():[], set onvoiceschanged(f){ if(dev) dev.onvoiceschanged=f; },
+    speak(u){ q.push(u); next(); },
+    cancel(){ q.length=0; const u=now; now=null; beside(false); a.onended=a.onerror=null; if(u){ if(u.byDev&&dev) dev.cancel(); else a.pause(); try{ u.onend&&u.onend({}); }catch{} } }};
+})();
+const SS = Loa || window.speechSynthesis || null;
 let ttsFails=0, ttsBroken=false, ssUnlocked=false, ttsSpoke=false, lastTtsErr='';
 // one British voice for everyone; choices saved by older versions are ignored
 const VOICE='buttery', ACCENT='en-GB';
@@ -2667,6 +2712,7 @@ function callUI(){
 }
 const MICWHY={upstream_error:'Mic hoặc dịch vụ nghe bị lỗi.',rate_limited:'Mic đang bận ở chỗ khác.',unavailable:'Máy này chưa hỗ trợ nghe thứ tiếng đang chọn.',not_granted:'Trang chưa được cho phép dùng mic.',dismissed:'Bé chưa bấm Cho phép mic.',viewer_stopped:'Mic đã bị bấm dừng.',time_limit:'Mic mở quá lâu nên tự tắt.',hidden:'Mic tắt vì bé rời trang.',deaf:'iPhone không đưa tiếng của bé vào trang.',no_gesture:'Cần chạm vào nhân vật để mở mic.'};
 function callDiag(){ if(!call||call.mode==='kb') return; clearTimeout(call.dt);
+  if(call.st==='speak'&&dict&&dict.own){ $('callDiag').textContent='Không nghe tiếng? Gạt nút im lặng bên hông máy, rồi bấm tăng âm lượng.'; return; }
   const on=dict&&dict.active(), n=call.heard||0;
   $('callDiag').textContent=(on?'Mic đang mở':'Mic đang đóng')+' · '+(n?'đã nghe được '+n+' lần':'chưa nghe được tiếng nào')+(call.why?' · '+(MICWHY[call.why]||'Lỗi mic')+' ('+call.why+(dict&&dict.ios?' '+dict.trace():'')+')':'');
   if(on&&call.st==='listen'&&!call.buf&&!call.part) call.dt=setTimeout(()=>{ if(call&&call.st==='listen'&&!call.buf&&!call.part) $('callDiag').textContent='Chưa nghe thấy tiếng bé. Coi lại máy có đang chọn đúng mic không, rồi nói to hơn chút nha.'; },8000);
