@@ -537,6 +537,7 @@ input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{bo
     <div class="subbar" id="subbar" hidden>
       <button id="btnHint">Bí quá, gợi ý đi</button>
       <button id="btnRecap">Tổng kết hôm nay</button>
+      <button type="button" id="btnAI" hidden>Bật AI</button>
     </div>
     <div class="replybar" id="replyBar" hidden><span class="rbl"><svg class="rbi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9363e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9,5 L4,10 L9,15 M4,10 H15 q5,0 5,5 v4"/></svg> Đang trả lời <b id="replyWho"></b></span><span id="replyTxt" class="rbt"></span><button type="button" id="replyX" aria-label="Bỏ trả lời">✕</button></div>
     <form class="composer" id="composer">
@@ -1265,6 +1266,7 @@ const Brain=(()=>{
     [/\bpeople is\b/g,'people are','People are, not is.','"People" là số nhiều nên dùng "are".'],
     [/\bi have (\d+|[a-z]+teen|twenty[a-z -]*) years? old\b/g,'i am $1 years old','Use am for age.','Nói tuổi dùng "I am", không dùng "I have".'],
     [/\bi want (go|eat|buy|sleep|see|be|learn|play|watch|drink|have|travel|talk|stay|cook|study)\b/g,'i want to $1','Say want to do something.','Sau "want" phải có "to" rồi mới tới động từ.'],
+    [/\b(don't|do not|doesn't|does not|didn't|did not) (like|love|want) (go|eat|buy|sleep|see|learn|play|watch|drink|travel|talk|cook|study|hang|meet|stay|be|do|say)\b/g,'$1 $2 to $3','Say like to do something.','Sau "like", "want" cần "to" trước động từ.'],
     [/\bi (like|love) (go|eat|buy|sleep|see|learn|play|watch|drink|travel|talk|cook|study)\b/g,'i $1 to $2','Say like to do something.','Sau "like" cần "to" trước động từ.'],
     [/\b(listen|listening) (music|songs|you|me)\b/g,'$1 to $2','Say listen to.','"Listen" luôn đi với "to".'],
     [/\b(go|went) to (shopping|home)\b/g,'$1 $2','No to here.','"Go shopping", "go home" không có "to".'],
@@ -1334,6 +1336,19 @@ const Brain=(()=>{
     const l=nb.mistakes.map(m=>SENT.get(clean(m.better))).filter(Boolean).concat(DR.daily.map(x=>({en:x.en[0],vi:x.vi}))).slice(0,8); return l.map(x=>({q:'How do you say: "'+x.vi+'"',vi:'Nói câu này bằng tiếng Anh.',a:[x],strict:true})); };
   const tail=(m,q)=>m.r==='ai'&&m.lang!=='vi'&&m.t.endsWith(q);
   function current(){ const L=setNow(), ms=M(); for(let i=ms.length-1;i>=0;i--){ if(ms[i].sys) return {L,i:-1}; const k=L.findIndex(x=>tail(ms[i],x.q)); if(k>=0) return {L,i:k}; } return {L,i:-1}; }
+  /* answer what was said before going on: [what to look for, one line for each character] */
+  const REACT=[
+    [/\b(hate (you|u)|(don't|do not) (love|like|miss|want|need) you|(don't|do not) (like|want) to .*with you|leave me alone|go away|break up)\b/,{felicia:['Ouch, love. That hurts.','Đau lòng nha cưng.'],tao:['Oh no, are you upset with me?','Ôi, em giận cô hả?'],ech:['Oi! That hurts, mate!','Ê! Đau lòng nha mày!'],mun:['I see. You are angry with me.','Tôi hiểu. Cô đang giận tôi.']}],
+    [/\b(love you|miss you|like you|need you)\b/,{felicia:['I love you too, silly.','Anh cũng thương bé, đồ ngốc.'],tao:['Aww, you are so sweet!','Ôi, em dễ thương quá!'],ech:['Aww, mate! Stop it!','Trời, sến quá mày!'],mun:['Thank you. That is kind.','Cảm ơn. Cô tử tế đấy.']}],
+    [/\b(sad|cry|crying|cried|lonely|upset|hurt|bad day|worried|scared|afraid|stressed)\b/,{felicia:['Come here, love. I am with you.','Lại đây nè cưng. Có anh đây.'],tao:['I am sorry to hear that, sweetie.','Nghe vậy cô thương em quá.'],ech:['Aw, mate. I am here for you.','Thương mày. Có tao đây.'],mun:['That sounds hard. Take your time.','Nghe vất vả quá. Cô cứ từ từ.']}],
+    [/\b(tired|sleepy|exhausted|sick|headache|busy|a lot of work)\b/,{felicia:['You work too hard. Rest a bit, love.','Bé ráng quá rồi. Nghỉ chút đi cưng.'],tao:['Please rest well, sweetie.','Em nhớ nghỉ ngơi nha.'],ech:['Go take a nap, mate!','Đi ngủ chút đi mày!'],mun:['Then rest. That is an order.','Vậy thì nghỉ đi. Đó là lệnh.']}],
+    [/\b(angry|mad|annoyed)\b/,{felicia:['Okay, okay. Do not be angry, love.','Rồi rồi. Đừng giận nữa cưng.'],tao:['It is okay to be angry.','Giận cũng không sao đâu em.'],ech:['Whoa, calm down, mate!','Từ từ, bình tĩnh mày!'],mun:['Calm down. I am listening.','Bình tĩnh. Tôi đang nghe.']}],
+    [/\b(sorry|my fault)\b/,{felicia:['It is okay. I forgive you.','Không sao. Anh tha cho bé.'],tao:['That is all right, sweetie.','Không sao đâu em.'],ech:['No worries, mate!','Có gì đâu mày!'],mun:['Apology accepted.','Tôi nhận lời xin lỗi.']}],
+    [/\b(hungry|thirsty)\b/,{felicia:['Go and eat something, love.','Đi ăn gì đi cưng.'],tao:['Eat something yummy, sweetie!','Ăn gì ngon ngon đi em!'],ech:['Let us get some food, mate!','Đi kiếm gì ăn đi mày!'],mun:['Eat first. Then continue.','Ăn đi đã. Rồi tiếp tục.']}],
+    [/\b(not (happy|good|fine|okay)|(don't|do not|can't|can not|hate) \w+)\b/,{felicia:['Oh, really? Fair enough, love.','Vậy hả? Cũng được, cưng.'],tao:['Oh, I understand.','À, cô hiểu rồi.'],ech:['Oh, not for you, hey?','Ờ, không phải gu mày ha?'],mun:['Understood. Not everyone does.','Hiểu rồi. Không phải ai cũng vậy.']}],
+    [/\b(happy|fun|great|excited|good day|beautiful|amazing)\b/,{felicia:['That makes me happy too.','Bé vui là anh vui.'],tao:['That is wonderful, sweetie!','Tuyệt quá em!'],ech:['Woohoo! Love that!','Quao! Thích ghê!'],mun:['Good. I am glad to hear it.','Tốt. Tôi mừng khi nghe vậy.']}],
+    [/\b(like|love|enjoy|favourite|favorite)\b/,{felicia:['Nice taste, love.','Gu được đó cưng.'],tao:['Oh, that sounds lovely!','Ồ, nghe thích quá!'],ech:['Same here, mate!','Tao cũng vậy nè!'],mun:['A good choice.','Lựa chọn tốt.']}]];
+  const react=t=>{ const w=clean(t), h=REACT.find(x=>x[0].test(w)); return h&&(h[1][S.char]||h[1].felicia); };
   const wait=v=>new Promise(r=>setTimeout(()=>r(v),350));
   const ask=(s,x)=>({reply:(s?s[0]+' ':'')+x.q,reply_vi:(s?s[1]+' ':'')+x.vi});
   function turn(){
@@ -1351,7 +1366,7 @@ const Brain=(()=>{
     if(f&&miss(M())>=3) f=null; // three goes at one sentence is enough
     if(f){ const ws=words(f.better).slice(0,2); return wait({reply:c.again[0],reply_vi:c.again[1],verdict:'fixed',tease_vi:pick(c.sc),fix:{better:f.better,simple:'',examples:x.a.map(a=>a.en).filter(e=>!same(e,f.better)).slice(0,2),words:ws,note_en:f.en,note_vi:f.vi}}); }
     const prev=M().slice(0,-1).reverse().find(m=>m.r==='me'&&!m.sys), sure=good||(prev&&prev.fix&&same(prev.fix.better,w));
-    const s=pick(sure?c.ok:c.mm), n=L[i+1]||(call?hop():null); // a call goes straight on to the next topic
+    const s=(!good&&react(t))||pick(sure?c.ok:c.mm), n=L[i+1]||(call?hop():null); // a call goes straight on to the next topic
     return wait({...(n?ask(s,n):{reply:s[0]+' '+c.end[0],reply_vi:s[1]+' '+c.end[1]}),verdict:sure?'correct':'none',praise:sure?pick(c.pr):'',new_words:n?words(n.q).slice(0,1):[]});
   }
   function hop(){ const i=TOPICS.findIndex(t=>t[0]===day.topic), t=TOPICS[(day.mode==='daily'?i+1:Math.max(0,i))%TOPICS.length][0]; day.mode='daily'; day.topic=t; day.cm[S.char]='daily:'+t; return SETS['daily:'+t][0]; }
@@ -1395,7 +1410,7 @@ const Brain=(()=>{
     const why=f?f.vi:far?'Câu này khác câu mẫu nhiều quá. Coi câu mẫu rồi nói lại nha.':[mi.length?'Còn thiếu '+q(mi):'',ex.length?'dư hoặc sai '+q(ex):''].filter(Boolean).join(', ')+(mi.length||ex.length?'.':'Đủ chữ rồi mà sai thứ tự.');
     return wait({ok:false,better:best[0],also:'',why_vi:why[0].toUpperCase()+why.slice(1),far});
   }
-  return {SAY,RULES,turn,onCall,hint,recap,read,mean,card,word,drill,grade,fix,near,lack,isVi,NO,DICT,SENT,SETS,DR};
+  return {SAY,RULES,REACT,react,turn,onCall,hint,recap,read,mean,card,word,drill,grade,fix,near,lack,isVi,NO,DICT,SENT,SETS,DR};
 })();
 /* Free conversation, only when the owner of this phone has added their own Google AI key.
    The key stays in this browser. Without it, or when Google does not answer, the built-in lessons carry on. */
@@ -2873,8 +2888,9 @@ function callEnd(){
   $('call').hidden=true; $('callText').blur(); $('vbFab').hidden=!S.onboarded||location.hash!=='#room';
   if(me.turns){ M().push({r:'me',sys:true,call:true,t:'Cuộc gọi thoại '+Math.floor(n/60)+' phút '+(n%60)+' giây'}); store.saveDay(day); renderChat(); scrollEnd(); }
 }
-function gemUI(m){ const on=Gem.on(); $('gemOff').hidden=on; $('gemOn').hidden=!on; $('lvCard').hidden=!on; $('gemMsg').textContent=m||''; }
+function gemUI(m){ const on=Gem.on(); $('gemOff').hidden=on; $('gemOn').hidden=!on; $('lvCard').hidden=!on; $('btnAI').hidden=on; $('gemMsg').textContent=m||''; }
 $('gemGo').onclick=async()=>{ const b=$('gemGo'); b.disabled=true; gemUI('Đang thử khoá…'); try{ await Gem.set($('gemKey').value); $('gemKey').value=''; gemUI(); }catch(e){ gemUI(Gem.msg(e)); } b.disabled=false; };
+$('btnAI').onclick=()=>{ location.hash='settings'; setTimeout(()=>{ $('gemCard').scrollIntoView({block:'start'}); vbToast('Bật xong thì nhân vật mới hiểu bé nói gì nha'); },150); };
 $('gemStop').onclick=()=>{ Gem.clear(); gemUI('Đã tắt. Giờ nhân vật nói theo bài có sẵn.'); };
 gemUI();
 $('btnCall').onclick=callOpen; $('callEnd').onclick=callEnd;
