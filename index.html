@@ -454,7 +454,10 @@ button:active{box-shadow:1px 1px 0 rgba(0,0,0,.2)}
 input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{border-radius:0;box-shadow:2px 3px 0 rgba(0,0,0,.2)}
 .tabs a{background:var(--paper)}
 #call.kb #callWho{grid-column:1/-1}
-#v-chat{position:relative}#iSet{position:absolute;z-index:3;right:14px;top:calc(12px + env(safe-area-inset-top,0px));width:50px;height:50px;min-height:0;padding:0;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+#v-chat{position:relative}#iProf{left:14px;overflow:hidden}#iProf svg{width:46px;height:46px}#iSet{right:14px}#iProf,#iSet{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top,0px));width:50px;height:50px;min-height:0;padding:0;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+.pfh{display:flex;align-items:center;gap:16px}.pfh>span{flex:none;line-height:0}.pfh b{display:block;font-weight:400;font-size:32px;line-height:1.1}.pfh p{margin:4px 0 0;font-size:19px;color:var(--mute)}.pfq{margin:14px 0;background:#fff;padding:10px 14px;font-size:20px;line-height:1.35}
+#pProf dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0 16px;font-size:19px;line-height:1.35}#pProf dt,#pProf dd{margin:0;padding:9px 0;border-top:2px dashed #d9d0bf}#pProf dt{color:#b3262e}.pfb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.pfb button{font-size:19px;min-height:50px}.pfb .go2{background:var(--note)}
+.stage{padding-top:calc(68px + env(safe-area-inset-top,0px))}.stage #scName{font-size:20px;padding:6px 18px 7px;margin-top:12px}.stage .tp{margin-top:8px}@media(max-height:620px){.stage #heroAv svg{height:27vh}.stage #scName{margin-top:4px}.stage .tp{display:none}}
 #callWho{margin:2px 24px 0;text-align:center;font-size:15px;line-height:1.3;color:#fff}
 #earBar{position:fixed;z-index:999;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;background:#fbe27a;color:#2a2622;padding:8px 14px;font-size:16px;line-height:1.3}
 [hidden]{display:none!important}
@@ -486,9 +489,9 @@ input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{bo
 </header>
 
 <section id="v-chat">
+ <button type="button" id="iProf"></button>
  <button type="button" id="iSet" aria-label="Cài đặt"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M13.500,3.500 h5 l.8,3.600 l2.700,1.200 l3.200,-2 l3.500,3.500 l-2,3.200 l1.200,2.700 l3.600,.8 v5 l-3.600,.8 l-1.200,2.700 l2,3.200 l-3.500,3.500 l-3.200,-2 l-2.700,1.200 l-.8,3.600 h-5 l-.8,-3.600 l-2.700,-1.200 l-3.200,2 l-3.500,-3.500 l2,-3.200 l-1.200,-2.700 l-3.600,-.8 v-5 l3.600,-.8 l1.200,-2.700 l-2,-3.200 l3.500,-3.500 l3.200,2 l2.700,-1.200z" fill="#fbe27a" transform="translate(1.600 .5) scale(.9)"/><circle cx="16" cy="17.300" r="4.300" fill="#fff"/></g></svg></button>
  <div class="stage">
-  <h1 class="nm" id="scName"></h1>
   <div class="hmid">
    <div class="say2" id="nag" aria-live="polite">Bé ơi, vô học đi!</div>
    <div class="hrow">
@@ -496,6 +499,7 @@ input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{bo
     <button type="button" id="heroAv" aria-haspopup="dialog"></button>
     <div class="hcol"><button type="button" class="cic" id="iStreak"><span class="c"></span><span class="lb">Chuỗi</span></button><button type="button" class="cic" id="iTopic"><span class="c"></span><span class="lb">Chủ đề</span></button></div>
    </div>
+   <h1 class="nm" id="scName"></h1>
    <p class="tp" id="stTopic"></p>
   </div>
  </div>
@@ -517,6 +521,7 @@ input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{bo
 <div class="lsheet" id="lobSheet" role="dialog" aria-modal="true" aria-labelledby="lobTitle" hidden><div class="in">
  <div class="hd"><h2 id="lobTitle"></h2><button type="button" id="lobClose">✕ Đóng</button></div>
  <div id="pChars"><div class="lgrid" id="chars" role="radiogroup" aria-label="Nhân vật"></div><p class="note" id="charDesc"></p></div>
+ <div id="pProf" hidden></div>
  <div id="pTopics" hidden><div class="lgrid" id="topics" role="radiogroup" aria-label="Chủ đề"></div><p class="note">Mỗi câu bé nói được +10 XP. Đủ 200 XP lên 1 level.</p></div>
  <div id="pStreak" hidden>
   <div class="chain" id="chain"></div>
@@ -586,7 +591,6 @@ input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{bo
 
 <section id="v-settings" hidden>
   <main>
-    <div class="profile"><span id="setAv"></span><div><h2>Hồ sơ của bé</h2><p class="note" id="setSub"></p></div></div>
     <p class="say" id="welcome" hidden>Chào bé! Điền vài dòng để hội mèo biết bé là ai, rồi bấm Lưu nha.</p>
     <form id="setForm" class="sets">
       <div class="scard" style="--band:#cdbdea" id="gemCard"><h3>Tâm sự tự do</h3>
@@ -666,7 +670,7 @@ input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{bo
   <a href="#chat" data-v="chat"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5,7 h22 a3,3 0 0 1 3,3 v11 a3,3 0 0 1 -3,3 h-12 l-6,5 v-5 h-4 a3,3 0 0 1 -3,-3 v-11 a3,3 0 0 1 3,-3z" fill="#fff"/><path d="M10,14 h12 M10,19 h8" fill="none"/></g></svg>Nói</a>
   <a href="#notes" data-v="notes"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7,4 h18 v24 h-18z" fill="#fbe27a"/><path d="M11,10 h10 M11,15 h10 M11,20 h6" fill="none"/></g></svg>Sổ tay</a>
   <a href="#drill" data-v="drill"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3,5 h16 v13 h-9 l-4,4 v-4 h-3z" fill="#f28aa0"/><path d="M13,13 h16 v13 h-3 v4 l-4,-4 h-9z" fill="#fff"/><path d="M8,14 l3,-6 l3,6 M9,12 h4" fill="none"/><path d="M18,20 l2.500,2.500 l4.500,-5" fill="none" stroke="#2f7a3a" stroke-width="2.6"/></g></svg>Dịch câu</a>
-  <a href="thi.html?v=11" data-v="thi"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4,7 q6,-3 12,1 q6,-4 12,-1 v18 q-6,-3 -12,1 q-6,-4 -12,-1z" fill="#cfe8bd"/><path d="M16,8 v18 M8,12 l4,1 M8,17 l4,1" fill="none"/><path d="M20,16 l2,2 l4,-5" fill="none" stroke="#d9363e"/></g></svg>Các thì</a>
+  <a href="thi.html?v=12" data-v="thi"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4,7 q6,-3 12,1 q6,-4 12,-1 v18 q-6,-3 -12,1 q-6,-4 -12,-1z" fill="#cfe8bd"/><path d="M16,8 v18 M8,12 l4,1 M8,17 l4,1" fill="none"/><path d="M20,16 l2,2 l4,-5" fill="none" stroke="#d9363e"/></g></svg>Các thì</a>
 </nav>
 </div>
 
@@ -1842,14 +1846,25 @@ function autoFreeze(){ // every full 7-day chain adds one streak-saver card by i
   nagOverride='Đủ 7 ngày rồi! Thưởng bé 1 thẻ giữ chuỗi nè.';
 }
 function bounceHero(){ const f=$('heroAv').firstElementChild; if(!f) return; f.classList.remove('bounce'); void f.getBoundingClientRect(); f.classList.add('bounce'); }
-const LOBT={chars:'Chọn nhân vật',topics:'Chọn chủ đề',streak:'Chuỗi của bé'};
+const PROF={
+ felicia:{from:'Luân Đôn, Anh',age:'Hơn bé 3 tuổi',is:'Lạnh lùng, ít nói, hơi độc đoán, mà cưng bé hết mức',call:'Xưng anh, gọi bé. Sai nhiều thì chửi tao mày',good:'Tâm sự, hẹn hò, nói chuyện mỗi ngày',say:'Tập trung coi!'},
+ tao:{from:'California, Mỹ',age:'Khoảng 28 tuổi',is:'Hiền, kiên nhẫn, khen nhiều, không bao giờ la',call:'Xưng cô, gọi em',good:'Giải thích kỹ khi em chưa hiểu',say:'Không sao đâu em, mình thử lại nha!'},
+ ech:{from:'Sydney, Úc',age:'Bằng tuổi bé',is:'Lầy lội, hay cà khịa, mà rất thương bạn',call:'Xưng tao, gọi mày',good:'Tán dóc, học tiếng lóng Gen Z',say:'U là trời, nói gì zậy má?'},
+ mun:{from:'Luân Đôn, Anh',age:'Hơn 40 tuổi',is:'Nghiêm khắc, chính xác, hiếm khi khen',call:'Xưng tôi, gọi cô',good:'Tiếng Anh công việc: họp, email, phỏng vấn',say:'Tôi không có cả ngày để chờ đâu.'}};
+function renderProf(){ const c=C(), f=PROF[S.char]||PROF.felicia, box=$('pProf'), h=el('div','pfh'), av=el('span'), n=el('div'), dl=el('dl'), bs=el('div','pfb');
+  const said=Object.values({...days,[day.date]:day}).reduce((a,d)=>a+((d.chats||{})[S.char]||[]).filter(m=>m.r==='me').length,0);
+  av.innerHTML=avatar(S.char,104,false); n.append(el('b',null,c.name),el('p',null,c.role[0].toUpperCase()+c.role.slice(1))); h.append(av,n);
+  [['Quê',f.from],['Tuổi',f.age],['Tính cách',f.is],['Xưng hô',f.call],['Hợp để',f.good],['Đã nói',said?'Bé đã nói '+said+' câu với '+c.name:'Chưa nói câu nào với nhau']].forEach(([a,b])=>dl.append(el('dt',null,a),el('dd',null,b)));
+  const hear=btn('Nghe giọng',()=>{ hush(); speak(c.test); }), sw=btn('Đổi nhân vật',()=>{ hush(); lobTab='chars'; renderHero(); $('lobClose').focus(); }); sw.className='go2'; bs.append(hear,sw);
+  box.replaceChildren(h,el('p','pfq','“'+f.say+'”'),bs,dl); }
+const LOBT={prof:'Hồ sơ nhân vật',chars:'Chọn nhân vật',topics:'Chọn chủ đề',streak:'Chuỗi của bé'};
 let lobFrom=null;
 function lobOpen(p,from){ lobTab=p; lobFrom=from; $('lobSheet').classList.add('pop'); renderHero(); $('lobSheet').hidden=false; $('lobClose').focus(); }
-function lobClose(){ if($('lobSheet').hidden) return; $('lobSheet').hidden=true; if(lobFrom) lobFrom.focus(); }
+function lobClose(){ if($('lobSheet').hidden) return; if(lobTab==='prof') hush(); $('lobSheet').hidden=true; if(lobFrom) lobFrom.focus(); }
 $('lobClose').onclick=lobClose;
 $('lobSheet').addEventListener('click',e=>{ if(e.target.id==='lobSheet') lobClose(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') lobClose(); });
-[['heroAv','chars'],['iTopic','topics'],['iStreak','streak']].forEach(([id,p])=>{ $(id).onclick=()=>lobOpen(p,$(id)); });
+[['iProf','prof'],['heroAv','chars'],['iTopic','topics'],['iStreak','streak']].forEach(([id,p])=>{ $(id).onclick=()=>lobOpen(p,$(id)); });
 function renderHero(){
   if(!unlocked(S.char)) S.char='felicia';
   autoFreeze();
@@ -1874,6 +1889,7 @@ function renderHero(){
     b.append(sp, el('small',null,WD[new Date(ix*864e5).getUTCDay()])); dts.append(b); }
   ch.append(dts);
   $('lobTitle').textContent=LOBT[lobTab]||'';
+  $('iProf').innerHTML=avatar(S.char,46,false).replace('viewBox="0 0 160 170"','viewBox="27 18 106 106"'); $('iProf').setAttribute('aria-label','Hồ sơ của '+c.name); $('pProf').hidden=lobTab!=='prof'; if(lobTab==='prof') renderProf();
   $('pChars').hidden=lobTab!=='chars'; $('pTopics').hidden=lobTab!=='topics'; $('pStreak').hidden=lobTab!=='streak';
   $('charDesc').textContent=c.name+': '+c.desc;
   const chs=$('chars'); chs.replaceChildren();
@@ -2195,8 +2211,6 @@ function fillSettings(){
   $('sName').value=S.name; $('sLevel').value=S.level; $('sGoal').value=S.goal; $('sInterests').value=S.interests;
   $('sRate').value=S.rate; $('sRoast').value=S.roast; $('sSpeak').checked=S.speak; $('sVi').checked=S.vi; $('sViVoice').checked=S.viVoice!==false;
   syncPills();
-  $('setAv').innerHTML=avatar(S.char,64,false);
-  $('setSub').textContent=(S.name||'Bé')+' · đang học với '+C().name+' · '+streak()+' ngày liền';
   document.querySelectorAll('.scard h3').forEach((h,i)=>{ if(!h.querySelector('.stk')) h.append(sticker(i*2+1)); });
 }
 function testVoice(){ ttsFails=0; ttsBroken=false; speak(C().test); }
@@ -2208,7 +2222,7 @@ function saveSettings(quiet){
     if(!first) vbToast('Đã đổi mức: '+$('sLevel').selectedOptions[0].textContent.split('|')[0]);
   }
   store.saveProfile();
-  renderChat(); $('setSub').textContent=(S.name||'Bé')+' · đang học với '+C().name+' · '+streak()+' ngày liền';
+  renderChat();
   if(first&&!quiet) location.hash='chat';
 }
 $('setForm').addEventListener('submit',e=>{ e.preventDefault(); saveSettings(false); });
