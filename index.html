@@ -678,7 +678,7 @@ input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{bo
   <a href="#notes" data-v="notes"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7,4 h18 v24 h-18z" fill="#fbe27a"/><path d="M11,10 h10 M11,15 h10 M11,20 h6" fill="none"/></g></svg>Sổ tay</a>
   <a href="#drill" data-v="drill"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3,5 h16 v13 h-9 l-4,4 v-4 h-3z" fill="#f28aa0"/><path d="M13,13 h16 v13 h-3 v4 l-4,-4 h-9z" fill="#fff"/><path d="M8,14 l3,-6 l3,6 M9,12 h4" fill="none"/><path d="M18,20 l2.500,2.500 l4.500,-5" fill="none" stroke="#2f7a3a" stroke-width="2.6"/></g></svg>Dịch câu</a>
   <a href="#chat" data-v="chat"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5,7 h22 a3,3 0 0 1 3,3 v11 a3,3 0 0 1 -3,3 h-12 l-6,5 v-5 h-4 a3,3 0 0 1 -3,-3 v-11 a3,3 0 0 1 3,-3z" fill="#fff"/><path d="M10,14 h12 M10,19 h8" fill="none"/></g></svg>Nói</a>
-  <a href="thi.html?v=19" data-v="thi"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4,7 q6,-3 12,1 q6,-4 12,-1 v18 q-6,-3 -12,1 q-6,-4 -12,-1z" fill="#cfe8bd"/><path d="M16,8 v18 M8,12 l4,1 M8,17 l4,1" fill="none"/><path d="M20,16 l2,2 l4,-5" fill="none" stroke="#d9363e"/></g></svg>Các thì</a>
+  <a href="thi.html?v=20" data-v="thi"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4,7 q6,-3 12,1 q6,-4 12,-1 v18 q-6,-3 -12,1 q-6,-4 -12,-1z" fill="#cfe8bd"/><path d="M16,8 v18 M8,12 l4,1 M8,17 l4,1" fill="none"/><path d="M20,16 l2,2 l4,-5" fill="none" stroke="#d9363e"/></g></svg>Các thì</a>
   <a href="#settings" data-v="settings"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M13.500,3.500 h5 l.8,3.600 l2.700,1.200 l3.200,-2 l3.500,3.500 l-2,3.200 l1.200,2.700 l3.600,.8 v5 l-3.600,.8 l-1.200,2.700 l2,3.200 l-3.500,3.500 l-3.200,-2 l-2.700,1.200 l-.8,3.600 h-5 l-.8,-3.600 l-2.700,-1.200 l-3.200,2 l-3.500,-3.500 l2,-3.200 l-1.200,-2.700 l-3.600,-.8 v-5 l3.600,-.8 l1.200,-2.700 l-2,-3.200 l3.500,-3.500 l3.200,2 l2.700,-1.200z" fill="#fbe27a" transform="translate(1.600 .5) scale(.9)"/><circle cx="16" cy="17.300" r="4.300" fill="#fff"/></g></svg>Cài đặt</a>
 </nav>
 </div>
@@ -1718,11 +1718,15 @@ const mins = () => Math.floor(day.seconds/60);
 const Loa=(()=>{
   if(!/\.github\.io$|^localhost$/.test(location.hostname)||!self.Audio) return null;
   const dev=window.speechSynthesis||null, a=new Audio(), q=[]; a.preload='auto';
-  let map=null, pack=null, now=null, url='', blessed=false;
+  let map=null, pack=null, now=null, url='', blessed=false, stuck=false;
   const key=t=>t.replace(/[‘’]/g,"'").toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
-  const load=fetch('giong/giong.json').then(r=>r.json()).then(async m=>{ pack=await (await fetch('giong/giong.mp3?v='+m.v)).blob(); map=m.at; }).catch(()=>{});
+  /* The recordings are kept in the browser, so coming back to this page does not download them again; a failed download is tried again. */
+  let ready=false, tries=0, load=null;
+  const file=async v=>{ const u='giong/giong.mp3?v='+v; let c=null; try{ c=await caches.open('felicia-giong'); const h=await c.match(u); if(h) return h.blob(); }catch{} const f=await fetch(u); if(!f.ok) throw Error(f.status); if(c) try{ for(const k of await c.keys()) await c.delete(k); await c.put(u,f.clone()); }catch{} return f.blob(); };
+  const get=()=>fetch('giong/giong.json').then(x=>x.json()).then(async m=>{ pack=await file(m.v); map=m.at; ready=true; }).catch(()=>{ if(++tries<4) return new Promise(f=>setTimeout(f,900*tries)).then(get); ready=true; });
+  load=get(); addEventListener('online',()=>{ if(!map){ tries=0; ready=false; load=get(); } });
   function clip(u){ // the whole line as one sound, or null
-    if(Gem.on()||!map||!pack||/^vi/i.test(u.lang||'')) return null;
+    if((Gem.on()&&!stuck)||!map||!pack||/^vi/i.test(u.lang||'')) return null;
     const p=(map[key(u.text)]?[u.text]:u.text.split(/(?<=[.?!])\s+/)).map(key).filter(Boolean), at=p.map(k=>map[k]);
     return at.length&&at.every(Boolean)?new Blob(at.map(([s,n])=>pack.slice(s,s+n)),{type:'audio/mpeg'}):null;
   }
@@ -1731,9 +1735,15 @@ const Loa=(()=>{
   const phone=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1); let hushT=0;
   const beside=on=>{ if(!phone) return; clearTimeout(hushT); if(on){ if(still.paused){ const p=still.play(); if(p) p.catch(()=>{}); } } else hushT=setTimeout(()=>still.pause(),150); };
   const rate=r=>r==null||r>=.95?1:r>.5?.85:.7;
+  /* A computer's own voice can get stuck: no sound, and no word that it ended. Try it once more with the plain voice, then move on so the next line is heard. */
+  function guard(u,d,done){ if(!u.text.trim()) return void setTimeout(done,700); let on=false, again=false; d.onstart=()=>{ on=true; };
+    const kick=()=>{ if(now!==u||on) return; if(again){ u.dev.onend=u.dev.onerror=null; dev.cancel(); stuck=true; if(clip(u)){ now=null; q.unshift(u); return next(); } return done(); } again=true; d.onend=d.onerror=null; dev.cancel(); try{ dev.resume&&dev.resume(); }catch{} const e=u.dev=new SpeechSynthesisUtterance(u.text); e.lang=u.lang; e.rate=u.rate; e.onstart=d.onstart; e.onend=e.onerror=done; dev.speak(e); setTimeout(kick,2500); };
+    setTimeout(kick,2500); setTimeout(()=>{ if(now===u){ u.dev.onend=u.dev.onerror=null; dev.cancel(); done(); } },9000+u.text.length*160/(u.rate||1)); }
   function next(){
     if(now||!q.length) return; const u=now=q.shift(), done=()=>{ if(now!==u) return; now=null; beside(false); a.onended=a.onerror=null; try{ u.onend&&u.onend({}); }catch{} next(); };
-    const own=()=>{ if(now!==u) return; if(!dev) return done(); u.byDev=true; const d=new SpeechSynthesisUtterance(u.text); d.lang=u.lang; if(u.voice) d.voice=u.voice; d.rate=u.rate; d.volume=u.volume; d.onend=d.onerror=done; u.dev=d; beside(true); dev.speak(d); };
+    const own=()=>{ if(now!==u) return; if(!dev) return done(); u.byDev=true; const d=new SpeechSynthesisUtterance(u.text); d.lang=u.lang; if(u.voice) d.voice=u.voice; d.rate=u.rate; d.volume=u.volume; d.onend=d.onerror=done; u.dev=d; beside(true); dev.speak(d); guard(u,d,done); };
+    // the recordings may still be on their way: wait a little rather than change voice
+    if(u.text.trim()&&!ready&&!u.waited&&!Gem.on()&&!/^vi/i.test(u.lang||'')){ u.waited=true; const go=()=>{ if(now!==u||u.went) return; u.went=true; now=null; q.unshift(u); next(); }; load.then(go); setTimeout(go,8000); return; }
     const b=u.text.trim()&&clip(u); if(!b) return own();
     if(url) URL.revokeObjectURL(url); a.src=url=URL.createObjectURL(b); a.muted=false; a.preservesPitch=true; a.defaultPlaybackRate=a.playbackRate=rate(u.rate); a.onended=done; a.onerror=own;
     const p=a.play(); if(p) p.catch(()=>{ if(now===u){ a.onended=a.onerror=null; own(); } });
