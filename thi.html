@@ -80,8 +80,15 @@ button:active{transform:translate(1px,2px);box-shadow:1px 1px 0 rgba(0,0,0,.22)}
 
 .foot .topic{background:#fff;min-height:46px;font-size:20px}.topic{width:100%}.foot{gap:8px;padding-top:10px}
 
-.cap{font-weight:400;font-size:26px;color:#fff}main{padding-top:calc(16px + env(safe-area-inset-top))}
-</style></head><body><main id="app"></main><script>
+.nav{display:none}.tabbed{--nv:calc(70px + env(safe-area-inset-bottom));padding-bottom:var(--nv)}.tabbed main{min-height:calc(100dvh - var(--nv))}.tabbed .foot{bottom:var(--nv);padding-bottom:12px}
+.tabbed .nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;gap:8px;height:var(--nv);padding:5px 10px calc(7px + env(safe-area-inset-bottom));background:#3c9a5c}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.3;background:var(--paper);box-shadow:2px 3px 0 rgba(0,0,0,.2)}.nav a:nth-child(odd){transform:rotate(-2deg)}.nav a:nth-child(even){transform:rotate(2deg)}.nav a[aria-current]{background:var(--y)}.nav a:focus-visible{outline:3px solid var(--ink)}main{padding-top:calc(16px + env(safe-area-inset-top))}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs></svg><main id="app"></main><nav class="nav" aria-label="Các trang">
+  <a href="./?v=11#chat" data-v="chat"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5,7 h22 a3,3 0 0 1 3,3 v11 a3,3 0 0 1 -3,3 h-12 l-6,5 v-5 h-4 a3,3 0 0 1 -3,-3 v-11 a3,3 0 0 1 3,-3z" fill="#fff"/><path d="M10,14 h12 M10,19 h8" fill="none"/></g></svg>Nói</a>
+  <a href="./?v=11#notes" data-v="notes"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7,4 h18 v24 h-18z" fill="#fbe27a"/><path d="M11,10 h10 M11,15 h10 M11,20 h6" fill="none"/></g></svg>Sổ tay</a>
+  <a href="./?v=11#drill" data-v="drill"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3,5 h16 v13 h-9 l-4,4 v-4 h-3z" fill="#f28aa0"/><path d="M13,13 h16 v13 h-3 v4 l-4,-4 h-9z" fill="#fff"/><path d="M8,14 l3,-6 l3,6 M9,12 h4" fill="none"/><path d="M18,20 l2.500,2.500 l4.500,-5" fill="none" stroke="#2f7a3a" stroke-width="2.6"/></g></svg>Dịch câu</a>
+  <a href="thi.html?v=11" aria-current="page"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4,7 q6,-3 12,1 q6,-4 12,-1 v18 q-6,-3 -12,1 q-6,-4 -12,-1z" fill="#cfe8bd"/><path d="M16,8 v18 M8,12 l4,1 M8,17 l4,1" fill="none"/><path d="M20,16 l2,2 l4,-5" fill="none" stroke="#d9363e"/></g></svg>Các thì</a>
+</nav><script>
 /* use: [when, English, highlighted, Vietnamese]   form: [title, for I/you, for she, tip]
    pick: [situation, two sentences, right one, why]   d: talk with a gap   b: word order with one spare word   f: tap the wrong word   w: write it */
 const T=[
@@ -538,19 +545,17 @@ document.addEventListener('contextmenu',e=>{ const s=e.target.closest('.w'); if(
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(nb.box) closeBook(); else shut(); } const s=e.target.closest&&e.target.closest('.w'); if(s&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); openWord(s); } });
 /* answered buttons turn into plain text, so their words can be tapped too */
 function melt(p){ p.querySelectorAll('.opts button,.words button,.slot button').forEach(b=>{ const s=el('span','tok '+b.className,b.textContent); s.lang='en'; b.replaceWith(s); }); words(p); }
-function show(...x){ if(SS) SS.cancel(); shut(); app.replaceChildren(...x); app.querySelectorAll('.paper').forEach(words); scrollTo(0,0); }
+function show(...x){ if(SS) SS.cancel(); shut(); document.body.classList.remove('tabbed'); app.replaceChildren(...x); app.querySelectorAll('.paper').forEach(words); scrollTo(0,0); }
 function bar(back,i,n){ const b=el('div','bar'), s=el('div','steps'), f=el('i'); f.style.width=100*i/n+'%'; s.append(f); b.append(btn('◂ Thoát',back),s); return b; }
 let sel=new Set(T.slice(0,6)), lev='mid', cur=null;
 function tabs(on){ const n=el('div','tabs'); [['Học',home],['Bài tập',practice]].forEach(([a,f],i)=>{ const b=btn(a,f); b.setAttribute('aria-pressed',i===on); n.append(b); }); return n; }
-const leave=()=>{ if(SS) SS.cancel(); if(history.length>1&&document.referrer.startsWith(location.origin+'/')) history.back(); else location.href='./'; };
-function top0(){ const b=el('div','bar'); b.append(btn('◂ Về sảnh',leave),el('b','cap','Các thì')); return b; }
 function hello(x){ const h=el('div','hi'); h.innerHTML=AV.tao; h.append(el('p',null,x)); return h; }
 const learned=t=>done.has(t.id); // a full round of exercises on this tense
 function home(){ about=T.slice();
-  const out=[top0(),tabs(0),hello('Mỗi ngày em học một ô thôi. Gặp chữ lạ thì bấm vào chữ đó để coi nghĩa.')];
+  const out=[tabs(0),hello('Mỗi ngày em học một ô thôi. Gặp chữ lạ thì bấm vào chữ đó để coi nghĩa.')];
   GROUP.forEach(([a,s,L],n)=>{ const h=el('h2','gr',a); h.append(el('small',null,s)); out.push(h); const g=el('div',n?'list':'four');
     L.forEach(t=>{ const b=btn('',()=>menu(t)), e=el(n?'small':'span',null,t.en); e.lang='en'; if(n){ const x=el('span',null,t.k); x.append(e); b.append(pic(t.id,48),x); } else b.append(pic(t.id,46),el('b',null,t.k),e); if(learned(t)) b.append(el('span',n?'ck':'dot','✓')); g.append(b); }); out.push(g); });
-  show(...out);
+  show(...out); document.body.classList.add('tabbed');
 }
 /* the floating notebook, same as in the talking part: drag it anywhere, tap to open it over whatever is on screen */
 const fab=btn('',()=>{},'fab'), nb={tab:null,box:null}; fab.setAttribute('aria-label','Mở sổ tay');
@@ -575,12 +580,12 @@ function openBook(){
   pg.append(c,f); k.append(el('i','nrib'),x,pg); o.append(k); o.onclick=e=>{ if(e.target===o) closeBook(); }; if(old) old.replaceWith(o); else document.body.append(o); nb.box=o; if(!old) x.focus({preventScroll:true});
 }
 function practice(){ about=T.slice();
-  const y=scrollY, out=[top0(),tabs(1),hello('Bấm chọn thì muốn ôn. Chọn một cái cũng được, trộn nhiều cái cũng được.')];
+  const y=scrollY, out=[tabs(1),hello('Bấm chọn thì muốn ôn. Chọn một cái cũng được, trộn nhiều cái cũng được.')];
   const start=btn('',()=>work(T.filter(t=>sel.has(t)),lev,practice),'main'), draw=()=>{ start.disabled=!sel.size; start.textContent=!sel.size?'Chọn ít nhất một thì nha':sel.size===1?'Làm 6 câu: '+[...sel][0].k:'Trộn '+sel.size+' thì, làm 6 câu'; app.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',sel.has(T[b.dataset.t]))); };
   const q=el('div','two'); q.append(btn('Chọn hết',()=>{ sel=new Set(T); draw(); },'plain'),btn('Bỏ hết',()=>{ sel=new Set(); draw(); },'plain')); out.push(q);
   GROUP.forEach(([a,s,L])=>{ out.push(el('h2','gr',a)); const g=el('div','chips'); L.forEach(t=>{ const b=btn(t.k,()=>{ sel.has(t)?sel.delete(t):sel.add(t); draw(); }); b.dataset.t=T.indexOf(t); g.append(b); }); out.push(g); });
   const v=el('div','tabs three'); [['mid','Vừa'],['hard','Khó'],['all','Cả hai']].forEach(([k,a])=>{ const b=btn(a,()=>{ lev=k; [...v.children].forEach(z=>z.setAttribute('aria-pressed',z===b)); }); b.setAttribute('aria-pressed',k===lev); v.append(b); });
-  const foot=el('div','foot'); foot.append(topicBtn(),v,start); show(...out,foot); draw();
+  const foot=el('div','foot'); foot.append(topicBtn(),v,start); show(...out,foot); document.body.classList.add('tabbed'); draw();
 }
 /* one page per tense: the three kinds of sentence, each with its pattern and examples */
 function menu(t){ about=[t];
