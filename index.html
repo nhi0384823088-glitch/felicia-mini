@@ -396,7 +396,7 @@ html,body{overflow-x:hidden;max-width:100%}#v-room{overflow:hidden;overflow:clip
 /* sentence drill */
 #v-drill h2{margin:0}.drlead{color:#fff;font-size:18px;margin:2px 0 12px}
 #drPlay{max-width:760px;width:100%;margin:0 auto}#drPick,#drPlay{display:flex;flex-direction:column;gap:14px}#drTopics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;overflow:visible;padding:8px 2px}#drTopics .tile{width:auto;min-width:0;max-width:none}
-.drown{display:flex;gap:8px}.drown input{flex:1;min-width:0;min-height:48px}.drown button{background:var(--lime);color:var(--red)}
+#drNo{background:var(--note);border-radius:12px;padding:10px 14px;margin:10px 0 0;font-size:18px;line-height:1.35}.drown{display:flex;gap:8px}.drown input{flex:1;min-width:0;min-height:48px}.drown button{background:var(--lime);color:var(--red)}
 .drbar{display:flex;align-items:center;gap:10px;color:#fff}.drbar button{background:var(--lime);color:var(--ink);transform:rotate(-2deg)}.drbar b{flex:1;font-weight:400;font-size:21px;overflow-wrap:anywhere}#drScore{background:var(--paper);color:var(--ink);padding:5px 12px;font-size:17px;transform:rotate(2deg);display:inline-flex;gap:4px;align-items:center}
 .drask{display:flex;align-items:center;gap:16px}#drAv{flex:none;line-height:0;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}
 .drq{position:relative;flex:1;min-width:0;background:#fff;color:var(--ink);border:2.5px solid var(--line);border-radius:14px;padding:12px 16px 14px;box-shadow:3px 4px 0 rgba(0,0,0,.22)}.drq::before{content:'';position:absolute;left:-10px;top:calc(50% - 8px);width:15px;height:15px;background:#fff;border:solid var(--line);border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
@@ -584,8 +584,8 @@ input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{bo
     <div id="drPick">
       <h2>Dịch câu</h2>
       <p class="drlead">Nhìn câu tiếng Việt, gõ hoặc nói ra tiếng Anh. Chọn chủ đề nha bé:</p>
-      <form id="drOwn" class="drown"><input id="drOwnT" maxlength="60" autocomplete="off" aria-label="Chủ đề khác" placeholder="Chủ đề khác, ví dụ: đi khám bệnh"><button type="submit">Học ▸</button></form>
-      <div class="lgrid" id="drTopics"></div>
+      <form id="drOwn" class="drown"><input id="drOwnT" maxlength="60" autocomplete="off" aria-label="Chủ đề khác" placeholder="Gõ chủ đề, ví dụ: logistics"><button type="submit">Học ▸</button></form>
+      <p id="drNo" role="status" hidden></p><div class="lgrid" id="drTopics"></div>
     </div>
     <div id="drPlay" hidden>
       <div class="drbar"><button type="button" id="drBack">◂ Chủ đề</button><b id="drName"></b><button type="button" class="musb" aria-label="Nhạc nền"></button><span id="drScore"></span></div>
@@ -678,7 +678,7 @@ input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{bo
   <a href="#notes" data-v="notes"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7,4 h18 v24 h-18z" fill="#fbe27a"/><path d="M11,10 h10 M11,15 h10 M11,20 h6" fill="none"/></g></svg>Sổ tay</a>
   <a href="#drill" data-v="drill"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3,5 h16 v13 h-9 l-4,4 v-4 h-3z" fill="#f28aa0"/><path d="M13,13 h16 v13 h-3 v4 l-4,-4 h-9z" fill="#fff"/><path d="M8,14 l3,-6 l3,6 M9,12 h4" fill="none"/><path d="M18,20 l2.500,2.500 l4.500,-5" fill="none" stroke="#2f7a3a" stroke-width="2.6"/></g></svg>Dịch câu</a>
   <a href="#chat" data-v="chat"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5,7 h22 a3,3 0 0 1 3,3 v11 a3,3 0 0 1 -3,3 h-12 l-6,5 v-5 h-4 a3,3 0 0 1 -3,-3 v-11 a3,3 0 0 1 3,-3z" fill="#fff"/><path d="M10,14 h12 M10,19 h8" fill="none"/></g></svg>Nói</a>
-  <a href="thi.html?v=20" data-v="thi"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4,7 q6,-3 12,1 q6,-4 12,-1 v18 q-6,-3 -12,1 q-6,-4 -12,-1z" fill="#cfe8bd"/><path d="M16,8 v18 M8,12 l4,1 M8,17 l4,1" fill="none"/><path d="M20,16 l2,2 l4,-5" fill="none" stroke="#d9363e"/></g></svg>Các thì</a>
+  <a href="thi.html?v=21" data-v="thi"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4,7 q6,-3 12,1 q6,-4 12,-1 v18 q-6,-3 -12,1 q-6,-4 -12,-1z" fill="#cfe8bd"/><path d="M16,8 v18 M8,12 l4,1 M8,17 l4,1" fill="none"/><path d="M20,16 l2,2 l4,-5" fill="none" stroke="#d9363e"/></g></svg>Các thì</a>
   <a href="#settings" data-v="settings"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M13.500,3.500 h5 l.8,3.600 l2.700,1.200 l3.200,-2 l3.500,3.500 l-2,3.200 l1.200,2.700 l3.600,.8 v5 l-3.600,.8 l-1.200,2.700 l2,3.200 l-3.500,3.500 l-3.200,-2 l-2.700,1.200 l-.8,3.600 h-5 l-.8,-3.600 l-2.700,-1.200 l-3.200,2 l-3.500,-3.500 l2,-3.200 l-1.200,-2.700 l-3.600,-.8 v-5 l3.600,-.8 l1.200,-2.700 l-2,-3.200 l3.500,-3.500 l3.200,2 l2.700,-1.200z" fill="#fbe27a" transform="translate(1.600 .5) scale(.9)"/><circle cx="16" cy="17.300" r="4.300" fill="#fff"/></g></svg>Cài đặt</a>
 </nav>
 </div>
@@ -720,6 +720,7 @@ const MODES = {
   fight:{vi:'Cãi nhau', en:'a silly argument', d:()=>`Playful couple's argument roleplay about something silly (who ate the last biscuit, who replied to texts too slowly, who hogged the blanket). Stay in character and argue back with humour. Teach phrases for disagreeing, complaining and apologising.`},
   sulk:{vi:'Giận hờn', en:'you sulking', d:()=>`Roleplay: you are pretending to sulk because bé forgot something (your date, to call you back). Bé must coax you and apologise in English. Make them work for it, then forgive them. Teach making-up phrases.`},
   love:{vi:'Tình yêu', en:'love and relationships', d:()=>`Love and relationships: dating, sweet talk, flirting, date plans, anniversaries, saying "I miss you", a bit of jealousy, making up. If you are the learner's partner, act it out sweetly in your own style; otherwise chat about their love life and crushes in your own style. Keep it romantic and sweet, never explicit. Teach natural romantic phrases couples really use.`},
+  major:{vi:'Logistics', en:'logistics', d:()=>`The learner is a Vietnamese student of LOGISTICS. Talk only about their field: import and export, freight forwarding, sea and air freight, containers, ports, customs, documents (invoice, packing list, bill of lading), Incoterms, warehouses, inventory, delivery problems, internships and jobs. Use real terms correctly, explain a new one in one simple sentence, and answer their questions about the field accurately. Sometimes act out a short work scene with them (a customer asks where the shipment is).`},
   free:{vi:'Tự do', en:'anything', d:()=>`Free chat: follow whatever bé wants to talk about.`},
   review:{vi:'Ôn bài', en:'a review quiz', d:()=>`REVIEW TIME. Quiz bé, one question per turn: either give a Vietnamese sentence from their past mistakes and ask them to say it in English, or ask what they told you before (from your memories) to check they remember. If there is nothing to review yet, quiz useful everyday phrases. Praise when right, roast gently when wrong, then give the next question.`}
 };
@@ -818,6 +819,24 @@ What do you like about me?|Bé thích điểm gì?|You are kind and funny.=Dễ 
 Do you want flowers or milk tea?|Bé muốn hoa hay trà sữa?|I want flowers.=Bé muốn hoa.|I want milk tea.=Bé muốn trà sữa.
 Will you hold my hand?|Nắm tay nha?|Yes, I will.=Dạ, nắm.|Only if you ask nicely.=Hỏi cho đàng hoàng thì nắm.
 When can I see you?|Khi nào gặp được bé?|You can see me tonight.=Tối nay gặp được.|I am free tomorrow.=Mai bé rảnh.
+#major
+What do you study?|Bé học ngành gì?|I study logistics.=Bé học ngành logistics.|My major is logistics and supply chain.=Ngành của bé là logistics và chuỗi cung ứng.
+Why did you choose logistics?|Sao bé chọn ngành logistics?|I chose it because there are many jobs.=Bé chọn vì có nhiều việc làm.|I like planning and solving problems.=Bé thích lên kế hoạch và giải quyết vấn đề.
+What subject do you like most in logistics?|Trong ngành logistics bé thích môn nào nhất?|I like import and export.=Bé thích môn xuất nhập khẩu.|I like warehouse management.=Bé thích môn quản lý kho.
+What does a freight forwarder do?|Công ty giao nhận vận tải làm gì?|They arrange transport for other companies.=Họ sắp xếp vận chuyển cho công ty khác.|They book space on ships and planes.=Họ đặt chỗ trên tàu và máy bay.
+Is sea freight cheaper than air freight?|Gửi đường biển có rẻ hơn đường hàng không không?|Yes, sea freight is cheaper, but it is slower.=Có, đường biển rẻ hơn nhưng chậm hơn.|No, air freight costs more.=Không, đường hàng không tốn hơn.
+What documents do you need to export goods?|Xuất khẩu hàng thì cần giấy tờ gì?|You need an invoice and a packing list.=Cần hoá đơn và phiếu đóng gói.|You need a bill of lading.=Cần vận đơn đường biển.
+Why can goods get stuck at customs?|Sao hàng có thể bị kẹt ở hải quan?|Goods get stuck because a document is wrong.=Hàng bị kẹt vì có giấy tờ sai.|Customs needs to check the goods.=Hải quan cần kiểm tra hàng.
+What happens in a warehouse?|Trong kho người ta làm gì?|Workers receive, store and pack goods.=Nhân viên nhận, cất và đóng gói hàng.|People check the stock every day.=Người ta kiểm tra hàng tồn mỗi ngày.
+Why is inventory important?|Sao quản lý hàng tồn kho lại quan trọng?|Too much stock costs money.=Tồn kho nhiều quá thì tốn tiền.|If there is no stock, we lose customers.=Hết hàng thì mình mất khách.
+What do you say to a customer when a shipment is late?|Hàng tới trễ thì bé nói gì với khách?|I am sorry, your shipment is delayed.=Em xin lỗi, lô hàng của mình bị trễ.|It will arrive two days late.=Hàng sẽ tới trễ hai ngày.
+Do you want to work at a port or in an office?|Bé muốn làm ở cảng hay ở văn phòng?|I want to work in an office.=Bé muốn làm ở văn phòng.|I want to work at a port.=Bé muốn làm ở cảng.
+What job do you want after you graduate?|Ra trường bé muốn làm việc gì?|I want to work for a freight forwarder.=Bé muốn làm ở công ty giao nhận.|I want to work in import and export.=Bé muốn làm xuất nhập khẩu.
+#study
+Is your major difficult?|Ngành của bé có khó không?|Yes, it is difficult but interesting.=Có, khó nhưng mà hay.|No, it is quite easy.=Không, cũng khá dễ.
+What subject do you like best?|Bé thích môn nào nhất?|I like marketing best.=Bé thích môn marketing nhất.|I like the practical classes.=Bé thích mấy giờ thực hành.
+Why did you choose this major?|Sao bé chọn ngành này?|I chose it because I like it.=Bé chọn vì bé thích.|My parents chose it for me.=Ba mẹ chọn cho bé.
+What job do you want in the future?|Sau này bé muốn làm nghề gì?|I want to work for a big company.=Bé muốn làm cho công ty lớn.|I want to open my own business.=Bé muốn mở công ty riêng.
 #free
 How was your day?|Hôm nay của bé sao rồi?|It was a good day.=Hôm nay tốt lắm.|It was a long day.=Hôm nay dài ghê.
 What are you doing now?|Giờ bé đang làm gì?|I am talking to you.=Bé đang nói chuyện nè.|I am lying in bed.=Bé đang nằm trên giường.
@@ -908,6 +927,63 @@ Bạn không nghe tôi nói.|You are not listening to me. / You don't listen to 
 Để tôi yên.|Leave me alone.
 Mình làm hoà nha.|Let's make up. / Can we make up? / Shall we make up?
 Bạn quên sinh nhật tôi.|You forgot my birthday.
+#logi
+Tôi học ngành logistics.|I study logistics. / I am studying logistics. / My major is logistics. / I am a logistics student. / I major in logistics.
+Khi nào hàng tới?|When will the goods arrive? / When do the goods arrive? / When will the shipment arrive? / When does the shipment arrive?
+Lô hàng bị trễ hai ngày.|The shipment is two days late. / The shipment is delayed by two days. / The shipment was delayed by two days.
+Container đang ở cảng.|The container is at the port. / The container is in the port.
+Hàng bị kẹt ở hải quan.|The goods are stuck at customs. / The goods are stuck in customs. / The shipment is stuck at customs.
+Tôi cần vận đơn.|I need the bill of lading. / I need a bill of lading.
+Bạn gửi hoá đơn và phiếu đóng gói cho tôi được không?|Can you send me the invoice and the packing list? / Could you send me the invoice and the packing list? / Can you send me the invoice and packing list? / Could you send me the invoice and packing list?
+Cước đường biển rẻ hơn cước hàng không.|Sea freight is cheaper than air freight. / Ocean freight is cheaper than air freight.
+Đường hàng không nhanh hơn nhưng mắc hơn.|Air freight is faster but more expensive. / Air freight is faster, but it is more expensive.
+Cước tới Singapore bao nhiêu?|How much is the freight to Singapore? / What is the freight rate to Singapore? / How much does freight to Singapore cost?
+Trong kho còn bao nhiêu thùng?|How many boxes are left in the warehouse? / How many boxes are there in the warehouse? / How many cartons are left in the warehouse?
+Kho hết chỗ rồi.|The warehouse is full. / There is no space in the warehouse. / There is no more space in the warehouse.
+Mình cần kiểm tra hàng tồn kho.|We need to check the stock. / We need to check the inventory. / I need to check the stock. / I need to check the inventory.
+Mặt hàng này hết hàng rồi.|This item is out of stock. / This product is out of stock.
+Hàng đã được bốc lên tàu.|The goods were loaded onto the ship. / The goods have been loaded onto the ship. / The goods were loaded on the ship. / The goods have been loaded on the ship.
+Tàu sẽ rời cảng vào thứ sáu.|The ship will leave the port on Friday. / The ship leaves the port on Friday. / The vessel will leave the port on Friday.
+Hai thùng bị hư.|Two boxes are damaged. / Two boxes were damaged. / Two cartons are damaged. / Two cartons were damaged.
+Khách đã ký nhận hàng.|The customer signed for the goods. / The customer has signed for the goods. / The customer signed for the delivery.
+Tôi muốn theo dõi đơn hàng của tôi.|I want to track my order. / I would like to track my order.
+Ai trả thuế nhập khẩu?|Who pays the import tax? / Who pays the import duty? / Who pays import tax? / Who pays import duty?
+Mình có đủ hàng cho một container không?|Do we have enough goods for one container? / Do we have enough goods for a container? / Do we have enough goods for a full container?
+Vui lòng xác nhận ngày giao hàng.|Please confirm the delivery date. / Can you confirm the delivery date?
+Tài xế đang trên đường tới kho.|The driver is on the way to the warehouse. / The driver is on his way to the warehouse.
+Tôi đã đặt chỗ trên tàu rồi.|I have booked space on the ship. / I booked space on the ship. / I have already booked space on the ship.
+Thời gian giao hàng là bao lâu?|What is the lead time? / How long is the lead time? / How long does delivery take? / What is the delivery time?
+Mình phải khai hải quan trước.|We must declare the goods to customs first. / We have to declare the goods to customs first. / We need to declare the goods to customs first. / We must make a customs declaration first. / We have to make a customs declaration first.
+Công ty tôi xuất khẩu gạo sang Nhật.|My company exports rice to Japan.
+Họ nhập khẩu máy móc từ Đức.|They import machines from Germany. / They import machinery from Germany.
+Hàng dễ vỡ, xin nhẹ tay.|The goods are fragile, please be careful. / These goods are fragile, please be careful. / The goods are fragile. Please handle with care.
+Tôi muốn thực tập ở công ty giao nhận.|I want to do an internship at a freight forwarder. / I want to intern at a freight forwarder. / I want to do an internship at a freight forwarding company.
+#sick
+Tôi thấy không khoẻ.|I do not feel well. / I am not feeling well. / I feel sick. / I feel unwell.
+Tôi bị đau đầu.|I have a headache.
+Tôi muốn gặp bác sĩ.|I want to see a doctor. / I would like to see a doctor. / I need to see a doctor.
+Bạn bị đau ở đâu?|Where does it hurt? / Where do you feel pain?
+Tôi bị ho ba ngày rồi.|I have had a cough for three days. / I have been coughing for three days.
+Tôi bị sốt.|I have a fever.
+Tôi bị đau bụng từ tối qua.|I have had a stomach ache since last night. / My stomach has hurt since last night.
+Tôi bị dị ứng với hải sản.|I am allergic to seafood.
+Tôi uống thuốc này mấy lần một ngày?|How many times a day do I take this medicine? / How many times a day should I take this medicine?
+Uống thuốc sau khi ăn nha.|Take the medicine after eating. / Take the medicine after meals. / Take this medicine after meals.
+Bạn nên nghỉ ngơi.|You should rest. / You should get some rest. / You need to rest.
+Hôm nay tôi thấy đỡ hơn rồi.|I feel better today. / I am feeling better today. / Today I feel better.
+#study
+Tôi là sinh viên năm ba.|I am a third year student. / I am in my third year. / I am a third-year student.
+Tuần sau tôi thi.|I have an exam next week. / I have exams next week. / I have a test next week.
+Tôi chưa làm bài tập.|I have not done my homework. / I have not done my homework yet. / I did not do my homework.
+Môn này khó quá.|This subject is so difficult. / This subject is very difficult. / This subject is too difficult. / This subject is so hard. / This subject is very hard.
+Bạn cho tôi mượn vở được không?|Can I borrow your notebook? / Could I borrow your notebook? / Can you lend me your notebook? / Can I borrow your notes?
+Mấy giờ lớp học bắt đầu?|What time does the class start? / When does the class start? / What time does class start?
+Tôi đậu rồi!|I passed! / I passed the exam!
+Thầy ơi, em chưa hiểu.|Teacher, I do not understand. / Sir, I do not understand. / I do not understand.
+Thầy nói lại được không ạ?|Could you say that again, please? / Can you say that again, please? / Can you repeat that, please? / Could you repeat that, please?
+Tôi đang làm bài nhóm.|I am doing a group project. / I am working on a group project.
+Hạn nộp bài là khi nào?|When is the deadline? / What is the deadline?
+Sang năm tôi ra trường.|I will graduate next year. / I graduate next year. / I am graduating next year.
 `;
 
 const DICTB=`a|ờ|một
@@ -1271,6 +1347,58 @@ yet|yét|chưa
 you|yu|bạn, anh, em
 your|yo|của bạn
 hmph|hừm-ph|hứ (giận dỗi)
+logistics|lo-gít-tích-x|ngành vận chuyển và kho bãi
+supply|xờ-plai|nguồn cung, cung cấp
+chain|chên|chuỗi
+warehouse|que-hao-x|kho hàng
+freight|phrây-t|hàng chở, cước vận chuyển
+forwarder|pho-quờ-đờ|công ty giao nhận
+container|cần-tên-nờ|thùng container
+port|po-t|cảng
+ship|síp|tàu, gửi hàng
+shipment|síp-mần-t|lô hàng
+shipping|síp-pinh|vận chuyển hàng
+goods|gút-z|hàng hoá
+customs|cớt-xtầm-x|hải quan
+import|im-po-t|nhập khẩu
+export|éch-xpo-t|xuất khẩu
+invoice|in-voi-x|hoá đơn
+packing|pách-kinh|đóng gói
+lading|lây-đinh|việc chất hàng lên tàu
+stock|xờ-tóc|hàng tồn
+inventory|in-vần-tri|hàng tồn kho
+delivery|đi-li-vơ-ri|việc giao hàng
+deliver|đi-li-vờ|giao hàng
+delayed|đi-lây-d|bị trễ
+document|đo-kiu-mần-t|giấy tờ, chứng từ
+transport|tran-xpo-t|vận chuyển
+truck|trắc|xe tải
+driver|đrai-vờ|tài xế
+track|trác|theo dõi
+order|o-đờ|đơn hàng, đặt hàng
+customer|cớt-xtờ-mờ|khách hàng
+damaged|đam-mít-d|bị hư
+loaded|lâu-đi-d|được bốc lên
+declare|đi-cle|khai báo
+declaration|đe-clờ-rây-shần|tờ khai
+duty|điu-ti|thuế nhập khẩu
+tax|tách-x|thuế
+cargo|ca-gâu|hàng chở trên tàu, máy bay
+fragile|phra-giai-l|dễ vỡ
+insurance|in-sua-rần-x|bảo hiểm
+seller|xe-lờ|người bán
+buyer|bai-ờ|người mua
+major|mây-giờ|ngành học
+internship|in-tơn-síp|kỳ thực tập
+graduate|gra-diu-ết|tốt nghiệp
+deadline|đét-lai-n|hạn chót
+exam|ịch-zam|kỳ thi
+medicine|me-đi-xin|thuốc
+fever|phi-vờ|sốt
+cough|cóp-ph|ho
+headache|hét-ếch|đau đầu
+allergic|ờ-lơ-gích|dị ứng
+doctor|đóc-tờ|bác sĩ
 `;
 /* Felicia Mini: answers from built-in lessons, no AI. Every function returns the shape the app already draws. */
 const Brain=(()=>{
@@ -1324,7 +1452,7 @@ const Brain=(()=>{
     [/\ba ((?:apple|egg|orange|umbrella|office|old|english|angry|email|hour|ice)\b)/g,'an $1','Say an before a vowel sound.','Trước nguyên âm dùng "an".'],
     [/\ban ((?:cat|dog|book|coffee|tea|friend|phone|new|good|big|small|teacher|student)\b)/g,'a $1','Say a here.','Trước phụ âm dùng "a".']];
   const AUX=/^(does|did|can|will|could|should|would|must|may|let|make|makes|help|see|do|don't|doesn't|didn't|and)$/;
-  const nice=t=>{ t=t.replace(/\bi\b/g,'I').replace(/\bi'(m|ll|ve|d)\b/gi,"I'$1").replace(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|english|vietnam|vietnamese|london)\b/g,x=>x[0].toUpperCase()+x.slice(1)); return t[0].toUpperCase()+t.slice(1); };
+  const nice=t=>{ t=t.replace(/\bi\b/g,'I').replace(/\bi'(m|ll|ve|d)\b/gi,"I'$1").replace(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|english|vietnam|vietnamese|london|singapore|japan|germany)\b/g,x=>x[0].toUpperCase()+x.slice(1)).replace(/\b(fob|cif|exw|ddp|fcl|lcl|eta|etd|teu|cbm|3pl|hs(?= code))\b/g,x=>x.toUpperCase()); return t[0].toUpperCase()+t.slice(1); };
   function fix(text){
     let t=clean(text); const why=[], from=t;
     RULES.forEach(([re,to,en,vi])=>{ const n=t.replace(re,to); if(n!==t){ t=n; why.push([en,vi]); } });
@@ -1336,7 +1464,7 @@ const Brain=(()=>{
   /* The learner's own answer, set beside the sample answers: small words that are missing, extra or changed are put right,
      and the learner's own content (another time, food, person) is kept. */
   const SMALL=/^(a|an|the|to|at|in|on|of|for|with|by|is|am|are|was|were|do|does|did|my|and|i|it|he|she|they|we)$/;
-  function near(t,x){
+  function near(t,x){ const own=x&&(SETS.major.includes(x)||SETS.study.includes(x));
     const A=clean(t).split(' ').filter(Boolean); let best=null;
     const eq=(p,q)=>p===q||p.replace(/s$/,'')===q.replace(/s$/,'')&&p.length>3;
     for(const s of x.a){ const B=clean(s.en).split(' '), n=A.length, m=B.length, D=Array.from({length:n+1},(_,i)=>Array.from({length:m+1},(_,j)=>i&&j?0:i+j));
@@ -1345,6 +1473,8 @@ const Brain=(()=>{
       const ops=[]; let i=n,j=m; while(i||j){ if(i&&j&&D[i][j]===D[i-1][j-1]+c(A[i-1],B[j-1])) ops.unshift([A[--i],B[--j]]); else if(j&&D[i][j]===D[i][j-1]+1) ops.unshift([null,B[--j]]); else ops.unshift([A[--i],null]); }
       const hit=ops.filter(([p,q])=>p&&q&&!SMALL.test(q)&&!/^(yes|no)$/.test(q)&&eq(p,q)).length;
       if(hit&&(!best||hit-D[n][m]*.5>best.k)) best={k:hit-D[n][m]*.5,ops,s}; }
+    // about their studies people say things of their own: only a sentence that follows the sample closely is put right by it
+    if(own&&best&&best.ops.filter(([p,q])=>p&&q&&eq(p,q)).length<Math.max(A.length,clean(best.s.en).split(' ').length)*.7) return null;
     if(!best) return null; const O=best.ops, out=[], add=[], wrong=[];
     O.forEach(([p,q],i)=>{ const l=O[i-1], g=O[i+1], ok=z=>!z||(z[0]&&z[1]);
       if(p&&q){ if(p!==q&&SMALL.test(p)&&SMALL.test(q)&&!/^(my|and|i|it|he|she|they|we)$/.test(p)&&!/^(my|and|i|it|he|she|they|we)$/.test(q)&&!(/^(a|an|the)$/.test(p)&&/^(a|an|the)$/.test(q))){ out.push(q); wrong.push([p,q]); } else out.push(p); }
@@ -1353,7 +1483,7 @@ const Brain=(()=>{
     if(!add.length&&!wrong.length) return null; const w=(add[0]||wrong[0][1]);
     return {better:nice(out.join(' ').replace(/^(yes|no) (?=i\b|he|she|it|they|we)/,'$1, '))+'.',en:'One small word is missing or wrong.',vi:add.length?'Bé thiếu chữ "'+add.slice(0,2).join('", "')+'".':'Chỗ này dùng "'+w+'", không dùng "'+wrong[0][0]+'".'};
   }
-  const VERB=new RegExp("\\b(am|is|are|was|were|be|do|does|did|have|has|had|can|could|will|would|should|must|let|let's|don't|doesn't|didn't|can't|won't|isn't|aren't|wasn't|i'm|i'll|i've|i'd|it's|he's|she's|they're|we're|you're|there's|"+BASE+"|"+Object.keys(PAST).join('|')+"|"+Object.values(PAST).join('|')+"|wake|get|got|walk|listen|clean|give|gave|take|took|come|came|say|said|tell|told|call|try|help|stay|sit|run|read|write|teach|speak|use|wear|enjoy|prefer|start|finish|rain|rains|wait|cry|laugh|smile|travel|visit|bring|put|keep|ask|leave|sing|dance|swim|drive|ride)(s|es|ing|ed)?\\b");
+  const VERB=new RegExp("\\b(am|is|are|was|were|be|do|does|did|have|has|had|can|could|will|would|should|must|let|let's|don't|doesn't|didn't|can't|won't|isn't|aren't|wasn't|i'm|i'll|i've|i'd|it's|he's|she's|they're|we're|you're|there's|"+BASE+"|"+Object.keys(PAST).join('|')+"|"+Object.values(PAST).join('|')+"|wake|get|got|walk|listen|clean|give|gave|take|took|come|came|say|said|tell|told|call|try|help|stay|sit|run|read|write|teach|speak|use|wear|enjoy|prefer|start|finish|rain|rains|wait|cry|laugh|smile|travel|visit|bring|put|keep|ask|leave|sing|dance|swim|drive|ride|import|export|deliver|send|manage|major|arrive|handle|sign|sell|pay|track|store|load|declare|choose|chose|graduate)(s|es|ing|ed)?\\b");
   /* what is wrong with an answer that breaks no grammar rule: too short, or about something else */
   function lack(t,x){
     const w=clean(t), n=w.split(' ').filter(Boolean).length; if(x.strict) return null;
@@ -1377,7 +1507,9 @@ const Brain=(()=>{
   const setNow=()=>{ if(day.mode!=='review') return SETS[key()]||SETS.free; // review: say in English what the Vietnamese line means
     const l=nb.mistakes.map(m=>SENT.get(clean(m.better))).filter(Boolean).concat(DR.daily.map(x=>({en:x.en[0],vi:x.vi}))).slice(0,8); return l.map(x=>({q:'How do you say: "'+x.vi+'"',vi:'Nói câu này bằng tiếng Anh.',a:[x],strict:true})); };
   const tail=(m,q)=>m.r==='ai'&&m.lang!=='vi'&&m.t.endsWith(q);
-  function current(){ const L=setNow(), ms=M(); for(let i=ms.length-1;i>=0;i--){ if(ms[i].sys) return {L,i:-1}; const k=L.findIndex(x=>tail(ms[i],x.q)); if(k>=0) return {L,i:k}; } return {L,i:-1}; }
+  function current(){ const L=setNow(), ms=M(); for(let i=ms.length-1;i>=0;i--){ if(ms[i].sys) return {L,i:-1}; for(const l of [L,SETS.major,SETS.study]){ const k=l.findIndex(x=>tail(ms[i],x.q)); if(k>=0) return {L:l,i:k}; } } return {L,i:-1}; }
+  // the question after this one; a side talk about their studies goes back to where the topic stopped
+  function after(L,i){ const own=setNow(), side=(L===SETS.major||L===SETS.study)&&L!==own; if(!side) return L[i+1]; const n=L.slice(1).find(x=>!asked(x.q)); return n||own.find(x=>!asked(x.q)); }
   /* answer what was said before going on: [what to look for, one line for each character] */
   const REACT=[
     [/\b(hate (you|u)|(don't|do not) (love|like|miss|want|need) you|(don't|do not) (like|want) to .*with you|leave me alone|go away|break up)\b/,{felicia:['Ouch, love. That hurts.','Đau lòng nha cưng.'],tao:['Oh no, are you upset with me?','Ôi, em giận cô hả?'],ech:['Oi! That hurts, mate!','Ê! Đau lòng nha mày!'],mun:['I see. You are angry with me.','Tôi hiểu. Cô đang giận tôi.']}],
@@ -1390,25 +1522,76 @@ const Brain=(()=>{
     [/\b(not (happy|good|fine|okay)|(don't|do not|can't|can not|hate) \w+)\b/,{felicia:['Oh, really? Fair enough, love.','Vậy hả? Cũng được, cưng.'],tao:['Oh, I understand.','À, cô hiểu rồi.'],ech:['Oh, not for you, hey?','Ờ, không phải gu mày ha?'],mun:['Understood. Not everyone does.','Hiểu rồi. Không phải ai cũng vậy.']}],
     [/\b(happy|fun|great|excited|good day|beautiful|amazing)\b/,{felicia:['That makes me happy too.','Bé vui là anh vui.'],tao:['That is wonderful, sweetie!','Tuyệt quá em!'],ech:['Woohoo! Love that!','Quao! Thích ghê!'],mun:['Good. I am glad to hear it.','Tốt. Tôi mừng khi nghe vậy.']}],
     [/\b(like|love|enjoy|favourite|favorite)\b/,{felicia:['Nice taste, love.','Gu được đó cưng.'],tao:['Oh, that sounds lovely!','Ồ, nghe thích quá!'],ech:['Same here, mate!','Tao cũng vậy nè!'],mun:['A good choice.','Lựa chọn tốt.']}]];
-  const react=t=>{ const w=clean(t), h=REACT.find(x=>x[0].test(w)); return h&&(h[1][S.char]||h[1].felicia); };
+  /* The learner's field of study. TERMS: words they may ask about. THEME: what to say back, and which question of #major goes with it. */
+  const TERMS=[
+    [/\bfob\b|free on board/,'FOB means free on board. The seller pays until the goods are on the ship.','FOB là giao hàng lên tàu. Người bán trả chi phí cho tới khi hàng nằm trên tàu.'],
+    [/\bcif\b/,'CIF means cost, insurance and freight. The seller pays for the ship and the insurance.','CIF là tiền hàng, bảo hiểm và cước. Người bán trả tiền tàu và bảo hiểm.'],
+    [/\bexw\b|ex works/,'EXW means ex works. The buyer collects the goods and pays for everything after that.','EXW là giao tại xưởng. Người mua tới lấy hàng và trả mọi chi phí sau đó.'],
+    [/\bddp\b/,'DDP means delivered duty paid. The seller pays for everything, even the import tax.','DDP là giao hàng đã nộp thuế. Người bán trả hết, kể cả thuế nhập khẩu.'],
+    [/\bincoterms?\b/,'Incoterms are rules that say who pays and who takes the risk.','Incoterms là bộ quy tắc nói rõ ai trả tiền và ai chịu rủi ro.'],
+    [/\bfcl\b|full container/,'FCL means one customer uses the whole container.','FCL là một khách thuê nguyên container.'],
+    [/\blcl\b/,'LCL means many customers share one container.','LCL là nhiều khách ghép chung một container.'],
+    [/\bb l\b|\bbill of lading\b/,'A bill of lading is the paper from the shipping line. It shows who can collect the goods.','Vận đơn là giấy của hãng tàu, cho biết ai được nhận hàng.'],
+    [/\bpacking list\b/,'A packing list shows what is in each box.','Phiếu đóng gói ghi rõ trong mỗi thùng có gì.'],
+    [/\binvoice\b/,'An invoice shows the price the buyer must pay.','Hoá đơn ghi số tiền người mua phải trả.'],
+    [/\bletter of credit\b|\bl c\b/,'A letter of credit is a promise from a bank to pay the seller.','Thư tín dụng là lời hứa của ngân hàng sẽ trả tiền cho người bán.'],
+    [/\bcertificate of origin\b|\bc o\b/,'A certificate of origin shows where the goods were made.','Giấy chứng nhận xuất xứ cho biết hàng làm ở đâu.'],
+    [/\bhs codes?\b/,'An HS code is a number for each kind of goods. Customs uses it to work out the tax.','Mã HS là mã số của từng loại hàng. Hải quan dùng nó để tính thuế.'],
+    [/\beta\b/,'ETA is the time the ship should arrive.','ETA là thời gian tàu dự kiến tới.'],[/\betd\b/,'ETD is the time the ship should leave.','ETD là thời gian tàu dự kiến chạy.'],
+    [/\bteu\b/,'One TEU is one container that is twenty feet long.','Một TEU là một container dài hai mươi feet.'],[/\bcbm\b/,'CBM means cubic metre. It tells you how much space the goods take.','CBM là mét khối, cho biết hàng chiếm bao nhiêu chỗ.'],
+    [/\bdemurrage\b/,'Demurrage is the money you pay when a container stays at the port too long.','Demurrage là phí phải trả khi container nằm ở cảng quá lâu.'],[/\bdetention\b/,'Detention is the money you pay when you return an empty container late.','Detention là phí phải trả khi trả container rỗng trễ.'],
+    [/\blead time\b/,'Lead time is the time from the order to the delivery.','Lead time là thời gian từ lúc đặt hàng tới lúc nhận hàng.'],[/\blast mile\b/,'The last mile is the final trip to the customer. It often costs the most.','Last mile là chặng cuối tới tay khách, thường tốn tiền nhất.'],
+    [/\bcross docking\b/,'Cross docking means goods go from one truck to another and are not stored.','Cross docking là chuyển hàng từ xe này qua xe kia, không cất vào kho.'],[/\bsafety stock\b/,'Safety stock is extra stock for busy days or late deliveries.','Hàng tồn an toàn là hàng để dành cho lúc đông khách hoặc hàng tới trễ.'],
+    [/\b(3pl|third party logistics)\b/,'A 3PL is a company that does transport and storage for other companies.','3PL là công ty lo vận chuyển và kho cho công ty khác.'],[/\bforwarders?\b|freight forwarding/,'A freight forwarder arranges transport for other companies.','Công ty giao nhận sắp xếp vận chuyển cho công ty khác.'],
+    [/\bcustoms\b/,'Customs checks the goods that come into or leave a country.','Hải quan kiểm tra hàng vào và ra khỏi một nước.'],[/\b(inventory|stock)\b/,'Inventory is all the goods a company has in its warehouse.','Hàng tồn kho là toàn bộ hàng công ty đang có trong kho.'],
+    [/\bwarehouses?\b/,'A warehouse is a big building where companies keep goods.','Nhà kho là toà nhà lớn để công ty cất hàng.'],[/\bsupply chain\b/,'A supply chain is the whole way from the factory to the customer.','Chuỗi cung ứng là toàn bộ đường đi từ nhà máy tới khách hàng.'],
+    [/\bfreight\b/,'Freight means goods that travel by ship, plane, train or truck, or the price for it.','Freight là hàng chở bằng tàu, máy bay, xe lửa hay xe tải, hoặc là tiền cước.'],[/\blogi(?:s|cs|ct)\w*\b/,'Logistics means moving and storing goods, so they arrive at the right place on time.','Logistics là vận chuyển và cất giữ hàng để hàng tới đúng nơi, đúng lúc.']];
+  const THEME=[
+    [/\b(late|delay(ed|s)?|on time)\b/,'Late goods make customers angry, so tell them early.','Hàng trễ là khách giận. Có tin xấu thì phải báo khách thật sớm.',9],
+    [/\b(customs|declaration|declare|tax|duty|hs code)\b/,'Customs can be slow, so the papers must be right.','Hải quan có khi lâu lắm, nên giấy tờ phải đúng.',6],
+    [/\b(invoices?|packing list|bill of lading|documents?|paperwork|papers)\b/,'One wrong number on a document can stop the goods.','Sai một con số trên giấy tờ là hàng có thể đứng lại.',5],
+    [/\b(warehouses?|storage|store|pack|packing)\b/,'A good warehouse saves a lot of time.','Kho sắp xếp tốt thì đỡ tốn thời gian lắm.',7],
+    [/\b(inventory|stock)\b/,'Stock is money sitting on a shelf.','Hàng tồn là tiền nằm trên kệ.',8],
+    [/\b(forwarders?|forwarding|agent)\b/,'Freight forwarders know everyone at the port.','Dân giao nhận quen hết mọi người ở cảng.',3],
+    [/\b(ships?|vessel|sea|ocean|air freight|planes?|trucks?|transport|containers?|fob|cif|exw|incoterms?)\b/,'Most goods in the world travel by sea.','Phần lớn hàng hoá trên thế giới đi đường biển.',4],
+    [/\b(port|office)\b/,'A port never sleeps.','Cảng không bao giờ ngủ.',10],
+    [/\b(job|career|intern(ship)?|graduate|company)\b/,'Companies always need people who can move goods.','Công ty nào cũng cần người biết lo chuyện hàng hoá.',11],
+    [/\b(import(s|ing)?|export(s|ing)?)\b/,'Import and export is a busy job.','Xuất nhập khẩu là việc bận rộn lắm.',5],
+    [/./,'Logistics is a great field. Nothing moves without it.','Logistics là ngành hay lắm. Không có nó thì chẳng có gì đi được.',1]];
+  const FIELD=/\b(logi(?:s|cs|ct)\w*|supply chain|freight|forwarders?|forwarding|customs|warehouses?|containers?|import(s|ing)? and export(s|ing)?|(import|export) (goods|company|tax|duty)|shipments?|bill of lading|incoterms?|fob|cif|exw|ddp|fcl|lcl|hs codes?|inventory|cross docking|lead time|last mile|demurrage|3pl)\b/;
+  const VFIELD=/logi(?:s|cs|ct)|xuất nhập khẩu|chuỗi cung ứng|vận tải|giao nhận|hải quan|container|kho (bãi|hàng)/i;
+  const MAJ=/\b(?:my major is|i major in|i am majoring in|i study|i am studying|i learn|i am learning|i am an?) ([a-z ]+?)(?: student)?(?: (?:at|in|now|because|and|but|every|with) .*)?$/, NOTMAJ=/^(at|in|on|every|hard|a lot|for|with|alone|very|now|here|english|vietnamese|because|too|so|it|not|to|how|student|new|good|bad|.*(year|person|girl|boy|teacher|fan))\b/;
+  const asked=q=>M().some(m=>m.r==='ai'&&m.t.endsWith(q));
+  const major=()=>{ const l=SETS.major.filter(x=>!asked(x.q)); return l.length>0; };
+  /* what to answer about their field, or null when they talk about something else */
+  function field(t,x){
+    const w=clean(t), inM=SETS.major.includes(x), ask=/\b(what|whats|what's|explain|meaning|mean|means|define|do you know|tell me about|difference)\b/.test(w);
+    if(ask){ const l=TERMS.filter(k=>k[0].test(w)).slice(0,/difference| and /.test(w)?2:1); if(l.length) return {say:[l.map(k=>k[1]).join(' '),l.map(k=>k[2]).join(' ')],next:x,told:true}; }
+    if(inM){ const h=THEME.slice(0,-1).find(k=>k[0].test(w)); return h&&!M().some(m=>m.r==='ai'&&m.t.includes(h[1]))?{say:[h[1],h[2]]}:null; }
+    if(FIELD.test(w)&&major()){ const h=THEME.find(k=>k[0].test(w)), first=SETS.major[h[3]], n=!asked(first.q)?first:SETS.major.slice(1).find(q=>!asked(q.q))||SETS.major[0]; return {say:[h[1],h[2]],next:n}; }
+    if(!SETS.study.includes(x)&&!asked(SETS.study[0].q)){ const m=flat(t).match(MAJ), s=m&&m[1].trim(); if(s&&!NOTMAJ.test(s)&&(/\bstud|\bmajor|\blearn/.test(w))&&s.split(' ').length<4&&!x.a.some(a=>/\bstudy|learn\b/.test(a.en))) return {say:['Oh, you study '+s.replace(/^(an?|the) /,'')+'. That sounds interesting.','Ồ, học ngành này hả. Nghe hay đó.'],next:SETS.study[0]}; }
+    return null;
+  }
+  const react=(t,x)=>{ const w=clean(t), side=x&&(SETS.major.includes(x)||SETS.study.includes(x)), h=(side?REACT.slice(2,4):REACT).find(x=>x[0].test(w)); return h&&(h[1][S.char]||h[1].felicia); };
   const wait=v=>new Promise(r=>setTimeout(()=>r(v),350));
   const ask=(s,x)=>({reply:(s?s[0]+' ':'')+x.q,reply_vi:(s?s[1]+' ':'')+x.vi});
   function turn(){
     const c=SAY[S.char]||SAY.felicia, last=M()[M().length-1], {L,i}=current();
     if(i<0||!last||last.r!=='me'||last.sys) return wait({...ask(null,L[Math.max(0,i)]),verdict:'none'});
     const x=L[i], t=last.t, w=clean(t);
-    if(isVi(t)){ const hit=DALL.find(d=>d.vi.toLowerCase().replace(/[.?!]/g,'')===t.toLowerCase().replace(/[.?!]/g,'').trim()); return wait({verdict:'vietnamese',chat_vi:c.vi,say_en:hit?hit.en[0]:x.a[0].en,reply:'Now you try! '+x.q}); }
+    if(isVi(t)){ if(VFIELD.test(t)&&(!SETS.major.includes(x)||/ngành|sinh viên/i.test(t))) return wait({verdict:'vietnamese',chat_vi:c.vi,say_en:/học|ngành|sinh viên/i.test(t)?'I study logistics.':'I want to talk about logistics.',reply:'Now you try! '+x.q}); const hit=DALL.find(d=>d.vi.toLowerCase().replace(/[.?!]/g,'')===t.toLowerCase().replace(/[.?!]/g,'').trim()); return wait({verdict:'vietnamese',chat_vi:c.vi,say_en:hit?hit.en[0]:x.a[0].en,reply:'Now you try! '+x.q}); }
     if(/^(what|huh|i don'?t (know|understand)|i do not (know|understand)|help|sorry what)$/.test(w)) return wait({...ask(null,x),verdict:'none',tease_vi:c.help+' "'+x.vi+'" Bé có thể nói "'+x.a[0].en+'"'});
-    const good=x.a.some(a=>same(a.en,w)); let f=good?null:fix(t);
+    const good=x.a.some(a=>same(a.en,w)), fd=field(t,x); if(fd&&fd.told) return wait({...ask(fd.say,fd.next),verdict:'none',new_words:words(fd.say[0]).slice(0,2)});
+    let f=good?null:fix(t);
     if(!f&&x.strict&&!good) f={better:x.a[0].en,en:'Look at the right answer.',vi:'Coi lại câu đúng nha.'};
     const miss=ms=>{ let c=0; for(let i=ms.length-2;i>=0;i--){ if(ms[i].r==='ai'&&/\?\s*$/.test(ms[i].t)) break; if(ms[i].r!=='me'||ms[i].sys) continue; if(ms[i].fix) c++; else break; } return c; };
-    if(!f&&!good){ const pr=M().slice(0,-1).reverse().find(m=>m.r==='me'&&!m.sys), again=pr&&pr.fix&&same(pr.fix.better,w); if(!again) f=near(t,x)||null; }
-    if(!f&&!good&&miss(M())<2){ const pr=M().slice(0,-1).reverse().find(m=>m.r==='me'&&!m.sys), again=pr&&pr.fix&&same(pr.fix.better,w), z=again?null:lack(t,x);
+    if(!f&&!good){ const pr=M().slice(0,-1).reverse().find(m=>m.r==='me'&&!m.sys), again=pr&&pr.fix&&same(pr.fix.better,w); if(!again&&!(fd&&fd.next)) f=near(t,x)||null; }
+    if(!f&&!good&&!fd&&miss(M())<2&&!(L===SETS.major&&(FIELD.test(w)||w.split(' ').length>3))){ const pr=M().slice(0,-1).reverse().find(m=>m.r==='me'&&!m.sys), again=pr&&pr.fix&&same(pr.fix.better,w), z=again?null:lack(t,x);
       if(z) f=z.k==='short'?{better:z.s.en,en:'Say a full sentence.',vi:c.short}:{better:z.s.en,en:'That does not answer the question.',vi:c.off+' "'+x.vi+'"'}; }
     if(f&&miss(M())>=3) f=null; // three goes at one sentence is enough
     if(f){ const ws=words(f.better).slice(0,2); return wait({reply:c.again[0],reply_vi:c.again[1],verdict:'fixed',tease_vi:pick(c.sc),fix:{better:f.better,simple:'',examples:x.a.map(a=>a.en).filter(e=>!same(e,f.better)).slice(0,2),words:ws,note_en:f.en,note_vi:f.vi}}); }
     const prev=M().slice(0,-1).reverse().find(m=>m.r==='me'&&!m.sys), sure=good||(prev&&prev.fix&&same(prev.fix.better,w));
-    const s=(!good&&react(t))||pick(sure?c.ok:c.mm), n=L[i+1]||(call?hop():null); // a call goes straight on to the next topic
+    const s=(fd&&fd.say)||(!good&&react(t,x))||pick(sure?c.ok:c.mm), n=(fd&&fd.next)||after(L,i)||(call?hop():null); // a call goes straight on to the next topic
     return wait({...(n?ask(s,n):{reply:s[0]+' '+c.end[0],reply_vi:s[1]+' '+c.end[1]}),verdict:sure?'correct':'none',praise:sure?pick(c.pr):'',new_words:n?words(n.q).slice(0,1):[]});
   }
   function hop(){ const i=TOPICS.findIndex(t=>t[0]===day.topic), t=TOPICS[(day.mode==='daily'?i+1:Math.max(0,i))%TOPICS.length][0]; day.mode='daily'; day.topic=t; day.cm[S.char]='daily:'+t; return SETS['daily:'+t][0]; }
@@ -1437,10 +1620,13 @@ const Brain=(()=>{
     const ws=[...new Map(M().filter(m=>m.r==='ai'&&m.lang!=='vi').flatMap(m=>words(m.t)).map(w=>[w.word,w])).values()].slice(-5);
     return wait({summary_vi:c.sum(me.length),good:ok?['Có '+ok+' câu trả lời đúng hẳn.']:['Chịu khó mở miệng nói là được rồi.'],fix:fx.map(m=>({wrong:m.t,better:m.fix.better})),words:ws}); }
   function drill(me){
-    let src=me.k==='mine'?nb.mistakes.map(m=>{ const s=SENT.get(clean(m.better)); return s&&{vi:s.vi,en:[s.en]}; }).filter(Boolean):(DR[me.k]||DALL);
+    let src=me.k==='mine'?nb.mistakes.map(m=>{ const s=SENT.get(clean(m.better)); return s&&{vi:s.vi,en:[s.en]}; }).filter(Boolean):(DR[me.k]||DR[topic(me.vi||'')]||DALL);
     let l=shuffle(src.filter(x=>!me.seen.includes(x.vi))); if(!l.length&&!(me.k==='mine'&&!src.length)){ me.seen.length=0; l=shuffle(src); } if(!l.length) l=shuffle(DR.daily).filter(x=>!me.seen.includes(x.vi));
     return wait(l.slice(0,6).map(x=>({vi:x.vi,en:x.en[0],hint:words(x.en[0]).map(w=>w.word).slice(-3)})));
   }
+  /* a topic the learner typed: the ready-made set that fits it, or '' */
+  const TOPK=[[/logi(?:s|cs|ct)|xuất.?nhập|xuất khẩu|nhập khẩu|chuỗi cung|vận tải|vận chuyển|giao nhận|giao hàng|hải quan|kho|cảng|container|supply|freight|shipping|warehouse|export|import/,'logi'],[/bệnh|sức kho|bác sĩ|thuốc|đau|ốm|nha khoa|health|sick|doctor|hospital/,'sick'],[/học|trường|thi cử|bài tập|sinh viên|lớp|study|school|exam/,'study'],[/ăn|uống|món|quán|nhà hàng|cà phê|trà sữa|nấu|food|eat|cook|restaurant|coffee/,'food'],[/du lịch|khách sạn|sân bay|máy bay|đường|travel|hotel|airport/,'travel'],[/mua|shop|quần áo|chợ|siêu thị|giá/,'shop'],[/làm việc|công việc|công sở|văn phòng|đi làm|phỏng vấn|họp|sếp|đồng nghiệp|work|office|job|meeting/,'work'],[/cãi|giận|làm lành|fight|argu/,'fight'],[/yêu|hẹn hò|người yêu|crush|love|dating/,'love'],[/cảm xúc|tâm trạng|vui|buồn|feel|mood/,'feel'],[/đời sống|hằng ngày|hàng ngày|sinh hoạt|ở nhà|daily|home/,'daily']];
+  const topic=t=>{ const h=TOPK.find(x=>new RegExp('(^|[^\\p{L}])('+x[0].source+')','u').test(t.toLowerCase().normalize('NFC'))); return h?h[1]:''; };
   const dist=(a,b)=>{ const p=Array.from({length:b.length+1},(_,j)=>j); for(let i=1;i<=a.length;i++){ let d=p[0]; p[0]=i; for(let j=1;j<=b.length;j++){ const t=p[j]; p[j]=Math.min(p[j]+1,p[j-1]+1,d+(a[i-1]===b[j-1]?0:1)); d=t; } } return p[b.length]; };
   function grade(cur,a){
     const d=DALL.find(x=>x.vi===cur.vi), alts=d?d.en:[cur.en], hit=alts.find(x=>same(x,a)), soft=t=>flat(t).replace(/\b(please|really|very|so|just|now)\b/g,'').replace(/\s+/g,' ').trim();
@@ -1452,7 +1638,7 @@ const Brain=(()=>{
     const why=f?f.vi:far?'Câu này khác câu mẫu nhiều quá. Coi câu mẫu rồi nói lại nha.':[mi.length?'Còn thiếu '+q(mi):'',ex.length?'dư hoặc sai '+q(ex):''].filter(Boolean).join(', ')+(mi.length||ex.length?'.':'Đủ chữ rồi mà sai thứ tự.');
     return wait({ok:false,better:best[0],also:'',why_vi:why[0].toUpperCase()+why.slice(1),far});
   }
-  return {SAY,RULES,REACT,react,turn,onCall,hint,recap,read,mean,card,word,drill,grade,fix,near,lack,isVi,NO,DICT,SENT,SETS,DR};
+  return {TERMS,THEME,topic,SAY,RULES,REACT,react,turn,onCall,hint,recap,read,mean,card,word,drill,grade,fix,near,lack,isVi,NO,DICT,SENT,SETS,DR};
 })();
 /* Free conversation, only when the owner of this phone has added their own Google AI key.
    The key stays in this browser. Without it, or when Google does not answer, the built-in lessons carry on. */
@@ -1847,7 +2033,8 @@ const DEMO_ALL=true; // demo: every character open. Set to false to unlock one e
 const UNLOCK={felicia:0,tao:7,ech:14,mun:21};
 const studyDays=()=>Object.values(days).filter(d=>d.turns>0).length;
 const unlocked=k=>DEMO_ALL||studyDays()>=(UNLOCK[k]||0);
-const MODE_IC={daily:'sun',food:'cup',heart:'blob',fight:'bolt',sulk:'fish',love:'heart',free:'star',review:'book'};
+const MODE_IC={daily:'sun',food:'cup',heart:'blob',fight:'bolt',sulk:'fish',love:'heart',free:'star',review:'book',major:'box'};
+I.box=n=>`<svg width="${n}" height="${n}" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a2622" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round"><path d="M3,12 h25 v22 h-25z" fill="#fbe27a"/><path d="M28,19 h9 l7,8 v7 h-16z" fill="#cfe4f5"/><path d="M33,19 v8 h11" fill="none"/><path d="M9,18 v10 M15.500,18 v10 M22,18 v10" fill="none"/><circle cx="12" cy="36" r="4.500" fill="#fff"/><circle cx="36" cy="36" r="4.500" fill="#fff"/></g></svg>`;
 const LOCK='<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#262622" stroke-width="2.4" stroke-linejoin="round"><path d="M10,14 v-4 a6,6 0 0 1 12,0 v4" fill="none"/><polygon points="6,14 26,14 26,29 6,29" fill="#f5c518"/><circle cx="16" cy="21" r="2.2" fill="#262622"/></g></svg>';
 const WD=['CN','T2','T3','T4','T5','T6','T7'];
 let lobTab='', nagI=0, nagOverride='';
@@ -1922,7 +2109,7 @@ function renderHero(){
     b.onclick=()=>{ if(busy) return; if(!open){ nagOverride='Học thêm '+(need-sd)+' ngày nữa là có bạn mới nha bé!'; renderHero(); lobClose(); return; } S.char=k; nagOverride=''; store.saveProfile(); renderChat(); lobClose(); }; chs.append(b); });
   const tp=$('topics'); tp.replaceChildren();
   const review=nb.mistakes.length?nb.mistakes.length+' lỗi cần ôn':'Hỏi lại bài cũ';
-  const sub={daily:topicVi(day.topic)+(day.mode==='daily'?' · bấm nữa để đổi':''),food:'Ở quán cà phê',heart:'Chuyện trong lòng',fight:'Cãi cho vui',sulk:'Dỗ cho hết giận',love:'Hẹn hò, nhớ nhung',free:'Nói gì cũng được',review};
+  const sub={daily:topicVi(day.topic)+(day.mode==='daily'?' · bấm nữa để đổi':''),food:'Ở quán cà phê',heart:'Chuyện trong lòng',fight:'Cãi cho vui',sulk:'Dỗ cho hết giận',love:'Hẹn hò, nhớ nhung',major:'Xuất nhập khẩu, kho',free:'Nói gì cũng được',review};
   Object.entries(MODES).forEach(([k,v])=>{ const sel=k===day.mode; const b=el('button','tile'); b.type='button'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',String(sel));
     if(sel) b.append(el('span','badge','Đang chọn'));
     const ic=el('span'); ic.innerHTML=I[MODE_IC[k]](52); b.append(ic, el('b',null,v.vi), el('small',null,sub[k]), el('span','xp','+10 XP')); b.onclick=()=>{ if(busy) return; const again=sel&&k==='daily'; pickMode(k); if(!again) lobClose(); }; tp.append(b); });
@@ -2552,7 +2739,7 @@ $('btnMic').onclick=()=>{
 };
 
 /* ---------- sentence drill: Vietnamese in, English out ---------- */
-const DRT=[['love','Tình yêu','heart','love and relationships'],['food','Ăn uống','cup','food, drinks, eating out'],['daily','Đời sống','sun','daily life at home'],['travel','Du lịch','star','travel, hotels, asking the way'],['shop','Mua sắm','gift','shopping, prices, sizes'],['work','Đi làm','cat','work, colleagues, meetings'],['feel','Cảm xúc','blob','feelings and mood'],['fight','Cãi nhau','bolt','arguing and making up']];
+const DRT=[['love','Tình yêu','heart','love and relationships'],['food','Ăn uống','cup','food, drinks, eating out'],['daily','Đời sống','sun','daily life at home'],['travel','Du lịch','star','travel, hotels, asking the way'],['shop','Mua sắm','gift','shopping, prices, sizes'],['work','Đi làm','cat','work, colleagues, meetings'],['feel','Cảm xúc','blob','feelings and mood'],['fight','Cãi nhau','bolt','arguing and making up'],['logi','Logistics','box','logistics, import and export, freight, customs, warehouses'],['study','Học hành','book','school, exams, homework'],['sick','Sức khoẻ','blob','health and seeing a doctor']];
 const DRSAY={
  felicia:{ask:'Nói câu này cho anh nghe',ok:['Chuẩn. Vợ anh có khác.','Giỏi lắm bé, tiếp luôn.','Được đó cưng, anh duyệt.'],no:'Chưa đúng nha bé, coi anh sửa nè.',fixed:'Rồi, đúng rồi đó. Nhớ nha bé.'},
  tao:{ask:'Em dịch câu này giúp cô nha',ok:['Đúng rồi, em giỏi quá!','Hay lắm em, câu tiếp nha.','Chính xác luôn!'],no:'Gần đúng rồi, mình sửa chút nha em.',fixed:'Đó, em sửa đúng rồi!'},
@@ -2590,10 +2777,18 @@ function drRender(){
   $('drHintT').replaceChildren(); if(dr.hint){ $('drHintT').append('Từ cần dùng: '); (dr.cur.hint||[]).forEach((h,i)=>{ if(i) $('drHintT').append(', '); wordify($('drHintT'),h); }); } $('drHint').hidden=dr.st!=='ask'||dr.hint||!(dr.cur&&(dr.cur.hint||[]).length);
 }
 function drStart(k,vi,en){ dr={st:'load',mic:false,k,vi,en,q:[],seen:[],ok:0,n:0,combo:0,run:dr.run+1}; $('drRes').replaceChildren(); $('drIn').value=''; drNext(); }
+/* With the learner's own AI key a typed topic gets new sentences; without it, the ready-made set that fits. */
+function drAI(me){ if(me.k!=='own'||!Gem.on()) return Brain.drill(me);
+  return Gem.or(async()=>{ const r=await Gem.json(`Write 6 translation exercises for a Vietnamese learner practising SPEAKING English, level ${S.level}.
+Topic, typed by the learner: ${JSON.stringify(me.vi)}. EVERY sentence must clearly belong to this topic. If it is a field of study or a job, use what people in that field really say at work, with its real terms, in simple sentences.
+Each: vi = one natural spoken Vietnamese sentence (4-14 words, clear meaning), en = the most natural simple English for it, hint = 2-3 key English words from en. Start easy and get slightly harder.
+${me.seen.length?'Do not repeat: '+me.seen.slice(-24).join(' | '):''}
+Return only JSON: {"items":[{"vi":"","en":"","hint":["",""]}]}`); const l=(Array.isArray(r.items)?r.items:[]).filter(x=>x&&x.vi&&x.en); if(!l.length) throw {code:'empty'}; me.ai=true; return l; },()=>{ me.ai=false; return Brain.drill(me); }); }
+const drJudge=(cur,a)=>Gem.json(`A Vietnamese learner translated ${JSON.stringify(cur.vi)} into English. Model answer: ${JSON.stringify(cur.en)}. Their answer: ${JSON.stringify(a)}. Accept any natural English with the same meaning; ignore capitals and punctuation. Return only JSON: {"ok":true or false,"better":"the corrected sentence, close to theirs","also":"another natural way, or empty","why_vi":"one short Vietnamese sentence saying what is wrong, or empty","far":false}`).then(r=>{ if(!r||typeof r.ok!=='boolean') throw {code:'empty'}; r.better=S_(r.better)||cur.en; return r; });
 async function drFill(){ // several sentences at once, so moving on is instant
   if(dr.filling) return dr.filling; const me=dr;
   const what=me.k==='mine'?'Practise exactly these past mistakes (wrong → right), one new everyday sentence per mistake that needs the right form: '+nb.mistakes.slice(-12).map(x=>'"'+x.wrong+'" → "'+x.better+'"').join('; '):'Topic: '+(me.en||me.vi);
-  me.filling=Brain.drill(me)
+  me.filling=drAI(me)
    .then(r=>{ (Array.isArray(r)?r:(r&&r.items)||[]).forEach(x=>{ const v=S_(x&&x.vi).trim(), e=S_(x&&x.en).trim(); if(v&&e&&!me.seen.includes(v)){ me.seen.push(v); me.q.push({vi:v,en:e,hint:(Array.isArray(x.hint)?x.hint:[]).map(S_).filter(Boolean).slice(0,3)}); } }); })
    .finally(()=>{ me.filling=null; });
   return me.filling;
@@ -2613,7 +2808,7 @@ async function drCheck(){
   let r; const same=x=>x&&norm(a)===norm(x);
   if(same(me.cur.en)||same(me.better)) r={ok:true};
   else try{
-    r=await Brain.grade(me.cur,a);
+    r=await (me.ai&&Gem.on()?Gem.or(()=>drJudge(me.cur,a),()=>Brain.grade(me.cur,a)):Brain.grade(me.cur,a));
     if(!r||typeof r.ok!=='boolean') throw 0;
   }catch(e){ if(dr!==me) return; day.turns--; me.st=from; drRender(); $('drRes').replaceChildren(el('p','drerr',e&&e.code==='rate_limited'?'Hơi bận, bé đợi vài giây rồi bấm Chấm lại nha.':'Chưa chấm được, bé bấm Chấm lại nha.')); return; }
   if(dr!==me) return;
@@ -2656,7 +2851,7 @@ $('drIn').addEventListener('input',drKeep);
 $('drHint').onclick=()=>{ dr.hint=true; drRender(); };
 $('drSkip').onclick=()=>{ if(!['ask','wrong'].includes(dr.st)) return; if(dr.tries||dr.st==='ask') dr.n++; dr.combo=0; dr.better=''; drNext(); };
 $('drBack').onclick=()=>{ drLeave(); dr={st:'pick',mic:false,q:[],seen:[],ok:0,n:0,combo:0,run:dr.run+1}; drRender(); };
-$('drOwn').addEventListener('submit',e=>{ e.preventDefault(); const t=$('drOwnT').value.trim(); if(t){ $('drOwnT').value=''; drStart('own',t,'"'+t+'"'); } });
+$('drOwn').addEventListener('submit',e=>{ e.preventDefault(); const t=$('drOwnT').value.trim(); const no=$('drNo'); no.hidden=true; if(!t) return; if(!Gem.on()&&!Brain.topic(t)){ no.textContent='Phần có sẵn chưa có bài về "'+t+'". Bé chọn một ô bên dưới nha. Bật AI trong Cài đặt thì gõ chủ đề nào cũng có câu.'; no.hidden=false; return; } $('drOwnT').value=''; drStart('own',t,'"'+t+'"'); });
 
 /* ---------- background music: played by the page itself, no files ----------
    each tune is rendered once into a loop, then only its volume moves */
