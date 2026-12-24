@@ -490,7 +490,7 @@ input:not([type=checkbox]),select,textarea,.composer textarea,#drIn,#callText{bo
   <div class="hmid">
    <div class="say2" id="nag" aria-live="polite">Bé ơi, vô học đi!</div>
    <div class="hrow">
-    <div class="hcol"><button type="button" class="cic" id="iMus"><span class="c"></span><span class="lb">Nhạc</span></button></div>
+    <div class="hcol"><button type="button" class="cic" id="iMus"><span class="c"></span><span class="lb">Nhạc</span></button><button type="button" class="cic" id="iThi"><span class="c"><svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#wob)" stroke="#2a2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4,7 q6,-3 12,1 q6,-4 12,-1 v18 q-6,-3 -12,1 q-6,-4 -12,-1z" fill="#cfe8bd"/><path d="M16,8 v18 M8,12 l4,1 M8,17 l4,1" fill="none"/><path d="M20,16 l2,2 l4,-5" fill="none" stroke="#d9363e"/></g></svg></span><span class="lb">Các thì</span></button></div>
     <button type="button" id="heroAv" aria-haspopup="dialog"></button>
     <div class="hcol"><button type="button" class="cic" id="iStreak"><span class="c"></span><span class="lb">Chuỗi</span></button><button type="button" class="cic" id="iTopic"><span class="c"></span><span class="lb">Chủ đề</span></button></div>
    </div>
@@ -2233,6 +2233,8 @@ function route(){
   if(v==='settings'){ fillSettings(); diag(); $('welcome').hidden=S.onboarded; $('btnSave').hidden=!!S.onboarded; // only the very first visit has a button; after that every change saves itself
     $('storeNote').textContent=db?'Tiến độ lưu vào tài khoản Claude của bé, mở máy nào cũng thấy.':'Tiến độ đang lưu trong trình duyệt này.'; }
 }
+$('iThi').onclick=()=>{ hush(); location.href='thi.html?v=10'; };
+{ const again=()=>{ const n=local.get('notes'); if(!n) return; nb={mistakes:[],memory:[],vocab:[],...n}; vbRender(); if(!$('v-notes').hidden) renderNotes(); }; addEventListener('pageshow',e=>{ if(e.persisted) again(); }); addEventListener('storage',e=>{ if(e.key==='felicia-mini:notes') again(); }); } // words saved on the tense page
 addEventListener('hashchange',route); addEventListener('pagehide',hush);
 
 /* ---------- composer and controls ---------- */
