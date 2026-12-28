@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<link rel="manifest" href="app.webmanifest?v=25">
-<link rel="apple-touch-icon" href="icon-180.png?v=25">
-<link rel="icon" type="image/png" href="icon-192.png?v=25">
+<link rel="manifest" href="app.webmanifest?v=26">
+<link rel="apple-touch-icon" href="icon-180.png?v=26">
+<link rel="icon" type="image/png" href="icon-192.png?v=26">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hey Feli">
@@ -204,11 +204,11 @@ body.lam main{padding-bottom:0}.buoc{flex:1;display:flex;justify-content:flex-en
 .tiles .tile2{border:1px solid transparent!important;border-image:var(--kem)!important}
 @media(max-width:350px){.map .nhom{font-size:14px;padding-inline:2px}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs></svg><main id="app"></main><nav class="nav" aria-label="Các trang">
-  <a href="./?v=25#notes" data-v="notes"><img src="anh/i-book.webp" width="28" height="28" alt="">Sổ tay</a>
-  <a href="./?v=25#drill" data-v="drill"><img src="anh/i-trans.webp" width="28" height="28" alt="">Dịch câu</a>
-  <a href="./?v=25#chat" data-v="chat"><img src="anh/i-talk.webp" width="28" height="28" alt="">Nói</a>
-  <a href="thi.html?v=25" data-v="thi" aria-current="page"><img src="anh/i-flag.webp" width="28" height="28" alt="">Các thì</a>
-  <a href="./?v=25#settings" data-v="settings"><img src="anh/i-gear.webp" width="28" height="28" alt="">Cài đặt</a>
+  <a href="./?v=26#notes" data-v="notes"><img src="anh/i-book.webp" width="28" height="28" alt="">Sổ tay</a>
+  <a href="./?v=26#drill" data-v="drill"><img src="anh/i-trans.webp" width="28" height="28" alt="">Dịch câu</a>
+  <a href="./?v=26#chat" data-v="chat"><img src="anh/i-talk.webp" width="28" height="28" alt="">Nói</a>
+  <a href="thi.html?v=26" data-v="thi" aria-current="page"><img src="anh/i-flag.webp" width="28" height="28" alt="">Các thì</a>
+  <a href="./?v=26#settings" data-v="settings"><img src="anh/i-gear.webp" width="28" height="28" alt="">Cài đặt</a>
 </nav><script>
 /* use: [when, English, highlighted, Vietnamese]   form: [title, for I/you, for she, tip]
    pick: [situation, two sentences, right one, why]   d: talk with a gap   b: word order with one spare word   f: tap the wrong word   w: write it */
@@ -588,7 +588,7 @@ function fresh(t,kind,seen,tp,skip){
     Z.q=[f.vi,[f.vp.f[0]+(f.vp.o?' '+f.vp.o:''),f.mk].join(', ')+' · thì '+t.k,[...new Set(acc)]]; Z.x=[why]; return Z; }
 }
 const ME=(()=>{ try{ const c=JSON.parse(localStorage.getItem('felicia-mini:profile')).char; return ['felicia','tao','ech','mun'].includes(c)?c:'felicia'; }catch{ return 'felicia'; } })();
-const AV=Object.fromEntries(['felicia','tao','ech','mun'].map(k=>[k,`<img class="meo" src="anh/${k}-${k==='tao'?'vui':'do'}.svg?v=25" width="100" height="110" alt="">`])), mat=m=>`<img class="meo" src="anh/${ME}-${m}.svg?v=25" width="100" height="110" alt="">`;
+const AV=Object.fromEntries(['felicia','tao','ech','mun'].map(k=>[k,`<img class="meo" src="anh/${k}-${k==='tao'?'vui':'do'}.svg?v=26" width="100" height="110" alt="">`])), mat=m=>`<img class="meo" src="anh/${ME}-${m}.svg?v=26" width="100" height="110" alt="">`;
 const Gem={on:()=>true,down:()=>false};
 /* The lessons are read from recordings in giong/ (one British voice), so the character is heard on every phone.
    Same shape as speechSynthesis; a sentence without a recording goes to the device's own voice. */
@@ -691,7 +691,7 @@ function home(){ about=T.slice(); const nx=T.find(t=>!learned(t)), k=T.filter(le
   GROUP.forEach(([a,s,L],g)=>{ L.forEach((t,i)=>{ const y=262+168*n, L0=n%2===0, dn=learned(t), here=t===nx||!nx&&n===T.length-1, side=L0?' tr':' ph'; n++;
     if(!i&&g) at(el('h2','nhom'+side,a),y-96); if(here) at(el('i','sang'+side),y+30);
     const c=btn('',()=>menu(t),'the'+side+(here?' next':dn?' done':'')), e=el('small',null,t.en); e.lang='en'; c.append(el('b',null,kName(t.k)),e); c.dataset.t=t.id; at(c,y-46);
-    const w=at(el('span',(here?'feli':dn?'sao':'chan')+side),here?y-105:dn?y-18:y-6); w.innerHTML=here?mat('liem'):dn?'<img src="anh/i-star.webp" alt="Đã xong">':'<img src="anh/chan-0.webp" alt="">'; if(here) w.onclick=()=>menu(t); }); });
+    const w=at(el('span',(here?'feli':dn?'sao':'chan')+side),here?y-73:dn?y-10:y); w.innerHTML=here?mat('liem'):dn?'<img src="anh/i-star.webp" alt="Đã xong">':'<img src="anh/chan-0.webp" alt="">'; if(here) w.onclick=()=>menu(t); }); });
   const back=lastT; lastT=null; show(...out); tabbed(); const go=app.querySelector(back?'[data-t='+back+']':'.the.next'); if(go&&(back||k>1)) go.scrollIntoView({block:'center'});
 }
 /* the floating notebook, same as in the talking part: drag it anywhere, tap to open it over whatever is on screen */
@@ -791,7 +791,7 @@ function ask(L,lv,qs,i,ok,back){ about=T.filter(t=>L.includes(t));
     p.append(el('p','vi ask','Viết câu này bằng tiếng Anh'),el('p','q',q[0]),h,f,say); }
   if(/[dfg]/.test(k)){ const v=el('div','tr'), m=el('p','vi',whyOf(qs[i])[0]); m.hidden=true; const b=btn('Dịch cả câu',()=>{ m.hidden=!m.hidden; b.textContent=m.hidden?'Dịch cả câu':'Ẩn bản dịch'; },'save'); v.append(m,b); p.insertBefore(v,say); }
   const scr=el('div','man'), cat=el('div','qmeo'), W=say.previousElementSibling; for(const c of [...p.children]){ if(c.matches('.opts,.slot,.words,form,.tr,.say,.chk')) break; scr.append(c); }
-  cat.innerHTML='<img class="nem" src="anh/nem.webp" alt="">'+mat('do'); if(k==='f') scr.append(p.querySelector('.words')); p.prepend(scr,cat); cat.after(say); mood=x=>{ const g=cat.querySelector('.meo'); if(g) g.src='anh/'+ME+'-'+x+'.svg?v=25'; }; ['liec','gian','vui','tim'].forEach(x=>{ new Image().src='anh/'+ME+'-'+x+'.svg?v=25'; });
+  cat.innerHTML='<img class="nem" src="anh/nem.webp" alt="">'+mat('do'); if(k==='f') scr.append(p.querySelector('.words')); p.prepend(scr,cat); cat.after(say); mood=x=>{ const g=cat.querySelector('.meo'); if(g) g.src='anh/'+ME+'-'+x+'.svg?v=26'; }; ['liec','gian','vui','tim'].forEach(x=>{ new Image().src='anh/'+ME+'-'+x+'.svg?v=26'; });
   show(bar(back,i,qs.length),p,next); document.body.classList.add('lam');
 }
 let mood=()=>{};

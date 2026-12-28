@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="manifest" href="app.webmanifest?v=25">
-<link rel="apple-touch-icon" href="icon-180.png?v=25">
-<link rel="icon" type="image/png" href="icon-192.png?v=25">
+<link rel="manifest" href="app.webmanifest?v=26">
+<link rel="apple-touch-icon" href="icon-180.png?v=26">
+<link rel="icon" type="image/png" href="icon-192.png?v=26">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hey Feli">
@@ -613,10 +613,10 @@ h2{color:var(--ink);text-shadow:none}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs></svg>
-<div id="cho" role="status" aria-label="Hey Feli đang mở"><div class="canh"><img src="anh/felicia-liem.svg?v=25" alt=""></div><img class="ten" src="anh/hey.webp" alt="Hey Feli"><p class="cau">Chờ Feli chút nha<span class="thanh"><i></i></span></p></div>
+<div id="cho" role="status" aria-label="Hey Feli đang mở"><div class="canh"><img src="anh/felicia-liem.svg?v=26" alt=""></div><img class="ten" src="anh/hey.webp" alt="Hey Feli"><p class="cau">Chờ Feli chút nha<span class="thanh"><i></i></span></p></div>
 <script>{ const c=document.getElementById('cho'), t0=Date.now();
  if(/thi\.html/.test(document.referrer)) c.remove(); // coming back from the tense page: the app is already open
- else { const bar=c.querySelector('i'), L=['s-home.webp','felicia-liem.svg?v=25','hey.webp','n-cam.webp','n-kem.webp','n-lam.webp','n-nang.webp','nav.webp','felicia-do.svg?v=25','felicia-mat.svg?v=25','felicia-vui.svg?v=25','felicia-gian.svg?v=25']; let n=0;
+ else { const bar=c.querySelector('i'), L=['s-home.webp','felicia-liem.svg?v=26','hey.webp','n-cam.webp','n-kem.webp','n-lam.webp','n-nang.webp','nav.webp','felicia-do.svg?v=26','felicia-mat.svg?v=26','felicia-vui.svg?v=26','felicia-gian.svg?v=26']; let n=0;
   const step=()=>{ n++; bar.style.width=Math.min(94,8+n/L.length*86)+'%'; }; const all=Promise.all(L.map(f=>new Promise(k=>{ const i=new Image(); i.onload=i.onerror=()=>{ step(); k(); }; i.src='anh/'+f; })));
   const go=()=>{ if(c.classList.contains('di')) return; bar.style.width='100%'; setTimeout(()=>{ c.classList.add('di'); setTimeout(()=>c.remove(),450); },260); };
   Promise.all([all,new Promise(k=>window.HEYOPEN=k),new Promise(k=>setTimeout(k,1500))]).then(go); setTimeout(go,8000); } }</script>
@@ -692,7 +692,7 @@ h2{color:var(--ink);text-shadow:none}
   <main>
     <div class="backrow"><button type="button" class="backbtn">◂ Về sảnh</button></div>
     <h2>Sổ tay của bé</h2>
-    <div id="ngu" aria-hidden="true"><img src="anh/felicia-ngu.svg?v=25" alt=""></div>
+    <div id="ngu" aria-hidden="true"><img src="anh/felicia-ngu.svg?v=26" alt=""></div>
     <div class="row" style="margin-top:0"><button class="primary" id="btnReview">Ôn bài</button><button id="btnVocab" type="button">Từ bé đã lưu (<span id="vbN">0</span>)</button></div>
     <div class="card"><h3>Lỗi hay sai</h3><p class="note">Câu bé từng nói sai và cách nói đúng. Số màu đỏ là số lần sai. Bấm vào để coi cách đọc, nghĩa và ví dụ.</p><div id="mistakeList" class="grid"></div></div>
     <div class="card"><h3>Từ và cụm từ</h3><p class="note">Thử nhớ nghĩa trước, rồi bấm vào để coi cách đọc, nghĩa và ví dụ.</p><div id="wordList" class="grid"></div></div>
@@ -800,7 +800,7 @@ h2{color:var(--ink);text-shadow:none}
   <a href="#notes" data-v="notes"><img src="anh/i-book.webp" width="28" height="28" alt="">Sổ tay</a>
   <a href="#drill" data-v="drill"><img src="anh/i-trans.webp" width="28" height="28" alt="">Dịch câu</a>
   <a href="#chat" data-v="chat"><img src="anh/i-talk.webp" width="28" height="28" alt="">Nói</a>
-  <a href="thi.html?v=25" data-v="thi"><img src="anh/i-flag.webp" width="28" height="28" alt="">Các thì</a>
+  <a href="thi.html?v=26" data-v="thi"><img src="anh/i-flag.webp" width="28" height="28" alt="">Các thì</a>
   <a href="#settings" data-v="settings"><img src="anh/i-gear.webp" width="28" height="28" alt="">Cài đặt</a>
 </nav>
 </div>
@@ -1981,7 +1981,7 @@ Personality: the cool, aloof "cold CEO" type (tổng tài lạnh lùng): calm, f
 };
 const C=()=>CH[S.char]||CH.felicia;
 const HAPPY_EYES='M56,66 l10,4 l-10,4 M104,66 l-10,4 l10,4', HAPPY_MOUTH='M72,80 q4,5 8,0 q4,5 8,0';
-const meo=(id,m)=>'anh/'+(CH[id]?id:'felicia')+'-'+m+'.svg?v=25';
+const meo=(id,m)=>'anh/'+(CH[id]?id:'felicia')+'-'+m+'.svg?v=26';
 function avatar(id,size,live,m){ const c=CH[id]||CH.felicia; m=m||(size<=74&&!live?'mat':'do'); return `<img ${live?'id="felicia" ':''}class="meo" src="${meo(id,m)}" width="${size}" height="${Math.round(size*1.07)}" alt="${c.name}">`; }
 function normDay(d){
   if(d.messages){ d.chats={felicia:d.messages.map(m=>m.r==='ai'?{...m,c:'felicia'}:m)}; delete d.messages; }
