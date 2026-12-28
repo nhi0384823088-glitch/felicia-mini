@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="manifest" href="app.webmanifest?v=35">
-<link rel="apple-touch-icon" href="icon-180.png?v=35">
-<link rel="icon" type="image/png" href="icon-192.png?v=35">
+<link rel="manifest" href="app.webmanifest?v=36">
+<link rel="apple-touch-icon" href="icon-180.png?v=36">
+<link rel="icon" type="image/png" href="icon-192.png?v=36">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hey Feli">
@@ -683,6 +683,18 @@ h2{color:var(--ink);text-shadow:none}
 .prof .pfw h3{width:max-content;border:1px solid transparent;border-image:var(--kem);padding:5px 16px 8px;font-size:19px;margin:20px 0 8px}.prof #profMe{padding:0 12px 12px}.prof #profMe [for=sName],.prof #profMe #sName{display:none}
 .prof #profMe .scard{padding-bottom:22px!important}.the input,.the input:focus{border:0!important;border-image:none!important;border-bottom:2px dashed var(--ink)!important;border-radius:0!important;background:#fffdf6!important;padding:0 2px!important;margin:0!important;outline:none;box-shadow:none!important;position:relative;z-index:1}.the input:focus{border-bottom:2px solid var(--red)!important}.the dl{z-index:1}.the dd.dai{white-space:normal;font-size:.76em;line-height:1}
 .prof .pff{border:1px solid transparent;border-image:var(--kem);padding:8px 16px 12px}
+
+/* paper with a scroll inside: the frame is a real border, so the words stop at its inner edge */
+#chatScroll{border-width:15px 12px 17px;padding:0}#chatScroll main{padding:4px 6px}
+.lsheet .in,.lsheet.pop .in{border-width:15px 14px 18px!important;padding:4px 5px 6px!important}.lsheet.pop.prof .in{border-width:0!important;padding:0 0 calc(28px + env(safe-area-inset-bottom))!important}
+#earBar{top:auto;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);background:none;border:1px solid transparent;border-image:var(--nang);padding:11px 18px 13px;font-size:16px;font-weight:700;color:var(--ink);pointer-events:none}#earBar[hidden]{display:none}
+#earBar i{flex:none;width:44px;height:10px;border:2px solid var(--ink);border-radius:6px;background:#fffaf0;overflow:hidden}#earBar b{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+.vbspk img{width:38px;height:39px}.vbspk.sm img{width:35px;height:36px}
+.mic.on,#btnMic.mic.on,#drMic.mic.on{background:none!important}
+/* the profile button is a round portrait */
+#iProf>:first-child{border:2.5px solid var(--ink)!important;border-image:none!important;border-radius:50%!important;background:#4fb0c6!important;width:56px;height:56px;padding:0!important;overflow:hidden;display:block!important;position:relative;box-shadow:0 3px 0 #241c1855}#iProf>:first-child img{position:absolute;left:50%;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;translate:-50% 0;scale:1.24;max-width:none}
+.mic.on,.tobai #drMic.on{border-image:var(--nang)!important}
+@media(max-width:360px){.lsheet .lgrid{gap:8px 4px!important;padding:6px 0}.lsheet .in,.lsheet.pop .in{border-width:13px 9px 16px!important}.lsheet.pop.prof .in{border-width:0!important}.lgrid .tile:nth-child(n){padding-left:2px;padding-right:2px}.tile b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -690,7 +702,7 @@ h2{color:var(--ink);text-shadow:none}
 <div id="cho" role="status" aria-label="Hey Feli đang mở"><div class="canh"><img src="anh/voto.webp" alt="" width="848" height="432"></div><img class="ten" src="anh/hey.webp" alt="Hey Feli"><p class="loi">Nói tiếng Anh với Feli</p><p class="cau">Chờ chút nha<span class="thanh"><i></i></span></p></div>
 <script>{ const c=document.getElementById('cho'), t0=Date.now();
  if(/thi\.html/.test(document.referrer)) c.remove(); // coming back from the tense page: the app is already open
- else { const bar=c.querySelector('i'), L=[innerWidth<860?'cho.webp':'chow.webp','voto.webp',innerWidth<860?'s-home.webp':'s-wide.webp','felicia-nam.webp?v=35','hey.webp','n-cam.webp','n-kem.webp','n-lam.webp','n-nang.webp','nav.webp','felicia-do.webp?v=35','felicia-mat.webp?v=35','felicia-vui.webp?v=35','felicia-gian.webp?v=35']; let n=0;
+ else { const bar=c.querySelector('i'), L=[innerWidth<860?'cho.webp':'chow.webp','voto.webp',innerWidth<860?'s-home.webp':'s-wide.webp','felicia-nam.webp?v=36','hey.webp','n-cam.webp','n-kem.webp','n-lam.webp','n-nang.webp','nav.webp','felicia-do.webp?v=36','felicia-mat.webp?v=36','felicia-vui.webp?v=36','felicia-gian.webp?v=36']; let n=0;
   const step=()=>{ n++; bar.style.width=Math.min(94,8+n/L.length*86)+'%'; }; const all=Promise.all(L.map(f=>new Promise(k=>{ const i=new Image(); i.onload=i.onerror=()=>{ step(); k(); }; i.src='anh/'+f; })));
   const go=()=>{ if(c.classList.contains('di')) return; bar.style.width='100%'; setTimeout(()=>{ c.classList.add('di'); setTimeout(()=>c.remove(),450); },260); };
   Promise.all([all,new Promise(k=>window.HEYOPEN=k),new Promise(k=>setTimeout(k,2000))]).then(go); setTimeout(go,8000); } }</script>
@@ -753,7 +765,7 @@ h2{color:var(--ink);text-shadow:none}
     <div class="replybar" id="replyBar" hidden><span class="rbl"><svg class="rbi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9363e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9,5 L4,10 L9,15 M4,10 H15 q5,0 5,5 v4"/></svg> Đang trả lời <b id="replyWho"></b></span><span id="replyTxt" class="rbt"></span><button type="button" id="replyX" aria-label="Bỏ trả lời">✕</button></div>
     <form class="composer" id="composer">
       <button type="button" class="mic" id="btnMic" aria-label="Bấm để nói" hidden>
-        <img src="anh/nav-mic.svg?v=35" width="42" height="42" alt="">
+        <img src="anh/nav-mic.svg?v=36" width="42" height="42" alt="">
       </button>
       <textarea id="draft" rows="1" placeholder="Nói hoặc gõ ở đây…" aria-label="Câu của bạn"></textarea>
       <button class="primary send" id="btnSend">Gửi</button>
@@ -766,7 +778,7 @@ h2{color:var(--ink);text-shadow:none}
   <main>
     <div class="backrow"><button type="button" class="backbtn">◂ Về sảnh</button></div>
     <h2>Sổ tay của bé</h2>
-    <div id="ngu" aria-hidden="true"><img src="anh/felicia-ngu.webp?v=35" alt=""></div>
+    <div id="ngu" aria-hidden="true"><img src="anh/felicia-ngu.webp?v=36" alt=""></div>
     <div class="row" style="margin-top:0"><button class="primary" id="btnReview">Ôn bài</button><button id="btnVocab" type="button">Từ bé đã lưu (<span id="vbN">0</span>)</button></div>
     <div class="card"><h3>Lỗi hay sai</h3><p class="note">Câu bé từng nói sai và cách nói đúng. Số màu đỏ là số lần sai. Bấm vào để coi cách đọc, nghĩa và ví dụ.</p><div id="mistakeList" class="grid"></div></div>
     <div class="card"><h3>Từ và cụm từ</h3><p class="note">Thử nhớ nghĩa trước, rồi bấm vào để coi cách đọc, nghĩa và ví dụ.</p><div id="wordList" class="grid"></div></div>
@@ -786,7 +798,7 @@ h2{color:var(--ink);text-shadow:none}
     <div id="drPlay" hidden>
       <div class="drbar"><button type="button" id="drBack">◂ Chủ đề</button><b id="drName"></b><button type="button" class="musb" aria-label="Nhạc nền"></button><span id="drScore"></span></div>
       <div id="drAv"></div><div class="tobai"><div class="drq"><small id="drLbl"></small><p id="drVi" aria-live="polite"></p></div>
-      <form id="drForm"><button type="button" class="mic" id="drMic" aria-label="Bấm để nói tiếng Anh"><img src="anh/nav-mic.svg?v=35" width="42" height="42" alt=""></button><textarea id="drIn" rows="2" lang="en" autocapitalize="sentences" aria-label="Câu tiếng Anh của bé" placeholder="Gõ tiếng Anh ở đây…"></textarea><button type="submit" id="drGo">Chấm</button></form>
+      <form id="drForm"><button type="button" class="mic" id="drMic" aria-label="Bấm để nói tiếng Anh"><img src="anh/nav-mic.svg?v=36" width="42" height="42" alt=""></button><textarea id="drIn" rows="2" lang="en" autocapitalize="sentences" aria-label="Câu tiếng Anh của bé" placeholder="Gõ tiếng Anh ở đây…"></textarea><button type="submit" id="drGo">Chấm</button></form>
       <div class="drmore" id="drMore"><button type="button" id="drHint">Gợi ý</button><button type="button" id="drSkip">Bỏ qua câu này</button><span id="drHintT"></span></div>
       <div id="drRes" aria-live="polite"></div></div>
     </div>
@@ -856,7 +868,7 @@ h2{color:var(--ink);text-shadow:none}
     </details>
   </main>
 </section>
-<button type="button" id="vbFab" class="vbfab" aria-label="Mở sổ từ vựng" hidden><img src="anh/nav-notes-0.svg?v=35" width="44" height="44" alt=""><span id="vbCount">0</span></button>
+<button type="button" id="vbFab" class="vbfab" aria-label="Mở sổ từ vựng" hidden><img src="anh/nav-notes-0.svg?v=36" width="44" height="44" alt=""><span id="vbCount">0</span></button>
 <div id="vbPop" class="vbpop" role="dialog" aria-label="Cách đọc và lưu từ" hidden><div class="vbq"><b id="vbWord"></b></div><p class="ipa" id="vbIpa" lang="en-GB" hidden></p><div class="vbread"><span>Đọc là: <b id="vbRead" aria-live="polite"></b></span><button type="button" id="vbSay" class="vbspk sm" aria-label="Nghe đọc"></button></div><p class="vbmean">Nghĩa là: <b id="vbMean" aria-live="polite"></b></p><p class="vbmore" id="vbMore">Chạm thêm từ khác để coi cả cụm.</p><div class="vbrow"><button type="button" id="vbYes">Lưu ✎</button><button type="button" id="vbAll">Cả câu</button><button type="button" id="vbNo">Thôi</button></div></div>
 <div id="ntBox" class="ntbox" hidden><div class="ntbook side" role="dialog" aria-modal="true" aria-labelledby="ntWord"><i class="ntrib" aria-hidden="true"></i><button type="button" id="ntClose" aria-label="Đóng">✕</button><div class="ntpage" id="ntPage"><div class="ntcard">
  <h3 id="ntWord"></h3><p class="ipa" id="ntIpa" lang="en-GB" hidden></p><p id="ntWrong" class="ntwrong" hidden></p>
@@ -871,11 +883,11 @@ h2{color:var(--ink);text-shadow:none}
  <div id="vbList" class="vblist"></div>
 </div></div>
 <nav class="tabs" aria-label="Các trang">
-  <a href="#notes" data-v="notes"><img class="n0" src="anh/nav-notes-0.svg?v=35" width="28" height="28" alt=""><img class="n1" src="anh/nav-notes-1.svg?v=35" width="28" height="28" alt="">Sổ tay</a>
-  <a href="#drill" data-v="drill"><img class="n0" src="anh/nav-drill-0.svg?v=35" width="28" height="28" alt=""><img class="n1" src="anh/nav-drill-1.svg?v=35" width="28" height="28" alt="">Dịch câu</a>
-  <a href="#chat" data-v="chat"><img class="n0" src="anh/nav-chat-0.svg?v=35" width="28" height="28" alt=""><img class="n1" src="anh/nav-chat-1.svg?v=35" width="28" height="28" alt="">Nói</a>
-  <a href="#thi" data-v="thi"><img class="n0" src="anh/nav-thi-0.svg?v=35" width="28" height="28" alt=""><img class="n1" src="anh/nav-thi-1.svg?v=35" width="28" height="28" alt="">Các thì</a>
-  <a href="#settings" data-v="settings"><img class="n0" src="anh/nav-settings-0.svg?v=35" width="28" height="28" alt=""><img class="n1" src="anh/nav-settings-1.svg?v=35" width="28" height="28" alt="">Cài đặt</a>
+  <a href="#notes" data-v="notes"><img class="n0" src="anh/nav-notes-0.svg?v=36" width="28" height="28" alt=""><img class="n1" src="anh/nav-notes-1.svg?v=36" width="28" height="28" alt="">Sổ tay</a>
+  <a href="#drill" data-v="drill"><img class="n0" src="anh/nav-drill-0.svg?v=36" width="28" height="28" alt=""><img class="n1" src="anh/nav-drill-1.svg?v=36" width="28" height="28" alt="">Dịch câu</a>
+  <a href="#chat" data-v="chat"><img class="n0" src="anh/nav-chat-0.svg?v=36" width="28" height="28" alt=""><img class="n1" src="anh/nav-chat-1.svg?v=36" width="28" height="28" alt="">Nói</a>
+  <a href="#thi" data-v="thi"><img class="n0" src="anh/nav-thi-0.svg?v=36" width="28" height="28" alt=""><img class="n1" src="anh/nav-thi-1.svg?v=36" width="28" height="28" alt="">Các thì</a>
+  <a href="#settings" data-v="settings"><img class="n0" src="anh/nav-settings-0.svg?v=36" width="28" height="28" alt=""><img class="n1" src="anh/nav-settings-1.svg?v=36" width="28" height="28" alt="">Cài đặt</a>
 </nav>
 </div>
 
@@ -1938,17 +1950,22 @@ const Ear=(()=>{
   const home=/\.github\.io$|^localhost$/.test(location.hostname), AC=self.AudioContext||self.webkitAudioContext;
   if(!phone||!home||!AC||!navigator.mediaDevices||!self.DecompressionStream) return WebEar;
   const on={partial:[],final:[],state:[]}, emit=(k,v)=>on[k].slice().forEach(f=>f(v)), sub=k=>f=>{ on[k].push(f); return ()=>on[k].splice(on[k].indexOf(f),1); };
-  let want=false, run=0, stream=null, ctx=null, node=null, src=null, w=null, ready=false, p=0, gen=0, feeding=false, t0=0, peak=0, flushed=null, log='';
+  let want=false, run=0, stream=null, ctx=null, node=null, src=null, w=null, ready=false, p=0, gen=0, feeding=false, t0=0, peak=0, flushed=null, log='', pend=[], held=0, last=0, loud=0, st='', fixed=false, waiting=false;
   const hold=()=>!!call&&call.st!=='listen';
   const bar=document.createElement('div'); bar.id='earBar'; bar.hidden=true; bar.setAttribute('role','status'); document.body.append(bar);
-  const show=()=>{ bar.hidden=!want||ready; bar.textContent=p<1?'Đang tải bộ nghe, chỉ lần đầu thôi: '+Math.floor(p*100)+'%':'Đang mở bộ nghe…'; };
+  bar.innerHTML='<i><b></b></i><span></span>'; const say=t=>{ const s=bar.lastChild; if(s.textContent!==t) s.textContent=t; };
+  const show=()=>{ bar.hidden=!want&&!waiting; if(bar.hidden) return; const m=$(dr.mic||(waiting&&!$('v-drill').hidden)?'drMic':'btnMic').getBoundingClientRect(); const d=!$('v-drill').hidden; bar.style.bottom=d?'auto':Math.max(12,innerHeight-m.top+10)+'px'; bar.style.top=d?m.bottom+8+'px':'auto';
+    const load=ready?'':p<1?'Đang tải bộ nghe '+Math.floor(p*100)+'%':'Đang mở bộ nghe';
+    say(waiting?(load?load+', xong là ra chữ liền':'Đang viết lại câu của bé…'):!stream?'Đang mở mic…':load?load+'. Bé cứ nói đi, đang ghi rồi':st==='writing'?'Đang viết lại câu của bé…':st==='hearing'?'Đang nghe nè…':Date.now()-t0>5000&&loud<.012?'Chưa thấy tiếng, bé nói gần máy hơn nha':'Bé nói đi, đang nghe nè'); };
+  setInterval(()=>{ if(want||waiting) show(); },300);
   function reset(){ gen++; if(ready) w.postMessage({k:'reset',gen}); }
+  function pour(){ w.postMessage({k:'cloud',on:Gem.on()&&!dr.mic}); reset(); pend.splice(0).forEach(([rate,x])=>w.postMessage({k:'sound',gen,rate,x},[x.buffer])); held=0; }
   function boot(){ if(w) return; p=0; ready=false; w=new Worker('../nghe/nghe.js?v=2'); w.onerror=()=>gone('worker');
     w.onmessage=e=>{ const m=e.data;
-      if(m.k==='load'){ p=m.p; show(); } else if(m.k==='ready'){ ready=true; reset(); show(); }
+      if(m.k==='load'){ p=m.p; show(); } else if(m.k==='ready'){ ready=true; try{ localStorage.setItem('felicia-mini:nghe','1'); }catch{} pour(); show(); if(waiting) waiting(); }
       else if(m.k==='fail') gone(m.why);
       else if(m.k==='flushed'){ if(flushed) flushed(); }
-      else if(m.gen!==gen) return; // said before the turn ended
+      else if(m.gen!==gen) return; else if((st=m.k)&&0) ; // said before the turn ended
       else if(m.k==='voice') online(m.x,m.gen);
       else if(m.k==='text'){ if(late) late(); emit('state',{state:'quiet'}); if(m.text) emit('final',{text:m.text+' '}); }
       else emit('state',{state:m.k}); }; }
@@ -1956,32 +1973,39 @@ const Ear=(()=>{
   let line=Promise.resolve(), late=null;
   const wav=x=>{ const b=new DataView(new ArrayBuffer(44+x.length*2)), T=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0))); T(0,'RIFF'); b.setUint32(4,36+x.length*2,true); T(8,'WAVEfmt '); b.setUint32(16,16,true); b.setUint16(20,1,true); b.setUint16(22,1,true); b.setUint32(24,16000,true); b.setUint32(28,32000,true); b.setUint16(32,2,true); b.setUint16(34,16,true); T(36,'data'); b.setUint32(40,x.length*2,true);
     for(let i=0;i<x.length;i++) b.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32767,true); const u=new Uint8Array(b.buffer); let s=''; for(let i=0;i<u.length;i+=8192) s+=String.fromCharCode(...u.subarray(i,i+8192)); return btoa(s); };
-  const online=(x,g)=>{ line=line.then(async()=>{ if(g!==gen) return; let t; try{ t=await Gem.hear(wav(x)); }catch{}
+  const online=(x,g)=>{ line=line.then(async()=>{ if(g!==gen) return; let t; try{ t=await Promise.race([Gem.hear(wav(x)),new Promise((_,no)=>setTimeout(no,7000))]); }catch{}
     if(g!==gen) return; if(t==null){ if(w) await new Promise(r=>{ const k=setTimeout(r,9000); late=()=>{ clearTimeout(k); late=null; r(); }; w.postMessage({k:'write',gen:g,x}); }); return; }
     emit('state',{state:'quiet'}); if(t) emit('final',{text:t+' '}); }); };
-  function gone(why){ log=why; if(w) w.terminate(); w=null; ready=false; if(flushed) flushed(); if(want) quit('deaf'); }
+  function gone(why){ log=why; if(w) w.terminate(); w=null; ready=false; if(flushed) flushed(); if(waiting) waiting(); if(want) quit('noload'); }
   function close(){ release(); if(ctx) ctx.close().catch(()=>{}); ctx=null; sound('auto'); show(); }
   function quit(reason){ want=false; run++; close(); emit('state',{state:'idle',reason}); }
   async function start(){
-    if(want){ want=false; close(); } want=true; const me=++run; feeding=false; show(); boot();
+    if(want){ want=false; close(); } want=true; const me=++run; feeding=false; pend=[]; held=0; st=''; loud=0; fixed=false; waiting=false; t0=last=Date.now(); show(); boot();
     try{ if(!ctx) ctx=new AC(); ctx.resume().catch(()=>{}); await mic(me); emit('state',{state:'listening'}); }
     catch(e){ if(me===run){ want=false; close(); } throw {code:e&&e.code==='stopped'?'stopped':e&&/NotAllowed|Security/.test(e.name)?'not_granted':'unavailable'}; }
   }
   /* The phone plays nothing aloud while it records: the microphone is let go for the character's turn and taken again after it. */
   const sound=k=>{ try{ if(navigator.audioSession) navigator.audioSession.type=k; }catch{} }; // 'playback' is heard even with the ringer off
   let opening=false;
+  function wire(c){
+    node=c.createScriptProcessor(4096,1,1); node.onaudioprocess=e=>{
+      last=Date.now(); const now=want&&!hold(); if(now&&!feeding){ pend=[]; held=0; if(ready) pour(); t0=last; peak=0; } feeding=now; if(!now) return;
+      const x=new Float32Array(e.inputBuffer.getChannelData(0)); let q=0; for(let i=0;i<x.length;i+=8){ const v=Math.abs(x[i]); if(v>q) q=v; } if(q) peak=1; loud=Math.max(loud*.995,q); bar.firstChild.firstChild.style.transform='scaleX('+Math.min(1,Math.sqrt(q)*1.5).toFixed(2)+')';
+      if(ready){ w.postMessage({k:'sound',gen,rate:c.sampleRate,x},[x.buffer]); return; }
+      pend.push([c.sampleRate,x]); held+=x.length/c.sampleRate; while(held>25){ held-=pend[0][1].length/pend[0][0]; pend.shift(); } }; // spoken while the ear is still loading: kept for later
+    src=c.createMediaStreamSource(stream); src.connect(node); node.connect(c.destination);
+  }
+  /* Safari can hand over a line with no sound in it: rebuild the sound engine on the same microphone once, then give up out loud */
+  setInterval(()=>{ if(!want||!stream||opening||document.hidden||hold()) return; const n=Date.now(), dead=n-last>1800||(feeding&&!peak&&n-t0>1800); if(!dead) return;
+    if(!fixed){ fixed=true; log='noi lai'; try{ node.onaudioprocess=null; node.disconnect(); src.disconnect(); }catch{} ctx.close().catch(()=>{}); ctx=new AC(); ctx.resume().catch(()=>{}); feeding=false; wire(ctx); t0=last=n; }
+    else if(n-t0>5000||n-last>5000){ log='im lang'; quit('deaf'); } },400);
   async function mic(me){
     if(stream||opening) return; opening=true; const c=ctx;
     try{ sound('auto');
       const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});
       if(me!==run||!want){ s.getTracks().forEach(t=>t.stop()); throw {code:'stopped'}; }
       stream=s; s.getTracks()[0].onended=()=>{ if(me===run) quit('upstream_error'); };
-      c.resume().catch(()=>{}); node=c.createScriptProcessor(4096,1,1); node.onaudioprocess=e=>{
-        const now=want&&ready&&!hold(); if(now&&!feeding){ w.postMessage({k:'cloud',on:Gem.on()&&!dr.mic}); reset(); t0=Date.now(); peak=0; } feeding=now; if(!now) return;
-        const x=new Float32Array(e.inputBuffer.getChannelData(0)); if(!peak) for(const v of x) if(v){ peak=1; break; }
-        if(!peak&&Date.now()-t0>6000){ log='im lang'; return quit('deaf'); }
-        w.postMessage({k:'sound',gen,rate:c.sampleRate,x},[x.buffer]); };
-      src=c.createMediaStreamSource(s); src.connect(node); node.connect(c.destination);
+      c.resume().catch(()=>{}); wire(c); t0=last=Date.now();
     } finally { opening=false; }
   }
   function release(){ feeding=false; if(node){ node.onaudioprocess=null; try{ node.disconnect(); src.disconnect(); }catch{} } if(stream) stream.getTracks().forEach(t=>{ t.onended=null; t.stop(); }); node=stream=src=null; }
@@ -1990,13 +2014,17 @@ const Ear=(()=>{
     if(call&&call.st==='speak'){ if(stream){ release(); sound('playback'); } }
     else if(!stream&&!opening&&(!call||call.st==='listen')){ const me=run; emit('state',{state:'opening'}); mic(me).then(()=>emit('state',{state:'quiet'})).catch(()=>{ if(me===run&&want) quit('no_gesture'); }); } },120);
   async function stop(){
-    if(!want) return; want=false; run++; const was=feeding; close();
-    if(was&&ready) await new Promise(r=>{ const t=setTimeout(r,8000); flushed=()=>{ clearTimeout(t); r(); }; w.postMessage({k:'flush'}); }); flushed=null; await line;
+    if(!want) return; want=false; const me=++run, was=feeding&&peak; close();
+    if(was){
+      waiting=()=>0; show(); if(!ready&&w) await new Promise(r=>{ const t=setTimeout(r,90000); waiting=()=>{ clearTimeout(t); r(); }; }); // the ear is still loading: the sentence waits for it
+      if(me!==run) return; if(ready){ await new Promise(r=>{ const t=setTimeout(r,12000); flushed=()=>{ clearTimeout(t); r(); }; w.postMessage({k:'flush'}); }); flushed=null; await line; }
+      if(me!==run) return; waiting=false; show();
+    }
     if(!want) emit('state',{state:'idle',reason:'stopped'});
   }
   document.addEventListener('visibilitychange',()=>{ if(document.hidden&&want) quit('hidden'); });
   setInterval(()=>{ if(want&&ctx&&ctx.state!=='running') ctx.resume().catch(()=>{}); },1000);
-  return {own:true,active:()=>want,ready:()=>ready,onPartial:sub('partial'),onFinal:sub('final'),onState:sub('state'),trace:()=>log,rest,start,stop,cut:()=>reset()};
+  return {own:true,warm:()=>{ try{ if(localStorage.getItem('felicia-mini:nghe')) boot(); }catch{} },active:()=>want,ready:()=>ready,onPartial:sub('partial'),onFinal:sub('final'),onState:sub('state'),trace:()=>log,rest,start,stop,cut:()=>reset()};
 })();
 let S={...DEF}, day=null, days={}, nb={mistakes:[],memory:[],vocab:[]}, sample=null, tts=null, dict=null, busy=false;
 
@@ -2055,7 +2083,7 @@ Personality: the cool, aloof "cold CEO" type (tổng tài lạnh lùng): calm, f
 };
 const C=()=>CH[S.char]||CH.felicia;
 const HAPPY_EYES='M56,66 l10,4 l-10,4 M104,66 l-10,4 l10,4', HAPPY_MOUTH='M72,80 q4,5 8,0 q4,5 8,0';
-const meo=(id,m)=>'anh/'+(CH[id]?id:'felicia')+'-'+m+'.webp?v=35';
+const meo=(id,m)=>'anh/'+(CH[id]?id:'felicia')+'-'+m+'.webp?v=36';
 function avatar(id,size,live,m){ const c=CH[id]||CH.felicia; m=m||(size<=74&&!live?'mat':'do'); return `<img ${live?'id="felicia" ':''}class="meo" src="${meo(id,m)}" width="${size}" height="${Math.round(size*1.07)}" alt="${c.name}">`; }
 function normDay(d){
   if(d.messages){ d.chats={felicia:d.messages.map(m=>m.r==='ai'?{...m,c:'felicia'}:m)}; delete d.messages; }
@@ -2139,7 +2167,7 @@ const Loa=(()=>{
     const p=a.play(); if(p) p.catch(()=>{ if(now===u){ a.onended=a.onerror=null; byDev(); } });
   }
   // a phone lets a page play later on only if this player was first used inside a tap
-  addEventListener('click',()=>{ if(phone&&!still.blessed){ still.blessed=true; const p=still.play(); if(p) p.then(()=>{ if(!now) still.pause(); }).catch(()=>{ still.blessed=false; }); }
+  addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('.mic')) return; if(phone&&!still.blessed){ still.blessed=true; const p=still.play(); if(p) p.then(()=>{ if(!now) still.pause(); }).catch(()=>{ still.blessed=false; }); }
     if(blessed||now||q.length||!pack||Gem.on()) return; blessed=true; const b=clip({text:'Yes.'})||clip({text:'Good.'}); if(!b) return; url=URL.createObjectURL(b); a.muted=true; a.src=url; const p=a.play(); if(p) p.then(()=>{ if(!now) a.pause(); a.muted=false; }).catch(()=>{ blessed=false; a.muted=false; }); },true);
   return {has:t=>!!clip({text:t}), load,
     get speaking(){ return !!now; }, get pending(){ return q.length>0; }, get paused(){ return false; },
@@ -2314,7 +2342,7 @@ function renderHero(){
     b.append(sp, el('small',null,WD[new Date(ix*864e5).getUTCDay()])); dts.append(b); }
   ch.append(dts);
   $('lobTitle').textContent=LOBT[lobTab]||'';
-  $('iProf').firstElementChild.innerHTML=avatar(S.char,46,false); $('iChar').firstElementChild.innerHTML='<img src="anh/nav-doi.svg?v=35" width="44" height="44" alt="">'; $('iProf').setAttribute('aria-label','Hồ sơ của bé'); $('pProf').hidden=lobTab!=='prof'; $('lobSheet').classList.toggle('prof',lobTab==='prof'); if(lobTab==='prof') renderProf();
+  $('iProf').firstElementChild.innerHTML='<img src="anh/cc-'+S.char+'.webp" alt="">'; $('iChar').firstElementChild.innerHTML='<img src="anh/nav-doi.svg?v=36" width="44" height="44" alt="">'; $('iProf').setAttribute('aria-label','Hồ sơ của bé'); $('pProf').hidden=lobTab!=='prof'; $('lobSheet').classList.toggle('prof',lobTab==='prof'); if(lobTab==='prof') renderProf();
   $('pChars').hidden=lobTab!=='chars'; $('pTopics').hidden=lobTab!=='topics'; $('pStreak').hidden=lobTab!=='streak';
   $('charDesc').textContent=c.name+': '+c.desc;
   const chs=$('chars'); chs.replaceChildren();
@@ -2658,7 +2686,7 @@ let thiF=null;
 function thiMo(on){
   if(!on){ if(thiF){ thiF.remove(); thiF=null; vbRender(); musTick(); } return; }
   if(thiF) return; hush();
-  const f=thiF=document.createElement('iframe'); f.id='thi'; f.title='Các thì'; f.src='thi.html?v=35'; f.onload=()=>{ const g=getComputedStyle($('mep')), d=f.contentDocument; if(d){ d.documentElement.style.setProperty('--at',g.paddingTop); d.documentElement.style.setProperty('--ab',g.paddingBottom); } f.className='on'; f.focus(); };
+  const f=thiF=document.createElement('iframe'); f.id='thi'; f.title='Các thì'; f.src='thi.html?v=36'; f.onload=()=>{ const g=getComputedStyle($('mep')), d=f.contentDocument; if(d){ d.documentElement.style.setProperty('--at',g.paddingTop); d.documentElement.style.setProperty('--ab',g.paddingBottom); } f.className='on'; f.focus(); };
   document.body.append(f);
 }
 const thiNoi=()=>{ try{ return !!(thiF&&thiF.contentWindow.dangNoi&&thiF.contentWindow.dangNoi()); }catch{ return false; } };
@@ -2677,6 +2705,7 @@ function route(){
   document.querySelectorAll('.tabs a').forEach(a=>{ if(a.dataset.v===v||(v==='room'&&a.dataset.v==='chat')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if(day) viewKeep(v);
   musUI(); musTick();
+  if((v==='room'||v==='drill')&&dict&&dict.warm) setTimeout(dict.warm,1500);
   if(v==='notes') renderNotes();
   if(v==='room'){ freshen(); renderRoom(); requestAnimationFrame(placeDeco); setTimeout(scrollEnd,30); }
   if(v==='notes') renderHistory();
@@ -2697,7 +2726,7 @@ document.querySelectorAll('.backbtn').forEach(b=>b.onclick=()=>{ location.hash='
 $('btnGo').onclick=go; $('btnBack').onclick=()=>{ location.hash='chat'; }; $('btnHint').onclick=hint; $('btnRecap').onclick=recap;
 $('btnReview').onclick=()=>{ day.mode='review'; go(); };
 
-const SPK='<img src="anh/nav-loa.svg?v=35" width="34" height="34" alt="">';
+const SPK='<img src="anh/nav-loa.svg?v=36" width="34" height="34" alt="">';
 function spkBtn(fn){ const b=btn('',fn); b.innerHTML=SPK; return b; }
 /* ---------- personal vocab notebook ---------- */
 const cleanW=t=>String(t||'').replace(/^[^A-Za-z']+|[^A-Za-z']+$/g,'');
@@ -2939,7 +2968,8 @@ function replyBtn(m){ const b=btn('',()=>setReply(m)); b.innerHTML=RBI+'<span>Tr
 function quoteNode(re){ const q=el('div','quote'); q.append(el('b',null,re.who),/[^\x00-\x7F‘’“”…–—]/.test(re.t)?viEl('span',null,re.t):enEl('span',null,re.t)); return q; }
 $('replyX').onclick=()=>setReply(null);
 let micOn=false, finalBuf='', base='', chatNoLang=false, chatLive=false;
-let micWas=false;
+let micWas=false, micRun=0, micTo='';
+const MICNO='Chưa nghe ra chữ nào. Bé bấm mic nói lại nha.';
 function micUI(){ if(micOn!==micWas){ micWas=micOn; face(micOn?'xin':'do'); } $('btnMic').classList.toggle('on',micOn); $('btnMic').setAttribute('aria-label',micOn?'Bấm để dừng và gửi':'Bấm để nói'); }
 $('btnMic').onclick=()=>{
   if(!dict){ // phone: use the keyboard's own microphone
@@ -2950,7 +2980,7 @@ $('btnMic').onclick=()=>{
   if(!micOn){
     base=$('draft').value.trim(); finalBuf='';
     hush();
-    showErr(''); chatLive=false;
+    showErr(''); chatLive=false; micRun++; micTo=''; musYield();
     dict.start(chatNoLang?undefined:{language:'en'}).catch(e=>{
       micOn=false; micUI(); const k=(e&&e.code)||'upstream_error';
       if(k==='stopped') return;
@@ -2960,8 +2990,8 @@ $('btnMic').onclick=()=>{
     });
     micOn=true; micUI();
   } else {
-    micOn=false; micUI();
-    dict.stop().then(()=>{ const t=$('draft').value.trim(); if(t) send(t); }).catch(()=>{});
+    micOn=false; micUI(); const n=micRun;
+    dict.stop().then(()=>{ if(n!==micRun) return; const t=$('draft').value.trim(); if(t) send(t); else vbToast(MICNO); }).catch(()=>{});
   }
 };
 
@@ -2985,7 +3015,7 @@ function drRestore(x){
 }
 function viewKeep(v){ local.set('view',{v,t:Date.now()}); }
 function viewBack(x){ if(!location.hash&&x&&['room','drill','notes'].includes(x.v)&&Date.now()-x.t<6e5) history.replaceState(null,'','#'+x.v); }
-function drLeave(){ clearTimeout(dr.t); clearTimeout(dr.quiet); if(dr.mic){ dr.mic=false; drMicUI(); dict&&dict.stop().catch(()=>{}); } if(dr.st==='right') drNext(); }
+function drLeave(){ clearTimeout(dr.t); clearTimeout(dr.quiet); if(dr.mic||micTo==='dr'){ const n=micRun; micTo='bo'; dr.mic=false; drMicUI(); if(dict) dict.stop().catch(()=>{}).then(()=>{ if(n===micRun&&!dict.active()) setTimeout(()=>{ if(n===micRun) micTo=''; },9000); }); } if(dr.st==='right') drNext(); }
 function drRender(){
   $('drPick').hidden=dr.st!=='pick'; $('drPlay').hidden=dr.st==='pick'; drKeep();
   if(dr.st==='pick'){
@@ -3030,7 +3060,7 @@ async function drNext(){
 async function drCheck(){
   if(dr.st==='err'){ drNext(); return; }
   const me=dr, a=$('drIn').value.trim(); if(!a||!['ask','wrong'].includes(me.st)) return;
-  if(me.mic){ me.mic=false; drMicUI(); dict.stop().catch(()=>{}); } clearTimeout(me.quiet);
+  if(me.mic){ me.mic=false; micTo='bo'; const n=micRun; drMicUI(); dict.stop().catch(()=>{}).then(()=>{ if(n===micRun) micTo=''; }); } clearTimeout(me.quiet);
   const from=me.st; me.from=from; me.st='check'; drRender(); tickStudy();
   let r; const same=x=>x&&norm(a)===norm(x);
   if(same(me.cur.en)||same(me.better)) r={ok:true};
@@ -3067,9 +3097,9 @@ function drMicUI(){ if(dr.mic) { const f=$('drAv').firstElementChild; if(f) f.sr
 function drHear(text,fin){ if(fin){ dr.buf+=text; dr.part=''; } else dr.part=text; const all=(dr.buf+' '+dr.part).replace(/\s+/g,' ').trim(); $('drIn').value=all; clearTimeout(dr.quiet); if(all&&!dr.part) dr.quiet=setTimeout(drCheck,1500); }
 $('drMic').onclick=()=>{
   if(!dict){ $('drIn').focus(); $('drIn').placeholder='Bấm micro trên bàn phím rồi nói…'; return; }
-  if(dr.mic){ dr.mic=false; drMicUI(); const me=dr; dict.stop().then(()=>{ if(dr===me) drCheck(); }).catch(()=>{}); return; }
+  if(dr.mic){ dr.mic=false; drMicUI(); const me=dr, n=micRun; dict.stop().then(()=>{ if(n!==micRun) return; micTo=''; if(dr!==me||me.mic) return; if($('drIn').value.trim()) drCheck(); else vbToast(MICNO); }).catch(()=>{}); return; }
   if(!['ask','wrong'].includes(dr.st)) return;
-  hush(); dr.buf=''; dr.part=''; $('drIn').value=''; dr.mic=true; drMicUI();
+  hush(); dr.buf=''; dr.part=''; $('drIn').value=''; dr.mic=true; micTo='dr'; micRun++; drMicUI(); musYield();
   dict.start(chatNoLang?undefined:{language:'en'}).catch(e=>{ const k=(e&&e.code)||'upstream_error'; dr.mic=false; drMicUI(); if(k==='stopped') return; if(k==='unavailable'&&!chatNoLang){ chatNoLang=true; $('drIn').placeholder='Mic chưa mở được. Bé bấm mic lại lần nữa nha.'; return; } drMicErr(k); });
 };
 $('drForm').addEventListener('submit',e=>{ e.preventDefault(); drCheck(); });
@@ -3169,13 +3199,14 @@ async function musTick(){
   if(!musWant()){ mGain.gain.setTargetAtTime(0,mCtx.currentTime,.25); if(mCtx.state==='running'&&!mOffT) mOffT=setTimeout(()=>{ mOffT=null; if(!musWant()) mCtx.suspend().catch(()=>{}); },1200); return; }
   if(mCtx.state!=='running'&&!/^(TEXTAREA|INPUT)$/.test((document.activeElement||{}).tagName||'')) mCtx.resume().catch(()=>{});
   const k=MUS[mus().track]?mus().track:'cafe';
-  if(mKey!==k){ mKey=k; let b=mBuf[k]; try{ if(!b){ const d=await (TUNES[k]?tuneRender(k,MSR,OAC):musRender(k)); b=mCtx.createBuffer(1,d.length,MSR); b.getChannelData(0).set(d); mBuf={[k]:b}; } }catch(e){ console.warn('music',e); return; }
+  if(mKey!==k){ mKey=k; let b=mBuf[k]; try{ if(!b){ const d=await (TUNES[k]?tuneRender(k,MSR,OAC):musRender(k)); if(!mCtx){ mKey=''; return; } b=mCtx.createBuffer(1,d.length,MSR); b.getChannelData(0).set(d); mBuf={[k]:b}; } }catch(e){ console.warn('music',e); return; }
     if(mKey!==k) return; if(mSrc) try{ mSrc.stop(); }catch{} mSrc=mCtx.createBufferSource(); mSrc.buffer=b; mSrc.loop=true; mSrc.connect(mGain); mSrc.start(); }
   mGain.gain.setTargetAtTime(musLevel(),mCtx.currentTime,.18);
 }
 let mOffT=null;
 function musCtx(){ mCtx=new AC(); mGain=mCtx.createGain(); mGain.gain.value=0; mGain.connect(mCtx.destination); mTimer=setInterval(musTick,250); }
 function musClose(){ if(!mCtx) return; const x=mCtx; clearInterval(mTimer); clearTimeout(mOffT); mOffT=null; mCtx=mGain=mSrc=sGain=null; mKey=''; mBuf={}; try{ x.close().catch(()=>{}); }catch{} } // the phone cannot listen while the page holds the speaker
+function musYield(){ if(dict&&dict.own&&mCtx){ const k=mBuf; musClose(); mBuf=k; } }
 function musWake(){ // browsers only allow sound after a tap
   if(!AC||!OAC||!musWant()) return;
   if(!mCtx){ try{ musCtx(); }catch{ return; } }
@@ -3183,7 +3214,7 @@ function musWake(){ // browsers only allow sound after a tap
 }
 addEventListener('click',()=>setTimeout(musWake,0),true); addEventListener('touchend',musWake,true); addEventListener('keydown',musWake,true); document.addEventListener('visibilitychange',musTick);
 addEventListener('click',()=>{ if(mCtx&&mCtx.state!=='running'&&musWant()) mCtx.resume().catch(()=>{}); else if(!mCtx) musWake(); },true);
-const NOTE=on=>'<img src="anh/nav-nhac-'+(on?1:0)+'.svg?v=35" width="24" height="24" alt="">';
+const NOTE=on=>'<img src="anh/nav-nhac-'+(on?1:0)+'.svg?v=36" width="24" height="24" alt="">';
 function musSet(p){ S.music={...mus(),...p}; store.saveProfile(); musUI(); musWake(); musTick(); }
 function musUI(){
   const m=mus(); document.querySelectorAll('.musb').forEach(b=>{ b.innerHTML=NOTE(m.on); b.setAttribute('aria-pressed',String(m.on)); b.setAttribute('aria-label',m.on?'Tắt nhạc nền':'Bật nhạc nền'); b.hidden=!AC||!OAC; });
@@ -3275,7 +3306,7 @@ function callUI(){
   $('callMute').setAttribute('aria-pressed',String(call.mute)); $('callMute').lastElementChild.textContent=call.mute?'Bật mic':'Tắt mic';
   $('callLangT').textContent=call.lang==='en'?'Anh':'Việt';
 }
-const MICWHY={upstream_error:'Mic hoặc dịch vụ nghe bị lỗi.',rate_limited:'Mic đang bận ở chỗ khác.',unavailable:'Máy này chưa hỗ trợ nghe thứ tiếng đang chọn.',not_granted:'Trang chưa được cho phép dùng mic.',dismissed:'Bé chưa bấm Cho phép mic.',viewer_stopped:'Mic đã bị bấm dừng.',time_limit:'Mic mở quá lâu nên tự tắt.',hidden:'Mic tắt vì bé rời trang.',deaf:'iPhone không đưa tiếng của bé vào trang.',no_gesture:'Cần chạm vào nhân vật để mở mic.'};
+const MICWHY={upstream_error:'Mic hoặc dịch vụ nghe bị lỗi.',rate_limited:'Mic đang bận ở chỗ khác.',unavailable:'Máy này chưa hỗ trợ nghe thứ tiếng đang chọn.',not_granted:'Trang chưa được cho phép dùng mic.',dismissed:'Bé chưa bấm Cho phép mic.',viewer_stopped:'Mic đã bị bấm dừng.',time_limit:'Mic mở quá lâu nên tự tắt.',hidden:'Mic tắt vì bé rời trang.',deaf:'iPhone không đưa tiếng của bé vào trang.',noload:'Chưa tải được bộ nghe, bé coi lại mạng nha.',no_gesture:'Cần bấm mic lại lần nữa.'};
 function callDiag(){ if(!call||call.mode==='kb') return; clearTimeout(call.dt);
   if(call.st==='speak'&&dict&&dict.own){ $('callDiag').textContent='Không nghe tiếng? Gạt nút im lặng bên hông máy, rồi bấm tăng âm lượng.'; return; }
   const on=dict&&dict.active(), n=call.heard||0;
@@ -3427,9 +3458,9 @@ async function boot(data){
     if(!d){ $('btnMic').hidden=false; $('btnMic').setAttribute('aria-label','Nói bằng micro của bàn phím'); $('micNote').textContent='Bàn phím đã mở: bé bấm hình micro ở góc dưới bàn phím, nói tiếng Anh, xong bấm Gửi nha.'; return; }
     $('btnMic').hidden=false;
     if(call&&call.mode==='kb'&&!$('callText').value.trim()){ call.mode='tap'; callUI(); if(call.st==='kb') callSet('tap'); }
-    d.onPartial(({text})=>{ if(dr.mic){ drHear(text,false); return; } if(call){ callHear(text,false); return; } $('draft').value=[base,finalBuf,text].filter(Boolean).join(' '); fit(); });
-    d.onFinal(({text})=>{ if(dr.mic){ drHear(text,true); return; } if(call){ callHear(text,true); return; } finalBuf=[finalBuf,text].filter(Boolean).join(' '); $('draft').value=[base,finalBuf].filter(Boolean).join(' '); fit(); });
-    d.onState(({state,reason})=>{ if(dr.mic){ if(state==='idle'){ dr.mic=false; drMicUI(); if(reason&&reason!=='stopped'&&reason!=='viewer_stopped') drMicErr(reason); } return; } if(call){ callMicState(state,reason); return; } if(state==='listening') chatLive=true; if(state==='idle'&&micOn){ micOn=false; micUI(); if(chatLive&&reason&&reason!=='stopped'&&reason!=='viewer_stopped') showErr((MICWHY[reason]||'Mic bị lỗi.')+' Bé bấm mic để nói tiếp nha.'); } });
+    d.onPartial(({text})=>{ if(micTo==='bo') return; if(dr.mic||micTo==='dr'){ drHear(text,false); return; } if(call){ callHear(text,false); return; } $('draft').value=[base,finalBuf,text].filter(Boolean).join(' '); fit(); });
+    d.onFinal(({text})=>{ if(micTo==='bo') return; if(dr.mic||micTo==='dr'){ drHear(text,true); return; } if(call){ callHear(text,true); return; } finalBuf=[finalBuf,text].filter(Boolean).join(' '); $('draft').value=[base,finalBuf].filter(Boolean).join(' '); fit(); });
+    d.onState(({state,reason})=>{ if(dr.mic){ if(state==='idle'){ dr.mic=false; drMicUI(); if(reason&&reason!=='stopped'&&reason!=='viewer_stopped') drMicErr(reason); } return; } if(call){ callMicState(state,reason); return; } if(state==='listening') chatLive=true; if(state==='idle'&&micOn){ micOn=false; micUI(); if(chatLive&&reason&&reason!=='stopped'&&reason!=='viewer_stopped') { showErr((MICWHY[reason]||'Mic bị lỗi.')+' Bé bấm mic để nói tiếp nha.'); vbToast(MICWHY[reason]||'Mic bị lỗi.'); } } });
   });
   const [d0,u]=await Promise.all([use('db'),use('user')]);
   if(d0&&u){
