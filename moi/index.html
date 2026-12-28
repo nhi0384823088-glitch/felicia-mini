@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="manifest" href="app.webmanifest?v=26">
-<link rel="apple-touch-icon" href="icon-180.png?v=26">
-<link rel="icon" type="image/png" href="icon-192.png?v=26">
+<link rel="manifest" href="app.webmanifest?v=27">
+<link rel="apple-touch-icon" href="icon-180.png?v=27">
+<link rel="icon" type="image/png" href="icon-192.png?v=27">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hey Feli">
@@ -609,17 +609,31 @@ h2{color:var(--ink);text-shadow:none}
 .frz svg,.frz>:first-child{flex:none}.frz>:first-child svg{display:block}
 @media(max-width:350px){.drbar .musb{display:none}#drIn::placeholder{font-size:14px}}
 @media(max-width:350px){.tabs a,.tabs a:nth-child(n),.tabs a[aria-current=page]{font-size:12px;letter-spacing:-.1px}.tabs{padding-left:2px;padding-right:2px}}
+/* opening screen as in the demo: Feli jumps out of the doorway (always one whole drawing) */
+#cho{background:#5a5946}#cho .canh{background:url(anh/cho.webp) center/100% 100%}
+#cho .canh img{left:-1%;top:49.5%;width:104.4%;animation:nhay .5s cubic-bezier(.2,1.35,.45,1) .15s both,nhun 1.1s ease-in-out .7s infinite alternate;transform-origin:50% 45%}
+@keyframes nhay{from{transform:scale(.2);opacity:0}25%{opacity:1}to{transform:none}}@keyframes nhun{to{translate:0 -7px}}
+#cho .ten{top:max(4.5%,calc(16px + env(safe-area-inset-top)))}
+#cho .loi{position:absolute;left:50%;translate:-50% 0;top:calc(max(4.5%,16px + env(safe-area-inset-top)) + min(320px,82vw)*.362 + 8px);margin:0;border:1px solid transparent;border-image:var(--kem);padding:8px 26px 12px;font-weight:800;font-size:17px;white-space:nowrap}
+#cho .cau{width:min(250px,calc(100% - 40px));padding:9px 20px 15px;bottom:max(3.5%,calc(12px + env(safe-area-inset-bottom)))}
+@media(min-width:860px){#cho .canh{background:url(anh/chow.webp) center/100% 100%}#cho .canh img{left:49.6%;top:38%;width:30.500%}#cho .ten{top:14vh}#cho .loi{left:6vw;translate:none;top:calc(14vh + min(440px,34vw)*.362 + 14px);font-size:20px}#cho .cau{left:6vw;translate:none;bottom:auto;top:62vh;width:300px}}
+@media(prefers-reduced-motion:reduce){#cho .canh img{animation:none}}
+/* tab pictures */
+.tabs a img{width:40px;height:41px}.tabs .n1,.tabs a[aria-current=page] .n0{display:none}.tabs a[aria-current=page] .n1{display:block;width:48px;height:49px;margin-bottom:7px;animation:chao .45s ease-out}.tabs a[aria-current=page]::before{width:66px;height:66px;margin-left:-33px}
+@keyframes chao{0%{transform:scale(.8)}45%{transform:scale(1.12) rotate(-7deg)}75%{transform:rotate(5deg)}}
+@media(max-width:350px){.tabs a img{width:36px;height:37px}}@media(prefers-reduced-motion:reduce){.tabs a img{animation:none!important}}
+@media(max-width:350px){.tabs a[aria-current=page]::before{width:60px;height:60px;margin-left:-30px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs></svg>
-<div id="cho" role="status" aria-label="Hey Feli đang mở"><div class="canh"><img src="anh/felicia-liem.svg?v=26" alt=""></div><img class="ten" src="anh/hey.webp" alt="Hey Feli"><p class="cau">Chờ Feli chút nha<span class="thanh"><i></i></span></p></div>
+<div id="cho" role="status" aria-label="Hey Feli đang mở"><div class="canh"><img src="anh/voto.webp" alt="" width="848" height="432"></div><img class="ten" src="anh/hey.webp" alt="Hey Feli"><p class="loi">Nói tiếng Anh với Feli</p><p class="cau">Chờ chút nha<span class="thanh"><i></i></span></p></div>
 <script>{ const c=document.getElementById('cho'), t0=Date.now();
  if(/thi\.html/.test(document.referrer)) c.remove(); // coming back from the tense page: the app is already open
- else { const bar=c.querySelector('i'), L=['s-home.webp','felicia-liem.svg?v=26','hey.webp','n-cam.webp','n-kem.webp','n-lam.webp','n-nang.webp','nav.webp','felicia-do.svg?v=26','felicia-mat.svg?v=26','felicia-vui.svg?v=26','felicia-gian.svg?v=26']; let n=0;
+ else { const bar=c.querySelector('i'), L=[innerWidth<860?'cho.webp':'chow.webp','voto.webp',innerWidth<860?'s-home.webp':'s-wide.webp','felicia-liem.svg?v=27','hey.webp','n-cam.webp','n-kem.webp','n-lam.webp','n-nang.webp','nav.webp','felicia-do.svg?v=27','felicia-mat.svg?v=27','felicia-vui.svg?v=27','felicia-gian.svg?v=27']; let n=0;
   const step=()=>{ n++; bar.style.width=Math.min(94,8+n/L.length*86)+'%'; }; const all=Promise.all(L.map(f=>new Promise(k=>{ const i=new Image(); i.onload=i.onerror=()=>{ step(); k(); }; i.src='anh/'+f; })));
   const go=()=>{ if(c.classList.contains('di')) return; bar.style.width='100%'; setTimeout(()=>{ c.classList.add('di'); setTimeout(()=>c.remove(),450); },260); };
-  Promise.all([all,new Promise(k=>window.HEYOPEN=k),new Promise(k=>setTimeout(k,1500))]).then(go); setTimeout(go,8000); } }</script>
+  Promise.all([all,new Promise(k=>window.HEYOPEN=k),new Promise(k=>setTimeout(k,2000))]).then(go); setTimeout(go,8000); } }</script>
 <div class="app">
 <header>
   <h1><img src="anh/hey.webp" alt="Hey Feli" width="840" height="304"></h1>
@@ -692,7 +706,7 @@ h2{color:var(--ink);text-shadow:none}
   <main>
     <div class="backrow"><button type="button" class="backbtn">◂ Về sảnh</button></div>
     <h2>Sổ tay của bé</h2>
-    <div id="ngu" aria-hidden="true"><img src="anh/felicia-ngu.svg?v=26" alt=""></div>
+    <div id="ngu" aria-hidden="true"><img src="anh/felicia-ngu.svg?v=27" alt=""></div>
     <div class="row" style="margin-top:0"><button class="primary" id="btnReview">Ôn bài</button><button id="btnVocab" type="button">Từ bé đã lưu (<span id="vbN">0</span>)</button></div>
     <div class="card"><h3>Lỗi hay sai</h3><p class="note">Câu bé từng nói sai và cách nói đúng. Số màu đỏ là số lần sai. Bấm vào để coi cách đọc, nghĩa và ví dụ.</p><div id="mistakeList" class="grid"></div></div>
     <div class="card"><h3>Từ và cụm từ</h3><p class="note">Thử nhớ nghĩa trước, rồi bấm vào để coi cách đọc, nghĩa và ví dụ.</p><div id="wordList" class="grid"></div></div>
@@ -797,11 +811,11 @@ h2{color:var(--ink);text-shadow:none}
  <div id="vbList" class="vblist"></div>
 </div></div>
 <nav class="tabs" aria-label="Các trang">
-  <a href="#notes" data-v="notes"><img src="anh/i-book.webp" width="28" height="28" alt="">Sổ tay</a>
-  <a href="#drill" data-v="drill"><img src="anh/i-trans.webp" width="28" height="28" alt="">Dịch câu</a>
-  <a href="#chat" data-v="chat"><img src="anh/i-talk.webp" width="28" height="28" alt="">Nói</a>
-  <a href="thi.html?v=26" data-v="thi"><img src="anh/i-flag.webp" width="28" height="28" alt="">Các thì</a>
-  <a href="#settings" data-v="settings"><img src="anh/i-gear.webp" width="28" height="28" alt="">Cài đặt</a>
+  <a href="#notes" data-v="notes"><img class="n0" src="anh/nav-notes-0.svg?v=27" width="28" height="28" alt=""><img class="n1" src="anh/nav-notes-1.svg?v=27" width="28" height="28" alt="">Sổ tay</a>
+  <a href="#drill" data-v="drill"><img class="n0" src="anh/nav-drill-0.svg?v=27" width="28" height="28" alt=""><img class="n1" src="anh/nav-drill-1.svg?v=27" width="28" height="28" alt="">Dịch câu</a>
+  <a href="#chat" data-v="chat"><img class="n0" src="anh/nav-chat-0.svg?v=27" width="28" height="28" alt=""><img class="n1" src="anh/nav-chat-1.svg?v=27" width="28" height="28" alt="">Nói</a>
+  <a href="thi.html?v=27" data-v="thi"><img class="n0" src="anh/nav-thi-0.svg?v=27" width="28" height="28" alt=""><img class="n1" src="anh/nav-thi-1.svg?v=27" width="28" height="28" alt="">Các thì</a>
+  <a href="#settings" data-v="settings"><img class="n0" src="anh/nav-settings-0.svg?v=27" width="28" height="28" alt=""><img class="n1" src="anh/nav-settings-1.svg?v=27" width="28" height="28" alt="">Cài đặt</a>
 </nav>
 </div>
 
@@ -1981,7 +1995,7 @@ Personality: the cool, aloof "cold CEO" type (tổng tài lạnh lùng): calm, f
 };
 const C=()=>CH[S.char]||CH.felicia;
 const HAPPY_EYES='M56,66 l10,4 l-10,4 M104,66 l-10,4 l10,4', HAPPY_MOUTH='M72,80 q4,5 8,0 q4,5 8,0';
-const meo=(id,m)=>'anh/'+(CH[id]?id:'felicia')+'-'+m+'.svg?v=26';
+const meo=(id,m)=>'anh/'+(CH[id]?id:'felicia')+'-'+m+'.svg?v=27';
 function avatar(id,size,live,m){ const c=CH[id]||CH.felicia; m=m||(size<=74&&!live?'mat':'do'); return `<img ${live?'id="felicia" ':''}class="meo" src="${meo(id,m)}" width="${size}" height="${Math.round(size*1.07)}" alt="${c.name}">`; }
 function normDay(d){
   if(d.messages){ d.chats={felicia:d.messages.map(m=>m.r==='ai'?{...m,c:'felicia'}:m)}; delete d.messages; }
