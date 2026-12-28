@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<link rel="manifest" href="app.webmanifest?v=24">
-<link rel="apple-touch-icon" href="icon-180.png?v=24">
-<link rel="icon" type="image/png" href="icon-192.png?v=24">
+<link rel="manifest" href="app.webmanifest?v=25">
+<link rel="apple-touch-icon" href="icon-180.png?v=25">
+<link rel="icon" type="image/png" href="icon-192.png?v=25">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hey Feli">
@@ -164,12 +164,51 @@ button{font-weight:700;font-size:17px;border:1px solid transparent;border-image:
 .quiz .bad{box-shadow:none!important}
 @media(min-width:860px){body::before{background:linear-gradient(rgba(150,151,133,.86),rgba(150,151,133,.86)),url(anh/s-wide.webp) center/cover}}
 @media(max-width:350px){.nav a,.nav a:nth-child(n),.nav a[aria-current]{font-size:12px;letter-spacing:-.1px}.tabbed .nav{padding-left:2px;padding-right:2px}}
+/* the staircase; every number is a point of the 390 wide picture */
+.map{--u:calc(min(100vw,480px)/390);position:relative;width:calc(var(--u)*390);height:calc(var(--u)*2478);background:url(anh/map13.webp) 0 0/100% 100% no-repeat;margin:0 auto;left:50%;translate:-50% 0;flex:none}
+.map>*{position:absolute;top:calc(var(--u)*var(--y))}
+.map .mh{left:calc(var(--u)*8);top:calc(12px + env(safe-area-inset-top));width:calc(var(--u)*138);min-height:78px;border:1px solid transparent;border-image:var(--kem);padding:9px 6px 12px;text-align:center}.mh h1{font-size:24px;line-height:1.15;margin:0}.mh p{margin:0;font-size:14px}
+.map .seg{left:auto;right:calc(var(--u)*6);top:calc(14px + env(safe-area-inset-top));display:flex;gap:2px;width:auto}.map .seg button{min-height:50px;font-size:16px;padding:2px 15px 6px;white-space:nowrap;flex:none}
+.map .the{width:calc(var(--u)*176);min-height:calc(var(--u)*76);padding:8px 10px 11px;text-align:center;border-image:var(--lam);color:#fbf5e8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.the b{font-size:21px;line-height:1.15}.the small{font-size:14px;line-height:1.25;font-weight:500;text-wrap:balance}
+.map .the.done{border-image:var(--kem);color:var(--ink)}.map .the.next{border-image:var(--nang);color:var(--ink)}
+.the.tr{left:calc(var(--u)*206)}.the.ph{left:calc(var(--u)*8)}
+.map .nhom{width:calc(var(--u)*170);margin:0;border:1px solid transparent;border-image:var(--go);color:#fbf5e8;font-size:16px;line-height:1.2;text-align:center;padding:7px 8px 10px;white-space:nowrap}.nhom.tr{left:calc(var(--u)*209)}.nhom.ph{left:calc(var(--u)*11)}
+.map .sang{width:calc(var(--u)*213);height:calc(var(--u)*26);background:url(anh/ke.webp) center/100% 100%}.sang.tr{left:calc(var(--u)*-14)}.sang.ph{left:calc(var(--u)*190)}
+.sao img,.chan img{display:block;width:100%;height:auto}.map .sao{width:calc(var(--u)*46)}.sao.tr{left:calc(var(--u)*98)}.sao.ph{left:calc(var(--u)*246)}.map .chan{width:calc(var(--u)*36)}.chan.tr{left:calc(var(--u)*98)}.chan.ph{left:calc(var(--u)*246)}
+.map .feli{width:calc(var(--u)*142);cursor:pointer}.feli .meo{width:100%;height:auto}.feli.tr{left:calc(var(--u)*44)}.feli.ph{left:calc(var(--u)*212)}
+body.tabbed:has(.map) main,body.tabbed main:has(.map){padding-top:0;padding-bottom:0}
+/* exercises */
+body.lam::before{background:#7a724d url(anh/qnen.webp) center top/100% auto no-repeat}
+body.lam main{padding-bottom:0}.buoc{flex:1;display:flex;justify-content:flex-end;gap:2px}.buoc img{width:min(36px,10vw);height:auto}
+.bar button{white-space:nowrap}
+.quiz{border:0;border-image:none;padding:0 0 24px;gap:12px;align-items:center}.quiz>*{width:100%;max-width:340px}
+.quiz .man{max-width:none;width:calc(100% + 8px);margin:0 -4px;min-height:clamp(120px,24vh,206px);border:1px solid transparent;border-image:url(anh/manh.webp) 52 56 52 56 fill/26px 28px 26px 28px stretch;padding:30px 34px;display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:center}
+.quiz .man .ask{font-size:16px}.quiz .man .en,.quiz .man .q{font-size:23px;line-height:1.3;font-weight:800;text-wrap:balance}.man .vi{font-size:16px}.quiz .man .talk{text-align:left}.quiz .man .talk p{font-size:18px}
+.quiz .qmeo{position:relative;width:clamp(96px,20vh,172px);aspect-ratio:226/250;margin:0 auto 6px}.qmeo .meo{position:relative;width:100%;height:100%}.qmeo .nem{position:absolute;left:50%;bottom:-9%;width:158%;translate:-50% 0;height:auto}
+.quiz .opts{display:flex;flex-direction:column;gap:9px;max-width:300px}.quiz .opts button{width:100%;min-height:66px;font-size:20px}
+.quiz .slot{background:rgba(251,245,232,.55);border:2px dashed #4b4630;max-width:none}.quiz .words{justify-content:center;max-width:none}.quiz .chk{max-width:300px;min-height:56px}
+.quiz .tr{align-items:center}.quiz .tr .vi{border:1px solid transparent;border-image:var(--kem);padding:9px 18px 13px;text-align:center}
+.quiz .say{color:#fbf5e8;border:0;background:none!important;text-align:center;font-size:18px;font-weight:700;padding:0;text-shadow:0 0 5px #2c2a1a,0 0 5px #2c2a1a}
+.quiz .sau{max-width:none;border:1px solid transparent;border-image:var(--kem);padding:14px 22px 22px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.quiz .sau .say{color:var(--ink);text-shadow:none;text-align:left}.quiz .sau .say.good{color:#2f5f3f;font-size:24px;padding:0;gap:8px}.sau .say img{width:42px;height:42px}
+.quiz.told .opts,.quiz.told .words:not(:has(.good)),.quiz.told .tr{display:none}.quiz.told .words,.quiz.told .slot{border-image:none;background:none;border:0}
+.quiz.told .slot .tok,.quiz.told .words .tok{border-image:var(--kem)!important;font-size:18px}.quiz .wr{max-width:none}
+@media(min-width:860px){.map{border-inline:5px solid #3a251d}body.lam::before{background:#7a724d url(anh/qnenw.webp) center/cover no-repeat}body.lam main{max-width:520px}}
+@media(max-width:350px){.map .seg button{padding:2px 10px 6px;font-size:15px}.mh h1{font-size:21px}.map .the small{font-size:13px}.the b{font-size:19px}}
+.map{overflow-x:clip}
+.quiz .say,.quiz .say:empty{display:block;min-height:26px;margin-top:8px}.quiz .sau .say.good{display:flex;background:none!important;margin:0;font-size:22px}
+.quiz.told .words,.quiz.told .slot,.quiz.told form,.quiz.told .tr{display:none!important}
+.quiz .tr{display:flex;flex-direction:column}.quiz .tr .save{align-self:center}
+.quiz .opts .bad,.quiz .words .bad{background:none!important}
+.quiz.told .man .en{color:#2f5f3f}.quiz.told .man .ask{display:none}.quiz.told .qmeo{width:clamp(84px,15vh,130px)}
+.quiz .man .words{gap:6px;margin-top:6px}.quiz .man .words button{font-size:17px;padding:4px 12px 8px;min-height:44px;border-image:var(--nang)}
+.tiles .tile2{border:1px solid transparent!important;border-image:var(--kem)!important}
+@media(max-width:350px){.map .nhom{font-size:14px;padding-inline:2px}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs></svg><main id="app"></main><nav class="nav" aria-label="Các trang">
-  <a href="./?v=24#notes" data-v="notes"><img src="anh/i-book.webp" width="28" height="28" alt="">Sổ tay</a>
-  <a href="./?v=24#drill" data-v="drill"><img src="anh/i-trans.webp" width="28" height="28" alt="">Dịch câu</a>
-  <a href="./?v=24#chat" data-v="chat"><img src="anh/i-talk.webp" width="28" height="28" alt="">Nói</a>
-  <a href="thi.html?v=24" data-v="thi" aria-current="page"><img src="anh/i-flag.webp" width="28" height="28" alt="">Các thì</a>
-  <a href="./?v=24#settings" data-v="settings"><img src="anh/i-gear.webp" width="28" height="28" alt="">Cài đặt</a>
+  <a href="./?v=25#notes" data-v="notes"><img src="anh/i-book.webp" width="28" height="28" alt="">Sổ tay</a>
+  <a href="./?v=25#drill" data-v="drill"><img src="anh/i-trans.webp" width="28" height="28" alt="">Dịch câu</a>
+  <a href="./?v=25#chat" data-v="chat"><img src="anh/i-talk.webp" width="28" height="28" alt="">Nói</a>
+  <a href="thi.html?v=25" data-v="thi" aria-current="page"><img src="anh/i-flag.webp" width="28" height="28" alt="">Các thì</a>
+  <a href="./?v=25#settings" data-v="settings"><img src="anh/i-gear.webp" width="28" height="28" alt="">Cài đặt</a>
 </nav><script>
 /* use: [when, English, highlighted, Vietnamese]   form: [title, for I/you, for she, tip]
    pick: [situation, two sentences, right one, why]   d: talk with a gap   b: word order with one spare word   f: tap the wrong word   w: write it */
@@ -548,7 +587,8 @@ function fresh(t,kind,seen,tp,skip){
     if(f.who[0]==='he'||f.who[0]==='she'){ const me=joinL(L); acc.sort((a,b)=>(b===me)-(a===me)); }
     Z.q=[f.vi,[f.vp.f[0]+(f.vp.o?' '+f.vp.o:''),f.mk].join(', ')+' · thì '+t.k,[...new Set(acc)]]; Z.x=[why]; return Z; }
 }
-const AV=Object.fromEntries(['felicia','tao','ech','mun'].map(k=>[k,`<img class="meo" src="anh/${k}-${k==='tao'?'vui':'do'}.svg" width="100" height="110" alt="">`])), mat=m=>`<img class="meo" src="anh/tao-${m}.svg" width="100" height="110" alt="">`;
+const ME=(()=>{ try{ const c=JSON.parse(localStorage.getItem('felicia-mini:profile')).char; return ['felicia','tao','ech','mun'].includes(c)?c:'felicia'; }catch{ return 'felicia'; } })();
+const AV=Object.fromEntries(['felicia','tao','ech','mun'].map(k=>[k,`<img class="meo" src="anh/${k}-${k==='tao'?'vui':'do'}.svg?v=25" width="100" height="110" alt="">`])), mat=m=>`<img class="meo" src="anh/${ME}-${m}.svg?v=25" width="100" height="110" alt="">`;
 const Gem={on:()=>true,down:()=>false};
 /* The lessons are read from recordings in giong/ (one British voice), so the character is heard on every phone.
    Same shape as speechSynthesis; a sentence without a recording goes to the device's own voice. */
@@ -637,8 +677,8 @@ document.addEventListener('contextmenu',e=>{ const s=e.target.closest('.w'); if(
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(nb.box) closeBook(); else shut(); } const s=e.target.closest&&e.target.closest('.w'); if(s&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); openWord(s); } });
 /* answered buttons turn into plain text, so their words can be tapped too */
 function melt(p){ p.querySelectorAll('.opts button,.words button,.slot button').forEach(b=>{ const s=el('span','tok '+b.className,b.textContent); s.lang='en'; b.replaceWith(s); }); words(p); }
-function show(...x){ if(SS) SS.cancel(); shut(); document.body.classList.remove('tabbed'); app.replaceChildren(...x); app.querySelectorAll('.paper').forEach(words); scrollTo(0,0); }
-function bar(back,i,n,x){ const b=el('div','bar'), q=btn(x||'✕',back); if(!x) q.setAttribute('aria-label','Thoát'); b.append(q); if(!x){ const s=el('div','steps'), f=el('i'); f.style.width=100*i/n+'%'; s.append(f); b.append(s); if(i<n) b.append(el('span','no',(i+1)+'/'+n)); } return b; }
+function show(...x){ document.body.classList.remove('lam'); if(SS) SS.cancel(); shut(); document.body.classList.remove('tabbed'); app.replaceChildren(...x); app.querySelectorAll('.paper').forEach(words); scrollTo(0,0); }
+function bar(back,i,n,x){ const b=el('div','bar'), q=btn(x||'Thoát',back); if(!x) q.setAttribute('aria-label','Thoát'); b.append(q); if(!x){ const s=el('div','buoc'); s.setAttribute('role','img'); s.setAttribute('aria-label','Xong '+i+' trên '+n); for(let j=0;j<n;j++) s.innerHTML+='<img src="anh/chan-'+(j<i?1:0)+'.webp" alt="">'; b.append(s); } return b; }
 let sel=new Set(T.slice(0,6)), lev='mid', cur=null;
 const kName=k=>k[0]+k.slice(1).toLowerCase(), tabbed=()=>document.body.classList.add('tabbed');
 function tabs(on){ const n=el('div','seg'); [['Học',home],['Bài tập',practice]].forEach(([a,f],i)=>{ const b=btn(a,()=>f()); b.setAttribute('aria-pressed',i===on); n.append(b); }); return n; }
@@ -646,12 +686,13 @@ const learned=t=>done.has(t.id); // a full round of exercises on this tense
 /* the lessons are stops along a road: done ones are yellow, the next one waves at the learner */
 const TINT=['mint','pink','blue'], PAL=['ech','felicia','mun'], tintOf=t=>TINT[GROUP.findIndex(g=>g[2].includes(t))]; let lastT=null;
 function home(){ about=T.slice(); const nx=T.find(t=>!learned(t)), k=T.filter(learned).length, out=[tabs(0)];
-  const hero=el('div','hero'), hx=el('div'); hero.innerHTML=AV.tao; hx.append(el('p','hq',!k?'Đi từng trạm với cô nha!':nx?'Em đi được '+k+' trạm rồi, giỏi quá!':'Em đi hết đường rồi, quá đỉnh!')); const pr=el('div','prog'), f=el('i'); f.style.width=100*k/T.length+'%'; pr.append(f); hx.append(pr,el('small',null,k+' / '+T.length+' thì')); hero.append(hx); out.push(hero);
-  GROUP.forEach(([a,s,L],n)=>{ const g=el('section','road '+TINT[n]), h=el('div','band'), t=el('div'); t.append(el('h2',null,a),el('small',null,s)); h.append(t); h.insertAdjacentHTML('beforeend',AV[PAL[n]]); g.append(h);
-    const w=el('div','stops'), P=L.map((_,i)=>[i%2?80:20,i*112+56]); let d='M'+P[0]; P.slice(1).forEach(([x,y],i)=>{ const [px,py]=P[i]; d+=' C'+px+' '+(py+74)+' '+x+' '+(y-74)+' '+x+' '+y; });
-    w.innerHTML=`<svg class="way" viewBox="0 0 100 ${L.length*112}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
-    L.forEach((t,i)=>{ const dn=learned(t), b=btn('',()=>menu(t),'stop'+(i%2?' rt':'')+(dn?' done':t===nx?' next':'')), c=el('span','disc'), x=el('span','lab'), e=el('small',null,t.en); e.lang='en'; c.append(pic(t.id,44)); if(dn) c.append(el('span','ck','✓')); x.append(el('b',null,kName(t.k)),e); if(t===nx) x.append(el('span','nxt','Học tiếp')); b.append(c,x); b.dataset.t=t.id; w.append(b); }); g.append(w); out.push(g); });
-  const back=lastT; lastT=null; show(...out); tabbed(); if(back) app.querySelector('[data-t='+back+']').scrollIntoView({block:'center'});
+  const m=el('div','map'), hd=el('div','mh'); hd.append(el('h1',null,'Các thì'),el('p',null,'Xong '+k+' trên '+T.length)); m.append(hd,out.pop()); out.push(m);
+  const at=(e,y)=>{ e.style.setProperty('--y',y); m.append(e); return e; }; let n=0;
+  GROUP.forEach(([a,s,L],g)=>{ L.forEach((t,i)=>{ const y=262+168*n, L0=n%2===0, dn=learned(t), here=t===nx||!nx&&n===T.length-1, side=L0?' tr':' ph'; n++;
+    if(!i&&g) at(el('h2','nhom'+side,a),y-96); if(here) at(el('i','sang'+side),y+30);
+    const c=btn('',()=>menu(t),'the'+side+(here?' next':dn?' done':'')), e=el('small',null,t.en); e.lang='en'; c.append(el('b',null,kName(t.k)),e); c.dataset.t=t.id; at(c,y-46);
+    const w=at(el('span',(here?'feli':dn?'sao':'chan')+side),here?y-105:dn?y-18:y-6); w.innerHTML=here?mat('liem'):dn?'<img src="anh/i-star.webp" alt="Đã xong">':'<img src="anh/chan-0.webp" alt="">'; if(here) w.onclick=()=>menu(t); }); });
+  const back=lastT; lastT=null; show(...out); tabbed(); const go=app.querySelector(back?'[data-t='+back+']':'.the.next'); if(go&&(back||k>1)) go.scrollIntoView({block:'center'});
 }
 /* the floating notebook, same as in the talking part: drag it anywhere, tap to open it over whatever is on screen */
 const fab=btn('',()=>{},'fab'), nb={tab:null,box:null}; fab.setAttribute('aria-label','Mở sổ tay');
@@ -732,24 +773,27 @@ function explain(z,s){ // shown once the answer is known: meaning, reason, formu
   const f=z.form!=null?z.form:/\?$/.test(s)||/^(what|where|why|when|how|will|are|is|was|were|did|do|does|have|has|had)\b.*\b(you|she|he|they|it)\b/i.test(s)&&z.k!=='d'?2:/n't\b|\bnot\b|\bnever\b/i.test(s)?1:0;
   row('Nghĩa',said?a[0]:''); row('Vì sao dùng '+z.t.k+' ('+z.t.name.toLowerCase()+')',said?a[1]:a[0]); row('Công thức '+['câu thường','câu nói không','câu hỏi'][f],W.fm[f],'fm'); const D=z.k==='d'||z.k==='g'; row(D?'Sao mấy chữ kia sai':'Sao dư chữ đó',D?a[2]:z.k==='b'?a[1]:''); return box; }
 function ask(L,lv,qs,i,ok,back){ about=T.filter(t=>L.includes(t));
-  if(i>=qs.length){ cur=null; if(L.length===1) { done.add(L[0].id); try{ localStorage.setItem('hoc-thi:done',JSON.stringify([...done])); }catch{} } const p=el('div','paper one fin'), n=ok===qs.length?3:ok>=4?2:1, st=el('div','stars'); st.setAttribute('aria-label',n+' trên 3 sao'); for(let k=0;k<3;k++) st.innerHTML+=`<svg class="${k<n?'on':''}" width="${k===1?86:66}" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.500l4.200 8.700 9.500 1.300-6.900 6.600 1.700 9.500L16 24l-8.500 4.600 1.700-9.500-6.900-6.600 9.500-1.300z"/></svg>`; const av=el('div','fav'); av.innerHTML=mat(ok===qs.length?'tim':ok>=4?'vui':'xin'); p.append(st,av,el('h1','title',ok+' / '+qs.length),el('p',null,ok===qs.length?'Trúng hết ngay lần đầu, giỏi quá em!':ok>=4?'Tốt lắm! Mấy câu lỡ sai làm lại là nhớ.':'Không sao đâu em, làm lại lần nữa là quen.')); setTimeout(()=>p.isConnected&&n>1&&party(st,30),500);
+  if(i>=qs.length){ cur=null; if(L.length===1) { done.add(L[0].id); try{ localStorage.setItem('hoc-thi:done',JSON.stringify([...done])); }catch{} } const p=el('div','paper one fin'), n=ok===qs.length?3:ok>=4?2:1, st=el('div','stars'); st.setAttribute('aria-label',n+' trên 3 sao'); for(let k=0;k<3;k++) st.innerHTML+=`<svg class="${k<n?'on':''}" width="${k===1?86:66}" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.500l4.200 8.700 9.500 1.300-6.900 6.600 1.700 9.500L16 24l-8.500 4.600 1.700-9.500-6.900-6.600 9.500-1.300z"/></svg>`; const av=el('div','fav'); av.innerHTML=mat(ok===qs.length?'tim':ok>=4?'vui':'xin'); p.append(st,av,el('h1','title',ok+' / '+qs.length),el('p',null,ok===qs.length?'Trúng hết ngay lần đầu, giỏi quá bé!':ok>=4?'Tốt lắm! Mấy câu lỡ sai làm lại là nhớ.':'Không sao đâu bé, làm lại lần nữa là quen.')); setTimeout(()=>p.isConnected&&n>1&&party(st,30),500);
     const a=[btn('Làm 6 câu mới',()=>work(L,lv,back),'main')]; if(lv==='mid') a.push(btn('Thử bài khó',()=>work(L,'hard',back),'plain')); a.push(btn('Nghỉ chút',back,'plain')); return show(bar(back,1,1),p,...a); }
   cur=qs[i];
   saw(qs[i].s); const {k,q}=qs[i], p=el('div','paper one quiz'), say=el('p','say'); say.setAttribute('role','status'); let miss=0; const next=btn(i+1<qs.length?'Tiếp':'Coi điểm',()=>ask(L,lv,qs,i+1,ok+(miss?0:1),back),'main'); next.style.visibility='hidden';
-  const tell=(s,f)=>{ const z=qs[i], dot=stop(k==='w'?q[2][0]:s); const old=p.querySelector('.tr'); if(old) old.remove(); p._sent=[dot,/[dfg]/.test(k)?whyOf(z)[0]:q[0]]; p.append(explain(z,f||s),saver({en:dot,vi:p._sent[1],k:'s'},'Lưu câu này vào sổ tay')); melt(p); p.classList.add('told'); next.style.visibility=''; next.classList.add('stay'); speak(s); say.scrollIntoView({block:'center',behavior:'smooth'}); }, win=(s,w,f)=>{ say.textContent='Đúng rồi! '+(w||''); say.className='say tip good'; say.insertAdjacentHTML('afterbegin',AV.tao); tell(s,f); party(say,18); }, lose=x=>{ miss++; say.textContent=x; say.className='say tip no2'; p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); };
+  const tell=(s,f)=>{ const z=qs[i], dot=stop(k==='w'?q[2][0]:s); const old=p.querySelector('.tr'); if(old) old.remove(); p._sent=[dot,/[dfg]/.test(k)?whyOf(z)[0]:q[0]]; p.append(explain(z,f||s),saver({en:dot,vi:p._sent[1],k:'s'},'Lưu câu này vào sổ tay')); if(/[bfw]/.test(k)){ const e=el('p','en',stop(s)); e.lang='en'; p.querySelector('.man').append(e); } melt(p); { const sau=el('div','sau'); sau.append(...p.querySelectorAll(':scope>.say,:scope>.why,:scope>.save')); p.append(sau); } mood(miss?'vui':'tim'); p.classList.add('told'); next.style.visibility=''; next.classList.add('stay'); speak(s); scrollTo({top:0,behavior:'smooth'}); }, win=(s,w,f)=>{ say.textContent='Đúng rồi! '+(w||''); say.className='say tip good'; say.insertAdjacentHTML('afterbegin','<img src="anh/i-star.webp" alt="">'); tell(s,f); party(say,18); }, lose=x=>{ miss++; mood(miss>1?'gian':'liec'); say.textContent=x; say.className='say tip no2'; p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); };
   if(k==='g'){ const e=el('p','en',q[0]); e.lang='en'; p.append(el('p','vi ask','Chọn chữ đúng'),e,choose(q[1],q[2],(r,x)=>{ if(!r) return lose('Chưa đúng, thử lại nha.'); e.textContent=q[0].replace('___',x); win(e.textContent); }),say); }
   else if(k==='d'){ const ab=q[0].split(' B: '), c=el('div','talk'), a=el('p','a',ab[0].slice(3)), b=el('p','b',ab[1]); a.lang=b.lang='en'; c.append(a,b); p.append(el('p','vi ask','Chọn chữ đúng'),c,choose(q[1],q[2],(r,x)=>{ if(!r) return lose('Chưa đúng. '+q[3]); const line=el=>el.textContent=el.textContent.replace(/ ?___/,(m,o)=>(x[0]==="'"||!o&&m[0]!==' '?'':' ')+x); line(a.textContent.includes('___')?a:b); const f=(q[0].split(' B: ')[0].includes('___')?a:b).textContent; win(a.textContent+' '+b.textContent,'',f); }),say); }
   else if(k==='b'){ const slot=el('div','slot'), pool=el('div','words'), W=q[1].split(' '); p.append(el('p','vi ask','Kéo chữ lên xếp câu, dư một chữ'),el('p','q',q[0]),slot,pool,say);
-    const go=btn('Chấm',()=>{ const got=[...slot.children].map(z=>z.textContent).join(' ').toLowerCase(); if([q[1],...(q[3]||[])].some(x=>x.toLowerCase()===got)){ [...slot.children,...pool.children,go].forEach(z=>z.disabled=true); [...slot.children].forEach(z=>z.classList.add('good')); win(q[1]); } else lose(miss?'Câu đúng: '+stop(q[1])+' Em xếp lại cho nhớ nha.':'Chưa đúng. Kéo chữ qua chỗ khác rồi chấm lại.'); },'red chk'), moved=()=>{ go.hidden=pool.children.length!==1; say.textContent=''; say.className='say'; };
+    const go=btn('Chấm',()=>{ const got=[...slot.children].map(z=>z.textContent).join(' ').toLowerCase(); if([q[1],...(q[3]||[])].some(x=>x.toLowerCase()===got)){ [...slot.children,...pool.children,go].forEach(z=>z.disabled=true); [...slot.children].forEach(z=>z.classList.add('good')); win(q[1]); } else lose(miss?'Câu đúng: '+stop(q[1])+' Bé xếp lại cho nhớ nha.':'Chưa đúng. Kéo chữ qua chỗ khác rồi chấm lại.'); },'red chk'), moved=()=>{ go.hidden=pool.children.length!==1; say.textContent=''; say.className='say'; };
     go.hidden=true; p.insertBefore(go,say); shuffle([...W,q[2]]).forEach(w=>{ const b=btn(w,()=>{ (b.parentNode===pool?slot:pool).append(b); moved(); }); b.lang='en'; drag(b,slot,pool,moved); pool.append(b); }); }
   else if(k==='f'){ const [s,at,fix,why]=q, box=el('div','words'); p.append(el('p','vi ask','Bấm vào chữ bị sai'),box,say); s.split(' ').forEach((w,j)=>{ const b=btn(w,()=>{ if(j!==at){ b.classList.add('bad'); b.disabled=true; return lose('Chữ này đúng rồi. Tìm chữ khác nha.'); } b.textContent=fix+(w.match(/[.?!]$/)||[''])[0]; b.classList.add('good'); [...box.children].forEach(z=>z.disabled=true); win([...box.children].map(z=>z.textContent).join(' ')); }); b.lang='en'; box.append(b); }); }
   else { const f=el('form','wr'), n=el('input'), go=el('button','red','Chấm'); n.lang='en'; n.autocomplete='off'; n.autocapitalize='sentences'; n.spellcheck=false; n.setAttribute('autocorrect','off'); n.setAttribute('aria-label','Viết bằng tiếng Anh'); n.placeholder='Gõ ở đây'; f.append(n,go); const h=el('p','vi','Gợi ý: '); const [hw,ht]=q[1].split(' · '), e=el('span',null,hw); e.lang='en'; h.append(e,ht?' ('+ht+')':'');
-    f.onsubmit=v=>{ v.preventDefault(); const x=plain(n.value); if(!x||n.disabled) return; const hit=q[2].find(a=>plain(a)===x); if(hit){ n.disabled=go.disabled=true; n.classList.add('good'); n.blur(); win(hit,'Câu mẫu: '+stop(q[2][0])); return; }
-      if(miss>=1){ miss++; n.disabled=go.disabled=true; say.textContent='Câu đúng: '+stop(q[2][0])+' Em đọc to lên một lần nha.'; say.className='say tip'; tell(q[2][0]); return; } // shown after two tries, so nobody gets stuck
+    f.onsubmit=v=>{ v.preventDefault(); const x=plain(n.value); if(!x||n.disabled) return; const hit=q[2].find(a=>plain(a)===x); if(hit){ n.disabled=go.disabled=true; n.classList.add('good'); n.blur(); win(hit,plain(hit)===plain(q[2][0])?'':'Câu mẫu: '+stop(q[2][0])); return; }
+      if(miss>=1){ miss++; n.disabled=go.disabled=true; say.textContent='Câu đúng: '+stop(q[2][0])+' Bé đọc to lên một lần nha.'; say.className='say tip'; tell(q[2][0]); return; } // shown after two tries, so nobody gets stuck
       const A=x.split(' '), B=plain(q[2][0]).split(' '), no=B.filter(w=>!A.includes(w)); lose(no.length?'Gần đúng. Còn thiếu: '+no.slice(0,2).join(', ')+'.':'Đủ chữ rồi, coi lại thứ tự nha.'); n.focus(); };
     p.append(el('p','vi ask','Viết câu này bằng tiếng Anh'),el('p','q',q[0]),h,f,say); }
   if(/[dfg]/.test(k)){ const v=el('div','tr'), m=el('p','vi',whyOf(qs[i])[0]); m.hidden=true; const b=btn('Dịch cả câu',()=>{ m.hidden=!m.hidden; b.textContent=m.hidden?'Dịch cả câu':'Ẩn bản dịch'; },'save'); v.append(m,b); p.insertBefore(v,say); }
-  show(bar(back,i,qs.length),p,next);
+  const scr=el('div','man'), cat=el('div','qmeo'), W=say.previousElementSibling; for(const c of [...p.children]){ if(c.matches('.opts,.slot,.words,form,.tr,.say,.chk')) break; scr.append(c); }
+  cat.innerHTML='<img class="nem" src="anh/nem.webp" alt="">'+mat('do'); if(k==='f') scr.append(p.querySelector('.words')); p.prepend(scr,cat); cat.after(say); mood=x=>{ const g=cat.querySelector('.meo'); if(g) g.src='anh/'+ME+'-'+x+'.svg?v=25'; }; ['liec','gian','vui','tim'].forEach(x=>{ new Image().src='anh/'+ME+'-'+x+'.svg?v=25'; });
+  show(bar(back,i,qs.length),p,next); document.body.classList.add('lam');
 }
-home();
+let mood=()=>{};
+history.scrollRestoration='manual'; home();
 </script></body></html>
