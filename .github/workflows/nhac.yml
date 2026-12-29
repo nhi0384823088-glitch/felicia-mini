@@ -1,0 +1,25 @@
+name: Nhắc học
+on:
+  schedule:
+    - cron: '17 12 * * *' # 19:17 in Vietnam: early on purpose, gui.mjs waits until GIO
+  workflow_dispatch: {} # "Run workflow" sends one right away
+permissions:
+  contents: read
+  actions: write # only to keep the schedule switched on, see the last step
+concurrency: nhac-hoc
+jobs:
+  gui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gửi thông báo
+        run: node .github/nhac/gui.mjs
+        env:
+          NHAC_HOC: ${{ secrets.NHAC_HOC }}
+          GIO: ${{ github.event_name == 'schedule' && '20:00' || '' }}
+      - name: Giữ lịch chạy (GitHub tắt lịch sau 60 ngày không có thay đổi)
+        if: always()
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/nhac.yml/enable" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
