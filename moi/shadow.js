@@ -88,7 +88,7 @@ function so(cau,nghe){ const W=cau.split(' ').map(chu), A=W.flatMap((t,i)=>t.map
 const nut=(id,x)=>{ const e=document.getElementById(id); if(e) e.textContent=x; };
 const tb=b=>{ const d=(kho.diem[b.id]||{}).cau||[], c=d.filter(x=>x!=null); return c.length?{n:c.length,d:Math.round(c.reduce((a,x)=>a+x,0)/c.length)}:null; };
 function nha(){ tat(); S=null; document.body.className='co-nav'; app.replaceChildren();
-  const t=el('div','top'), i=el('img'), c=el('div','card'); i.src=hinh('vui'); i.alt=''; c.append(el('h1',null,'Shadowing'),el('p',null,LOI.vao)); t.append(i,c); app.append(t);
+  const t=el('div','top'), i=el('img'), c=el('div','card'); i.src=hinh('vui'); i.alt=''; c.append(el('h1',null,'Shadowing (demo)'),el('p',null,LOI.vao)); t.append(i,c); app.append(t);
   [[1,'Dễ'],[2,'Vừa'],[3,'Khó']].forEach(([lv,ten])=>{ const d=el('div','ds'); app.append(el('h2','lv',ten),d);
     BAI.filter(b=>b.lv===lv).forEach(b=>{ const x=btn('',()=>mo(b),'bai'), a=el('img'), s=el('span'), k=tb(b), full=k&&k.n===b.cau.length; a.src=hinh('mat',b.meo); a.alt=''; s.append(el('b',null,b.ten),el('small',null,b.canh),el('small',null,`${b.cau.length} câu, ${Math.round(b.dai)} giây`)); x.append(a,s);
       if(k){ const e=el('span','d'+(full?' x':''),full?k.d+'%':k.n+'/'+b.cau.length); e.setAttribute('aria-label',full?'Trung bình '+k.d+' phần trăm':'Đã nói '+k.n+' trên '+b.cau.length+' câu'); x.append(e); } d.append(x); }); });
