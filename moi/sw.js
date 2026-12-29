@@ -9,6 +9,7 @@ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('push',e=>e.waitUntil((async()=>{
   let t={}; try{ const r=await (await caches.open('hey-hoc')).match('trangthai'); if(r) t=await r.json(); }catch{}
   const d=new Date(), nay=[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'), c=CAU[t.meo]||CAU.felicia, muc=t.muc||10, p=t.ngay===nay?t.phut||0:0;
+  try{ await (await caches.open('hey-hoc')).put('nhan',new Response(JSON.stringify({t:Date.now()}))); }catch{} // lets Settings say that it works
   await self.registration.showNotification(c.ten,{body:p>=muc?c.du(muc):c.chua(p,muc),tag:'nhac',icon:'icon-192.png'}); // always show one: iPhone turns the permission off for silent pushes
 })()));
 self.addEventListener('notificationclick',e=>{ e.notification.close(); e.waitUntil((async()=>{ const l=await self.clients.matchAll({type:'window',includeUncontrolled:true}); for(const w of l) if('focus' in w) return w.focus(); return self.clients.openWindow('./'); })()); });

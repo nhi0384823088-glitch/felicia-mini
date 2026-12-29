@@ -1,7 +1,7 @@
 // Sends one daily push to the phone. NHAC_HOC (repository secret) = base64url JSON {s: push subscription, k: {x,y,d}} made by the app. Nothing from it is ever printed.
 import { createCipheriv, createECDH, createHmac, createPrivateKey, randomBytes, sign } from 'node:crypto';
 const b = t => Buffer.from(t, 'base64url'), code = (process.env.NHAC_HOC || '').trim();
-if (!code) { console.log('NHAC_HOC is not set yet, nothing to send.'); process.exit(0); }
+if (!code) { console.log("NHAC_HOC is not set yet, nothing to send."); process.exit(process.env.GIO ? 0 : 1); } // a hand-started test should show red
 let s, k; try { ({ s, k } = JSON.parse(b(code).toString())); if (!s.endpoint || !k.d) throw 0; } catch { console.error('NHAC_HOC cannot be read. Copy the code from the app again.'); process.exit(1); }
 const url = new URL(s.endpoint); if (url.protocol !== 'https:' && !process.env.THU) { console.error('Bad endpoint.'); process.exit(1); }
 if (process.env.GIO) { // wait for the exact time (Vietnam, UTC+7); GitHub starts scheduled jobs early here and often late

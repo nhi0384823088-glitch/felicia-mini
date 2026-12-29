@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="manifest" href="app.webmanifest?v=49">
-<link rel="apple-touch-icon" href="icon-180.png?v=49">
-<link rel="icon" type="image/png" href="icon-192.png?v=49">
+<link rel="manifest" href="app.webmanifest?v=50">
+<link rel="apple-touch-icon" href="icon-180.png?v=50">
+<link rel="icon" type="image/png" href="icon-192.png?v=50">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hey Feli">
@@ -708,7 +708,7 @@ h2{color:var(--ink);text-shadow:none}
 
 .ngoi{display:block;margin-top:3px;font-size:15px;font-weight:600;color:#5b4a3c}
 
-#tbBat,.tbnut>*{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:1px solid transparent;border-image:var(--cam)!important;background:none;padding:4px 14px 8px;font:800 18px Grandstander,system-ui,sans-serif;color:var(--ink)!important;text-decoration:none;text-align:center}#tbBat[hidden]{display:none}.tbnut{display:flex;gap:10px;margin:10px 0}.tbnut>*{flex:1}#tbMsg:empty{display:none}#tbMa .note b{color:var(--ink)}
+#tbBat,.tbn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:1px solid transparent;border-image:var(--cam)!important;background:none;padding:4px 14px 8px;font:800 18px Grandstander,system-ui,sans-serif;color:var(--ink)!important;text-decoration:none;text-align:center}#tbBat[hidden]{display:none}.tbn{margin:2px 0 14px}#tbXong{font-weight:700;color:#2f5d3a}#tbMsg:empty{display:none}#tbMa .note b{color:var(--ink)}
 #tbBat.nho{border-image:none!important;border:0;min-height:44px;font-size:15px;font-weight:600;text-decoration:underline;color:#2f5a7a!important;padding:4px}
 </style>
 </head>
@@ -717,11 +717,11 @@ h2{color:var(--ink);text-shadow:none}
 <div id="cho" role="status" aria-label="Hey Feli đang mở"><div class="canh"><img src="anh/voto.webp" alt="" width="848" height="432"></div><img class="ten" src="anh/hey.webp" alt="Hey Feli"><p class="loi">Nói tiếng Anh với Feli</p><p class="cau">Chờ chút nha<span class="thanh"><i></i></span></p></div>
 <script>{ const c=document.getElementById('cho'), t0=Date.now();
  if(/thi\.html/.test(document.referrer)) c.remove(); // coming back from the tense page: the app is already open
- else { const bar=c.querySelector('i'), L=[innerWidth<860?'cho.webp':'chow.webp','voto.webp',innerWidth<860?'s-home.webp':'s-wide.webp','felicia-nam.webp?v=49','hey.webp','n-cam.webp','n-kem.webp','n-lam.webp','n-nang.webp','nav.webp','felicia-do.webp?v=49','felicia-mat.webp?v=49','felicia-vui.webp?v=49','felicia-gian.webp?v=49']; let n=0;
+ else { const bar=c.querySelector('i'), L=[innerWidth<860?'cho.webp':'chow.webp','voto.webp',innerWidth<860?'s-home.webp':'s-wide.webp','felicia-nam.webp?v=50','hey.webp','n-cam.webp','n-kem.webp','n-lam.webp','n-nang.webp','nav.webp','felicia-do.webp?v=50','felicia-mat.webp?v=50','felicia-vui.webp?v=50','felicia-gian.webp?v=50']; let n=0;
   const step=()=>{ n++; bar.style.width=Math.min(94,8+n/L.length*86)+'%'; }; const all=Promise.all(L.map(f=>new Promise(k=>{ const i=new Image(); i.onload=i.onerror=()=>{ step(); k(); }; i.src='anh/'+f; })));
   const go=()=>{ if(c.classList.contains('di')) return; bar.style.width='100%'; setTimeout(()=>{ c.classList.add('di'); setTimeout(()=>c.remove(),450); },260); };
   Promise.all([all,new Promise(k=>window.HEYOPEN=k),new Promise(k=>setTimeout(k,2000))]).then(go); setTimeout(go,8000); } }</script>
-<script>{ const V=49, xem=async lan=>{ try{ const t=await (await fetch('v.txt?t='+Date.now(),{cache:'no-store'})).text(), n=parseInt(t,10); if(!(n>V)||sessionStorage.heyup==n) return;
+<script>{ const V=50, xem=async lan=>{ try{ const t=await (await fetch('v.txt?t='+Date.now(),{cache:'no-store'})).text(), n=parseInt(t,10); if(!(n>V)||sessionStorage.heyup==n) return;
  const ban=document.querySelector('input:focus,textarea:focus')||[...document.querySelectorAll('#draft,#drIn')].some(x=>x.value); if(lan>0&&ban) return; sessionStorage.heyup=n; location.replace('./?v='+n+location.hash); }catch{} }; xem(0); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) xem(1); }); }</script>
 <i id="mep" aria-hidden="true"></i><div class="app">
 <header>
@@ -782,7 +782,7 @@ h2{color:var(--ink);text-shadow:none}
     <div class="replybar" id="replyBar" hidden><span class="rbl"><svg class="rbi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9363e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9,5 L4,10 L9,15 M4,10 H15 q5,0 5,5 v4"/></svg> Đang trả lời <b id="replyWho"></b></span><span id="replyTxt" class="rbt"></span><button type="button" id="replyX" aria-label="Bỏ trả lời">✕</button></div>
     <form class="composer" id="composer">
       <button type="button" class="mic" id="btnMic" aria-label="Bấm để nói" hidden>
-        <img src="anh/nav-mic.svg?v=49" width="42" height="42" alt="">
+        <img src="anh/nav-mic.svg?v=50" width="42" height="42" alt="">
       </button>
       <textarea id="draft" rows="1" placeholder="Nói hoặc gõ ở đây…" aria-label="Câu của bạn"></textarea>
       <button class="primary send" id="btnSend">Gửi</button>
@@ -795,7 +795,7 @@ h2{color:var(--ink);text-shadow:none}
   <main>
     <div class="backrow"><button type="button" class="backbtn">◂ Về sảnh</button></div>
     <h2>Sổ tay của bé</h2>
-    <div id="ngu" aria-hidden="true"><img src="anh/felicia-ngu.webp?v=49" alt=""></div>
+    <div id="ngu" aria-hidden="true"><img src="anh/felicia-ngu.webp?v=50" alt=""></div>
     <div class="row" style="margin-top:0"><button class="primary" id="btnReview">Ôn bài</button><button id="btnVocab" type="button">Từ bé đã lưu (<span id="vbN">0</span>)</button></div>
     <div class="card"><h3>Lỗi hay sai</h3><p class="note">Câu bé từng nói sai và cách nói đúng. Số màu đỏ là số lần sai. Bấm vào để coi cách đọc, nghĩa và ví dụ.</p><div id="mistakeList" class="grid"></div></div>
     <div class="card"><h3>Từ và cụm từ</h3><p class="note">Thử nhớ nghĩa trước, rồi bấm vào để coi cách đọc, nghĩa và ví dụ.</p><div id="wordList" class="grid"></div></div>
@@ -815,7 +815,7 @@ h2{color:var(--ink);text-shadow:none}
     <div id="drPlay" hidden>
       <div class="drbar"><button type="button" id="drBack">◂ Chủ đề</button><b id="drName"></b><button type="button" class="musb" aria-label="Nhạc nền"></button><span id="drScore"></span></div>
       <div id="drAv"></div><div class="tobai"><div class="drq"><small id="drLbl"></small><p id="drVi" aria-live="polite"></p></div>
-      <form id="drForm"><button type="button" class="mic" id="drMic" aria-label="Bấm để nói tiếng Anh"><img src="anh/nav-mic.svg?v=49" width="42" height="42" alt=""></button><textarea id="drIn" rows="2" lang="en" autocapitalize="sentences" aria-label="Câu tiếng Anh của bé" placeholder="Gõ tiếng Anh ở đây…"></textarea><button type="submit" id="drGo">Chấm</button></form>
+      <form id="drForm"><button type="button" class="mic" id="drMic" aria-label="Bấm để nói tiếng Anh"><img src="anh/nav-mic.svg?v=50" width="42" height="42" alt=""></button><textarea id="drIn" rows="2" lang="en" autocapitalize="sentences" aria-label="Câu tiếng Anh của bé" placeholder="Gõ tiếng Anh ở đây…"></textarea><button type="submit" id="drGo">Chấm</button></form>
       <div class="drmore" id="drMore"><button type="button" id="drHint">Gợi ý</button><button type="button" id="drSkip">Bỏ qua câu này</button><span id="drHintT"></span></div>
       <div id="drRes" aria-live="polite"></div></div>
     </div>
@@ -854,10 +854,12 @@ h2{color:var(--ink);text-shadow:none}
       <div class="scard" style="--band:#f5c518" id="tbCard"><h3>Nhắc học mỗi ngày</h3>
         <p class="note" id="tbNoi">20 giờ mỗi ngày mèo gửi thông báo. Chưa học đủ phút thì mèo réo, học đủ rồi thì mèo khen.</p>
         <div id="tbMa" hidden>
-          <p class="note"><b>Còn một bước nữa, chỉ làm một lần:</b></p>
-          <p class="note">1. Bấm Chép mã.<br>2. Bấm Mở GitHub, đăng nhập nếu được hỏi.<br>3. Ô Name ghi <b>NHAC_HOC</b>, ô Secret dán mã vừa chép, rồi bấm Add secret.</p>
-          <div class="tbnut"><button type="button" id="tbChep">Chép mã</button><a id="tbGit" href="https://github.com/nhi0384823088-glitch/felicia-mini/settings/secrets/actions/new" target="_blank" rel="noopener">Mở GitHub</a></div>
-          <p class="note">Mã này chỉ dán vào GitHub, đừng gửi cho ai hay dán vào khung chat.</p></div>
+          <p class="note"><b>Còn 3 bước nữa, chỉ làm một lần:</b></p>
+          <p class="note">1. Chép mã của máy này:</p><button type="button" id="tbChep" class="tbn">Chép mã</button>
+          <p class="note">2. Mở GitHub, đăng nhập nếu được hỏi. Ô <b>Name</b> ghi <b>NHAC_HOC</b>, ô <b>Secret</b> thì giữ tay rồi chọn Dán, xong bấm <b>Add secret</b>:</p><a id="tbGit" class="tbn" href="https://github.com/nhi0384823088-glitch/felicia-mini/settings/secrets/actions/new" target="_blank" rel="noopener">Mở GitHub</a>
+          <p class="note">3. Gửi thử: ở trang mở ra, bấm <b>Run workflow</b> hai lần, đợi chừng một phút:</p><a class="tbn" href="https://github.com/nhi0384823088-glitch/felicia-mini/actions/workflows/nhac.yml" target="_blank" rel="noopener">Gửi thử</a>
+          <p class="note">Mã chỉ dán vào GitHub, đừng gửi cho ai hay dán vào khung chat.</p></div>
+        <p class="note" id="tbXong" hidden></p>
         <button type="button" id="tbBat">Bật thông báo</button>
         <p class="note" id="tbMsg" role="status"></p>
       </div>
@@ -895,7 +897,7 @@ h2{color:var(--ink);text-shadow:none}
     </details>
   </main>
 </section>
-<button type="button" id="vbFab" class="vbfab" aria-label="Mở sổ từ vựng" hidden><img src="anh/ic-sotay.webp?v=49" width="44" height="44" alt=""><span id="vbCount">0</span></button>
+<button type="button" id="vbFab" class="vbfab" aria-label="Mở sổ từ vựng" hidden><img src="anh/ic-sotay.webp?v=50" width="44" height="44" alt=""><span id="vbCount">0</span></button>
 <div id="vbPop" class="vbpop" role="dialog" aria-label="Cách đọc và lưu từ" hidden><div class="vbq"><b id="vbWord"></b></div><p class="ipa" id="vbIpa" lang="en-GB" hidden></p><div class="vbread"><span>Đọc là: <b id="vbRead" aria-live="polite"></b></span><button type="button" id="vbSay" class="vbspk sm" aria-label="Nghe đọc"></button></div><p class="vbmean">Nghĩa là: <b id="vbMean" aria-live="polite"></b></p><p class="vbmore" id="vbMore">Chạm thêm từ khác để coi cả cụm.</p><div class="vbrow"><button type="button" id="vbYes">Lưu ✎</button><button type="button" id="vbAll">Cả câu</button><button type="button" id="vbNo">Thôi</button></div></div>
 <div id="ntBox" class="ntbox" hidden><div class="ntbook side" role="dialog" aria-modal="true" aria-labelledby="ntWord"><i class="ntrib" aria-hidden="true"></i><button type="button" id="ntClose" aria-label="Đóng">✕</button><div class="ntpage" id="ntPage"><div class="ntcard">
  <h3 id="ntWord"></h3><p class="ipa" id="ntIpa" lang="en-GB" hidden></p><p id="ntWrong" class="ntwrong" hidden></p>
@@ -910,11 +912,11 @@ h2{color:var(--ink);text-shadow:none}
  <div id="vbList" class="vblist"></div>
 </div></div>
 <nav class="tabs" aria-label="Các trang">
-  <a href="#notes" data-v="notes"><img class="n0" src="anh/ic-sotay.webp?v=49" width="28" height="28" alt=""><img class="n1" src="anh/ic-sotay.webp?v=49" width="28" height="28" alt="">Sổ tay</a>
-  <a href="#drill" data-v="drill"><img class="n0" src="anh/ic-dich.webp?v=49" width="28" height="28" alt=""><img class="n1" src="anh/ic-dich.webp?v=49" width="28" height="28" alt="">Dịch câu</a>
-  <a href="#chat" data-v="chat"><img class="n0" src="anh/ic-noi.webp?v=49" width="28" height="28" alt=""><img class="n1" src="anh/ic-noi.webp?v=49" width="28" height="28" alt="">Nói</a>
-  <a href="#thi" data-v="thi"><img class="n0" src="anh/ic-thi.webp?v=49" width="28" height="28" alt=""><img class="n1" src="anh/ic-thi.webp?v=49" width="28" height="28" alt="">Các thì</a>
-  <a href="#settings" data-v="settings"><img class="n0" src="anh/ic-caidat.webp?v=49" width="28" height="28" alt=""><img class="n1" src="anh/ic-caidat.webp?v=49" width="28" height="28" alt="">Cài đặt</a>
+  <a href="#notes" data-v="notes"><img class="n0" src="anh/ic-sotay.webp?v=50" width="28" height="28" alt=""><img class="n1" src="anh/ic-sotay.webp?v=50" width="28" height="28" alt="">Sổ tay</a>
+  <a href="#drill" data-v="drill"><img class="n0" src="anh/ic-dich.webp?v=50" width="28" height="28" alt=""><img class="n1" src="anh/ic-dich.webp?v=50" width="28" height="28" alt="">Dịch câu</a>
+  <a href="#chat" data-v="chat"><img class="n0" src="anh/ic-noi.webp?v=50" width="28" height="28" alt=""><img class="n1" src="anh/ic-noi.webp?v=50" width="28" height="28" alt="">Nói</a>
+  <a href="#thi" data-v="thi"><img class="n0" src="anh/ic-thi.webp?v=50" width="28" height="28" alt=""><img class="n1" src="anh/ic-thi.webp?v=50" width="28" height="28" alt="">Các thì</a>
+  <a href="#settings" data-v="settings"><img class="n0" src="anh/ic-caidat.webp?v=50" width="28" height="28" alt=""><img class="n1" src="anh/ic-caidat.webp?v=50" width="28" height="28" alt="">Cài đặt</a>
 </nav>
 </div>
 
@@ -2833,7 +2835,7 @@ Personality: the cool, aloof "cold CEO" type (tổng tài lạnh lùng): calm, f
 };
 const C=()=>CH[S.char]||CH.felicia;
 const HAPPY_EYES='M56,66 l10,4 l-10,4 M104,66 l-10,4 l10,4', HAPPY_MOUTH='M72,80 q4,5 8,0 q4,5 8,0';
-const meo=(id,m)=>'anh/'+(CH[id]?id:'felicia')+'-'+m+'.webp?v=49';
+const meo=(id,m)=>'anh/'+(CH[id]?id:'felicia')+'-'+m+'.webp?v=50';
 function avatar(id,size,live,m){ const c=CH[id]||CH.felicia; m=m||(size<=74&&!live?'mat':'do'); return `<img ${live?'id="felicia" ':''}class="meo" src="${meo(id,m)}" width="${size}" height="${Math.round(size*1.07)}" alt="${c.name}">`; }
 function normDay(d){
   if(d.messages){ d.chats={felicia:d.messages.map(m=>m.r==='ai'?{...m,c:'felicia'}:m)}; delete d.messages; }
@@ -3006,11 +3008,11 @@ const studyDays=()=>Object.values(days).filter(d=>d.turns>0).length;
 const unlocked=k=>DEMO_ALL||studyDays()>=(UNLOCK[k]||0);
 const MODE_IC={daily:'c_doisong',food:'c_an',heart:'c_camxuc',fight:'c_cai',sulk:'c_gianhon',love:'c_yeu',free:'c_tudo',review:'c_hoc',major:'c_ship'};
 /* topic pictures */
-const CD=k=>n=>`<img class="cd" src="anh/ic-${k}.webp?v=49" width="${n}" height="${n}" alt="">`;
+const CD=k=>n=>`<img class="cd" src="anh/ic-${k}.webp?v=50" width="${n}" height="${n}" alt="">`;
 ['loi','yeu','an','doisong','dulich','muasam','dilam','camxuc','cai','ship','hoc','khoe','gianhon','tudo','tron'].forEach(k=>{ I['c_'+k]=CD(k); });
 I.box=n=>`<svg width="${n}" height="${n}" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a2622" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round"><path d="M3,12 h25 v22 h-25z" fill="#fbe27a"/><path d="M28,19 h9 l7,8 v7 h-16z" fill="#cfe4f5"/><path d="M33,19 v8 h11" fill="none"/><path d="M9,18 v10 M15.500,18 v10 M22,18 v10" fill="none"/><circle cx="12" cy="36" r="4.500" fill="#fff"/><circle cx="36" cy="36" r="4.500" fill="#fff"/></g></svg>`;
-['fire','star','book','fish','blob','heart','sun','cup','bolt','box','cat','gift','ice','bay','dau'].forEach(k=>{ I[k]=n=>`<img src="anh/m-${k}.svg?v=49" width="${n}" height="${n}" alt="">`; });
-const LOCK='<img src="anh/m-lock.svg?v=49" width="30" height="30" alt="">';
+['fire','star','book','fish','blob','heart','sun','cup','bolt','box','cat','gift','ice','bay','dau'].forEach(k=>{ I[k]=n=>`<img src="anh/m-${k}.svg?v=50" width="${n}" height="${n}" alt="">`; });
+const LOCK='<img src="anh/m-lock.svg?v=50" width="30" height="30" alt="">';
 const WD=['CN','T2','T3','T4','T5','T6','T7'];
 let lobTab='', nagI=0, nagOverride='';
 function chainState(){
@@ -3044,7 +3046,7 @@ function renderProf(){ // the learner's page: a cat ID card with their real numb
     pfEdit=true; ed.textContent='Xong'; $('profMe').hidden=false;
     [['name','Tên',24,'Ví dụ: An'],['nghe','Nghề trên thẻ',16,'Con sen']].forEach(([k,l,n,ph],i)=>{ const o=el('input'); o.maxLength=n; o.value=S[k]||''; o.placeholder=ph; o.autocomplete='off'; o.dataset.k=k; o.setAttribute('aria-label',l); o.onkeydown=e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); ed.click(); } }; o.onchange=pfSave; dd[i].style.fontSize=''; dd[i].replaceChildren(o); });
     dd[0].firstChild.focus({preventScroll:true}); }), doi=btn('Đổi đào',next); ed.id='pfSua'; doi.id='pfDoi'; two.append(ed,doi);
-  const st=el('div','pfs giay'), talk=n=>'<img src="anh/m-talk.svg?v=49" width="'+n+'" height="'+n+'" alt="">'; [[I.fire,streak(),'ngày liền'],[I.book,studyDays(),'ngày đã học'],[talk,turns,'câu đã nói']].forEach(([ic,a,b])=>{ const d=el('div'); d.innerHTML=ic(34); d.append(el('b',null,String(a)),el('span',null,b)); st.append(d); });
+  const st=el('div','pfs giay'), talk=n=>'<img src="anh/m-talk.svg?v=50" width="'+n+'" height="'+n+'" alt="">'; [[I.fire,streak(),'ngày liền'],[I.book,studyDays(),'ngày đã học'],[talk,turns,'câu đã nói']].forEach(([ic,a,b])=>{ const d=el('div'); d.innerHTML=ic(34); d.append(el('b',null,String(a)),el('span',null,b)); st.append(d); });
   w.append(the,two); $('profTop').replaceChildren(nm,w);
   const card=el('div','pfc'), wk=el('div','tuan'), go2=btn('Vào học ngay',()=>{ lobClose(); go(); });
   for(let i=0;i<7;i++){ const ix=cs.start+i, d=idxDate(ix), ok=i<cs.n, ice=ok&&(S.frozen||[]).includes(d), s=el('span',ok?'':'cho'); s.innerHTML=ice?I.ice(34):I.star(34); s.append(el('small',null,WD[new Date(ix*864e5).getUTCDay()])); wk.append(s); }
@@ -3099,7 +3101,7 @@ function renderHero(){
     b.append(sp, el('small',null,WD[new Date(ix*864e5).getUTCDay()])); dts.append(b); }
   ch.append(dts);
   $('lobTitle').textContent=LOBT[lobTab]||'';
-  $('iProf').firstElementChild.innerHTML='<img src="anh/ic-hs-'+S.char+'.webp?v=49" width="44" height="45" alt="">'; $('iChar').firstElementChild.innerHTML='<img src="anh/ic-doi.webp?v=49" width="44" height="44" alt="">'; $('iProf').setAttribute('aria-label','Hồ sơ của bé'); $('pProf').hidden=lobTab!=='prof'; $('lobSheet').classList.toggle('prof',lobTab==='prof'); if(lobTab==='prof') renderProf();
+  $('iProf').firstElementChild.innerHTML='<img src="anh/ic-hs-'+S.char+'.webp?v=50" width="44" height="45" alt="">'; $('iChar').firstElementChild.innerHTML='<img src="anh/ic-doi.webp?v=50" width="44" height="44" alt="">'; $('iProf').setAttribute('aria-label','Hồ sơ của bé'); $('pProf').hidden=lobTab!=='prof'; $('lobSheet').classList.toggle('prof',lobTab==='prof'); if(lobTab==='prof') renderProf();
   $('pChars').hidden=lobTab!=='chars'; $('pTopics').hidden=lobTab!=='topics'; $('pStreak').hidden=lobTab!=='streak';
   $('charDesc').textContent=c.name+': '+c.desc;
   const chs=$('chars'); chs.replaceChildren();
@@ -3309,7 +3311,7 @@ function tbGhi(){ if(!day||!('caches' in window)||!local.get('thongbao')) return
 const tb64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const tbDuoc=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 function tbVe(t){
-  const o=local.get('thongbao'), ok=tbDuoc(), on=!!o&&ok&&Notification.permission==='granted'; $('tbBat').hidden=!ok; $('tbBat').textContent=on?'Làm lại từ đầu (phải dán mã mới)':'Bật thông báo'; $('tbBat').classList.toggle('nho',on); $('tbMa').hidden=!on;
+  const o=local.get('thongbao'), ok=tbDuoc(), on=!!o&&ok&&Notification.permission==='granted'; $('tbBat').hidden=!ok; $('tbBat').textContent=on?'Làm lại từ đầu (phải dán mã mới)':'Bật thông báo'; $('tbBat').classList.toggle('nho',on); $('tbMa').hidden=!on; $('tbXong').hidden=true; if(on) caches.open('hey-hoc').then(c=>c.match('nhan')).then(x=>x&&x.json()).then(x=>{ if(!x||x.t<(o.luc||0)) return; const d=new Date(x.t), z=n=>String(n).padStart(2,'0'); $('tbMa').hidden=true; $('tbXong').hidden=false; $('tbXong').textContent='Xong hết rồi! Mèo nhắn lần gần nhất lúc '+z(d.getHours())+':'+z(d.getMinutes())+' ngày '+d.getDate()+'/'+(d.getMonth()+1)+'.'; }).catch(()=>{});
   $('tbMsg').textContent=t||(!ok?'Trên iPhone, bé mở app từ icon ngoài màn hình chính mới bật được. Chưa có icon thì bấm nút Chia sẻ của Safari, chọn Thêm vào MH chính.':Notification.permission==='denied'?'Thông báo đang bị chặn. Bé vào Cài đặt của điện thoại, mục Thông báo, chọn Hey Feli rồi cho phép.':'');
 }
 $('tbBat').onclick=async()=>{ const b=$('tbBat'); if(b.disabled) return; b.disabled=true;
@@ -3319,11 +3321,12 @@ $('tbBat').onclick=async()=>{ const b=$('tbBat'); if(b.disabled) return; b.disab
     const cu=await reg.pushManager.getSubscription(); if(cu) await cu.unsubscribe();
     const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']), pub=await crypto.subtle.exportKey('raw',k.publicKey), jwk=await crypto.subtle.exportKey('jwk',k.privateKey);
     const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:new Uint8Array(pub)});
-    local.set('thongbao',{ma:tb64(new TextEncoder().encode(JSON.stringify({s:sub.toJSON(),k:{x:jwk.x,y:jwk.y,d:jwk.d}})))}); tbGhi();
-    await reg.showNotification('Hey Feli',{body:'Thông báo tới được máy bé rồi nè. Làm nốt bước dán mã nha.',tag:'nhac'}).catch(()=>{}); tbVe();
+    local.set('thongbao',{luc:Date.now(),ma:tb64(new TextEncoder().encode(JSON.stringify({s:sub.toJSON(),k:{x:jwk.x,y:jwk.y,d:jwk.d}})))}); tbGhi();
+    await reg.showNotification('Hey Feli',{body:'Thông báo tới được máy bé rồi nè. Làm nốt 3 bước trong Cài đặt nha.',tag:'nhac'}).catch(()=>{}); tbVe();
   }catch(e){ console.warn('push',e); tbVe('Chưa bật được. Bé kiểm tra mạng rồi bấm lại nha.'); }
   finally{ b.disabled=false; } };
-$('tbChep').onclick=async()=>{ const o=local.get('thongbao'); if(!o) return; try{ await navigator.clipboard.writeText(o.ma); $('tbMsg').textContent='Chép rồi, giờ bấm Mở GitHub.'; }catch{ $('tbMsg').textContent='Máy không cho chép. Bé bấm lại lần nữa nha.'; } };
+$('tbChep').onclick=async()=>{ const o=local.get('thongbao'); if(!o) return; try{ await navigator.clipboard.writeText(o.ma); $('tbChep').textContent='✓ Đã chép, qua bước 2'; }catch{ $('tbChep').textContent='Chưa chép được, bấm lại nha'; } setTimeout(()=>{ $('tbChep').textContent='Chép mã'; },20000); };
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&local.get('thongbao')) tbVe(); });
 function tickStudy(){
   const now=Date.now();
   day.seconds += day.last ? Math.min(180,Math.max(0,(now-day.last)/1000)) : 20;
@@ -3464,7 +3467,7 @@ let thiF=null;
 function thiMo(on){
   if(!on){ if(thiF){ thiF.remove(); thiF=null; vbRender(); musTick(); } return; }
   if(thiF) return; hush();
-  const f=thiF=document.createElement('iframe'); f.id='thi'; f.title='Các thì'; f.src='thi.html?v=49'; f.onload=()=>{ const g=getComputedStyle($('mep')), d=f.contentDocument; if(d){ d.documentElement.style.setProperty('--at',g.paddingTop); d.documentElement.style.setProperty('--ab',g.paddingBottom); } f.className='on'; f.focus(); };
+  const f=thiF=document.createElement('iframe'); f.id='thi'; f.title='Các thì'; f.src='thi.html?v=50'; f.onload=()=>{ const g=getComputedStyle($('mep')), d=f.contentDocument; if(d){ d.documentElement.style.setProperty('--at',g.paddingTop); d.documentElement.style.setProperty('--ab',g.paddingBottom); } f.className='on'; f.focus(); };
   document.body.append(f);
 }
 const thiNoi=()=>{ try{ return !!(thiF&&thiF.contentWindow.dangNoi&&thiF.contentWindow.dangNoi()); }catch{ return false; } };
@@ -3504,7 +3507,7 @@ document.querySelectorAll('.backbtn').forEach(b=>b.onclick=()=>{ location.hash='
 $('btnGo').onclick=go; $('btnBack').onclick=()=>{ location.hash='chat'; }; $('btnHint').onclick=hint; $('btnRecap').onclick=recap;
 $('btnReview').onclick=()=>{ day.mode='review'; go(); };
 
-const SPK='<img src="anh/nav-loa.svg?v=49" width="34" height="34" alt="">';
+const SPK='<img src="anh/nav-loa.svg?v=50" width="34" height="34" alt="">';
 function spkBtn(fn){ const b=btn('',fn); b.innerHTML=SPK; return b; }
 /* ---------- personal vocab notebook ---------- */
 const cleanW=t=>String(t||'').replace(/^[^A-Za-z']+|[^A-Za-z']+$/g,'');
@@ -3997,7 +4000,7 @@ function musWake(){ // browsers only allow sound after a tap
 }
 addEventListener('click',()=>setTimeout(musWake,0),true); addEventListener('touchend',musWake,true); addEventListener('keydown',musWake,true); document.addEventListener('visibilitychange',musTick);
 addEventListener('click',()=>{ if(mCtx&&mCtx.state!=='running'&&musWant()) mCtx.resume().catch(()=>{}); else if(!mCtx) musWake(); },true);
-const NOTE=on=>'<img src="anh/ic-nhac'+(on?1:0)+'.webp?v=49" width="24" height="24" alt="">';
+const NOTE=on=>'<img src="anh/ic-nhac'+(on?1:0)+'.webp?v=50" width="24" height="24" alt="">';
 function musSet(p){ S.music={...mus(),...p}; store.saveProfile(); musUI(); musWake(); musTick(); }
 function musUI(){
   const m=mus(); document.querySelectorAll('.musb').forEach(b=>{ b.innerHTML=NOTE(m.on); b.setAttribute('aria-pressed',String(m.on)); b.setAttribute('aria-label',m.on?'Tắt nhạc nền':'Bật nhạc nền'); b.hidden=!AC||!OAC; });
