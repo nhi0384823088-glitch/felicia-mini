@@ -45,13 +45,13 @@ main{max-width:560px;margin:0 auto;padding:calc(14px + var(--at)) 14px 20px;disp
 .nav a{position:relative;flex:1 1 0;max-width:128px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;color:#fbf5e8;text-decoration:none;font-size:13.5px;font-weight:700;line-height:1.3;white-space:nowrap}
 .nav img{position:relative;width:44px;height:44px;object-fit:contain}.nav a[aria-current] img{width:54px;height:54px;margin-bottom:4px}.nav a[aria-current]::before{content:'';position:absolute;bottom:17px;left:50%;width:66px;height:66px;margin-left:-33px;background:url(anh/dem2.webp) center/100% 100% no-repeat}
 .hoc .nav{display:none}
-@media(max-width:430px){.nav a{font-size:12px}.nav img{width:40px;height:40px}}
+@media(max-width:430px){.nav a{font-size:12px}.nav a[aria-current]{flex-grow:1.25}.nav img{width:40px;height:40px}.nav a[aria-current]::before{width:62px;height:62px;margin-left:-31px}}@media(max-width:350px){.nav a{font-size:10px}}
 @media(min-width:860px){.co-nav main{max-width:940px}.ds{grid-template-columns:1fr 1fr}.top{max-width:620px}.hoc main{max-width:640px}
 .foot{background:linear-gradient(transparent,#83735f 26%);border-radius:0 0 10px 10px}body::before{background-image:linear-gradient(rgba(246,235,207,.3),rgba(246,235,207,.3)),url(anh/s-wide.webp)}}
 @media(max-height:700px){.noi>img{width:62px;height:70px}.noi{min-height:70px}}
 </style></head><body class="co-nav">
 <main id="app"><p class="card">Đợi mèo lấy bài ra nha…</p></main>
 <nav class="nav" aria-label="Các trang">
-<a href="./#notes"><img src="anh/ic-sotay.webp" alt="">Sổ tay</a><a href="./#drill"><img src="anh/ic-dich.webp" alt="">Dịch câu</a><a href="./#chat"><img src="anh/ic-noi.webp" alt="">Nói</a><a href="shadow.html" aria-current="page"><img src="anh/ic-shadow.webp" alt="">Shadowing</a><a href="thi.html"><img src="anh/ic-thi.webp" alt="">Các thì</a><a href="./#settings"><img src="anh/ic-caidat.webp" alt="">Cài đặt</a>
+<a href="./#notes"><img src="anh/ic-sotay.webp" alt="">Sổ tay</a><a href="./#drill"><img src="anh/ic-dich.webp" alt="">Dịch câu</a><a href="./#chat"><img src="anh/ic-noi.webp" alt="">Nói</a><a href="shadow.html" aria-current="page"><img src="anh/ic-shadow.webp" alt="">Shadowing</a><a href="./#thi"><img src="anh/ic-thi.webp" alt="">Các thì</a><a href="./#settings"><img src="anh/ic-caidat.webp" alt="">Cài đặt</a>
 </nav>
 <script src="shadow.js?v=1"></script></body></html>
