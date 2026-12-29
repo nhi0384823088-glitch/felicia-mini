@@ -12,4 +12,5 @@ self.addEventListener('push',e=>e.waitUntil((async()=>{
   const d=new Date(), nay=[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'), c=CAU[t.meo]||CAU.felicia, muc=t.muc||10, p=t.ngay===nay?t.phut||0:0;
   await self.registration.showNotification(c.ten,{body:k==='chao'?'Bật xong rồi nè! Mỗi ngày tới giờ là có thông báo.':p>=muc?c.du(muc):c.chua(p,muc),tag:'nhac',icon:'icon-192.png'}); // always show one: iPhone turns the permission off for silent pushes
 })()));
-self.addEventListener('notificationclick',e=>{ e.notification.close(); e.waitUntil((async()=>{ const l=await self.clients.matchAll({type:'window',includeUncontrolled:true}); for(const w of l) if('focus' in w) return w.focus(); return self.clients.openWindow('./'); })()); });
+self.addEventListener('notificationclick',e=>{ e.notification.close(); e.waitUntil((async()=>{ try{ await (await caches.open('hey-hoc')).put('meo',new Response(JSON.stringify({t:Date.now()}))); }catch{} // the app meows when it sees this
+  const l=await self.clients.matchAll({type:'window',includeUncontrolled:true}); for(const w of l) if('focus' in w){ w.postMessage('meo'); return w.focus(); } return self.clients.openWindow('./'); })()); });

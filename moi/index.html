@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="manifest" href="app.webmanifest?v=52">
-<link rel="apple-touch-icon" href="icon-180.png?v=52">
-<link rel="icon" type="image/png" href="icon-192.png?v=52">
+<link rel="manifest" href="app.webmanifest?v=53">
+<link rel="apple-touch-icon" href="icon-180.png?v=53">
+<link rel="icon" type="image/png" href="icon-192.png?v=53">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hey Feli">
@@ -716,11 +716,11 @@ h2{color:var(--ink);text-shadow:none}
 <div id="cho" role="status" aria-label="Hey Feli đang mở"><div class="canh"><img src="anh/voto.webp" alt="" width="848" height="432"></div><img class="ten" src="anh/hey.webp" alt="Hey Feli"><p class="loi">Nói tiếng Anh với Feli</p><p class="cau">Chờ chút nha<span class="thanh"><i></i></span></p></div>
 <script>{ const c=document.getElementById('cho'), t0=Date.now();
  if(/thi\.html/.test(document.referrer)) c.remove(); // coming back from the tense page: the app is already open
- else { const bar=c.querySelector('i'), L=[innerWidth<860?'cho.webp':'chow.webp','voto.webp',innerWidth<860?'s-home.webp':'s-wide.webp','felicia-nam.webp?v=52','hey.webp','n-cam.webp','n-kem.webp','n-lam.webp','n-nang.webp','nav.webp','felicia-do.webp?v=52','felicia-mat.webp?v=52','felicia-vui.webp?v=52','felicia-gian.webp?v=52']; let n=0;
+ else { const bar=c.querySelector('i'), L=[innerWidth<860?'cho.webp':'chow.webp','voto.webp',innerWidth<860?'s-home.webp':'s-wide.webp','felicia-nam.webp?v=53','hey.webp','n-cam.webp','n-kem.webp','n-lam.webp','n-nang.webp','nav.webp','felicia-do.webp?v=53','felicia-mat.webp?v=53','felicia-vui.webp?v=53','felicia-gian.webp?v=53']; let n=0;
   const step=()=>{ n++; bar.style.width=Math.min(94,8+n/L.length*86)+'%'; }; const all=Promise.all(L.map(f=>new Promise(k=>{ const i=new Image(); i.onload=i.onerror=()=>{ step(); k(); }; i.src='anh/'+f; })));
   const go=()=>{ if(c.classList.contains('di')) return; bar.style.width='100%'; setTimeout(()=>{ c.classList.add('di'); setTimeout(()=>c.remove(),450); },260); };
   Promise.all([all,new Promise(k=>window.HEYOPEN=k),new Promise(k=>setTimeout(k,2000))]).then(go); setTimeout(go,8000); } }</script>
-<script>{ const V=52, xem=async lan=>{ try{ const t=await (await fetch('v.txt?t='+Date.now(),{cache:'no-store'})).text(), n=parseInt(t,10); if(!(n>V)||sessionStorage.heyup==n) return;
+<script>{ const V=53, xem=async lan=>{ try{ const t=await (await fetch('v.txt?t='+Date.now(),{cache:'no-store'})).text(), n=parseInt(t,10); if(!(n>V)||sessionStorage.heyup==n) return;
  const ban=document.querySelector('input:focus,textarea:focus')||[...document.querySelectorAll('#draft,#drIn')].some(x=>x.value); if(lan>0&&ban) return; sessionStorage.heyup=n; location.replace('./?v='+n+location.hash); }catch{} }; xem(0); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) xem(1); }); }</script>
 <i id="mep" aria-hidden="true"></i><div class="app">
 <header>
@@ -781,7 +781,7 @@ h2{color:var(--ink);text-shadow:none}
     <div class="replybar" id="replyBar" hidden><span class="rbl"><svg class="rbi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9363e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9,5 L4,10 L9,15 M4,10 H15 q5,0 5,5 v4"/></svg> Đang trả lời <b id="replyWho"></b></span><span id="replyTxt" class="rbt"></span><button type="button" id="replyX" aria-label="Bỏ trả lời">✕</button></div>
     <form class="composer" id="composer">
       <button type="button" class="mic" id="btnMic" aria-label="Bấm để nói" hidden>
-        <img src="anh/nav-mic.svg?v=52" width="42" height="42" alt="">
+        <img src="anh/nav-mic.svg?v=53" width="42" height="42" alt="">
       </button>
       <textarea id="draft" rows="1" placeholder="Nói hoặc gõ ở đây…" aria-label="Câu của bạn"></textarea>
       <button class="primary send" id="btnSend">Gửi</button>
@@ -794,7 +794,7 @@ h2{color:var(--ink);text-shadow:none}
   <main>
     <div class="backrow"><button type="button" class="backbtn">◂ Về sảnh</button></div>
     <h2>Sổ tay của bé</h2>
-    <div id="ngu" aria-hidden="true"><img src="anh/felicia-ngu.webp?v=52" alt=""></div>
+    <div id="ngu" aria-hidden="true"><img src="anh/felicia-ngu.webp?v=53" alt=""></div>
     <div class="row" style="margin-top:0"><button class="primary" id="btnReview">Ôn bài</button><button id="btnVocab" type="button">Từ bé đã lưu (<span id="vbN">0</span>)</button></div>
     <div class="card"><h3>Lỗi hay sai</h3><p class="note">Câu bé từng nói sai và cách nói đúng. Số màu đỏ là số lần sai. Bấm vào để coi cách đọc, nghĩa và ví dụ.</p><div id="mistakeList" class="grid"></div></div>
     <div class="card"><h3>Từ và cụm từ</h3><p class="note">Thử nhớ nghĩa trước, rồi bấm vào để coi cách đọc, nghĩa và ví dụ.</p><div id="wordList" class="grid"></div></div>
@@ -814,7 +814,7 @@ h2{color:var(--ink);text-shadow:none}
     <div id="drPlay" hidden>
       <div class="drbar"><button type="button" id="drBack">◂ Chủ đề</button><b id="drName"></b><button type="button" class="musb" aria-label="Nhạc nền"></button><span id="drScore"></span></div>
       <div id="drAv"></div><div class="tobai"><div class="drq"><small id="drLbl"></small><p id="drVi" aria-live="polite"></p></div>
-      <form id="drForm"><button type="button" class="mic" id="drMic" aria-label="Bấm để nói tiếng Anh"><img src="anh/nav-mic.svg?v=52" width="42" height="42" alt=""></button><textarea id="drIn" rows="2" lang="en" autocapitalize="sentences" aria-label="Câu tiếng Anh của bé" placeholder="Gõ tiếng Anh ở đây…"></textarea><button type="submit" id="drGo">Chấm</button></form>
+      <form id="drForm"><button type="button" class="mic" id="drMic" aria-label="Bấm để nói tiếng Anh"><img src="anh/nav-mic.svg?v=53" width="42" height="42" alt=""></button><textarea id="drIn" rows="2" lang="en" autocapitalize="sentences" aria-label="Câu tiếng Anh của bé" placeholder="Gõ tiếng Anh ở đây…"></textarea><button type="submit" id="drGo">Chấm</button></form>
       <div class="drmore" id="drMore"><button type="button" id="drHint">Gợi ý</button><button type="button" id="drSkip">Bỏ qua câu này</button><span id="drHintT"></span></div>
       <div id="drRes" aria-live="polite"></div></div>
     </div>
@@ -892,7 +892,7 @@ h2{color:var(--ink);text-shadow:none}
     </details>
   </main>
 </section>
-<button type="button" id="vbFab" class="vbfab" aria-label="Mở sổ từ vựng" hidden><img src="anh/ic-sotay.webp?v=52" width="44" height="44" alt=""><span id="vbCount">0</span></button>
+<button type="button" id="vbFab" class="vbfab" aria-label="Mở sổ từ vựng" hidden><img src="anh/ic-sotay.webp?v=53" width="44" height="44" alt=""><span id="vbCount">0</span></button>
 <div id="vbPop" class="vbpop" role="dialog" aria-label="Cách đọc và lưu từ" hidden><div class="vbq"><b id="vbWord"></b></div><p class="ipa" id="vbIpa" lang="en-GB" hidden></p><div class="vbread"><span>Đọc là: <b id="vbRead" aria-live="polite"></b></span><button type="button" id="vbSay" class="vbspk sm" aria-label="Nghe đọc"></button></div><p class="vbmean">Nghĩa là: <b id="vbMean" aria-live="polite"></b></p><p class="vbmore" id="vbMore">Chạm thêm từ khác để coi cả cụm.</p><div class="vbrow"><button type="button" id="vbYes">Lưu ✎</button><button type="button" id="vbAll">Cả câu</button><button type="button" id="vbNo">Thôi</button></div></div>
 <div id="ntBox" class="ntbox" hidden><div class="ntbook side" role="dialog" aria-modal="true" aria-labelledby="ntWord"><i class="ntrib" aria-hidden="true"></i><button type="button" id="ntClose" aria-label="Đóng">✕</button><div class="ntpage" id="ntPage"><div class="ntcard">
  <h3 id="ntWord"></h3><p class="ipa" id="ntIpa" lang="en-GB" hidden></p><p id="ntWrong" class="ntwrong" hidden></p>
@@ -907,11 +907,11 @@ h2{color:var(--ink);text-shadow:none}
  <div id="vbList" class="vblist"></div>
 </div></div>
 <nav class="tabs" aria-label="Các trang">
-  <a href="#notes" data-v="notes"><img class="n0" src="anh/ic-sotay.webp?v=52" width="28" height="28" alt=""><img class="n1" src="anh/ic-sotay.webp?v=52" width="28" height="28" alt="">Sổ tay</a>
-  <a href="#drill" data-v="drill"><img class="n0" src="anh/ic-dich.webp?v=52" width="28" height="28" alt=""><img class="n1" src="anh/ic-dich.webp?v=52" width="28" height="28" alt="">Dịch câu</a>
-  <a href="#chat" data-v="chat"><img class="n0" src="anh/ic-noi.webp?v=52" width="28" height="28" alt=""><img class="n1" src="anh/ic-noi.webp?v=52" width="28" height="28" alt="">Nói</a>
-  <a href="#thi" data-v="thi"><img class="n0" src="anh/ic-thi.webp?v=52" width="28" height="28" alt=""><img class="n1" src="anh/ic-thi.webp?v=52" width="28" height="28" alt="">Các thì</a>
-  <a href="#settings" data-v="settings"><img class="n0" src="anh/ic-caidat.webp?v=52" width="28" height="28" alt=""><img class="n1" src="anh/ic-caidat.webp?v=52" width="28" height="28" alt="">Cài đặt</a>
+  <a href="#notes" data-v="notes"><img class="n0" src="anh/ic-sotay.webp?v=53" width="28" height="28" alt=""><img class="n1" src="anh/ic-sotay.webp?v=53" width="28" height="28" alt="">Sổ tay</a>
+  <a href="#drill" data-v="drill"><img class="n0" src="anh/ic-dich.webp?v=53" width="28" height="28" alt=""><img class="n1" src="anh/ic-dich.webp?v=53" width="28" height="28" alt="">Dịch câu</a>
+  <a href="#chat" data-v="chat"><img class="n0" src="anh/ic-noi.webp?v=53" width="28" height="28" alt=""><img class="n1" src="anh/ic-noi.webp?v=53" width="28" height="28" alt="">Nói</a>
+  <a href="#thi" data-v="thi"><img class="n0" src="anh/ic-thi.webp?v=53" width="28" height="28" alt=""><img class="n1" src="anh/ic-thi.webp?v=53" width="28" height="28" alt="">Các thì</a>
+  <a href="#settings" data-v="settings"><img class="n0" src="anh/ic-caidat.webp?v=53" width="28" height="28" alt=""><img class="n1" src="anh/ic-caidat.webp?v=53" width="28" height="28" alt="">Cài đặt</a>
 </nav>
 </div>
 
@@ -2830,7 +2830,7 @@ Personality: the cool, aloof "cold CEO" type (tổng tài lạnh lùng): calm, f
 };
 const C=()=>CH[S.char]||CH.felicia;
 const HAPPY_EYES='M56,66 l10,4 l-10,4 M104,66 l-10,4 l10,4', HAPPY_MOUTH='M72,80 q4,5 8,0 q4,5 8,0';
-const meo=(id,m)=>'anh/'+(CH[id]?id:'felicia')+'-'+m+'.webp?v=52';
+const meo=(id,m)=>'anh/'+(CH[id]?id:'felicia')+'-'+m+'.webp?v=53';
 function avatar(id,size,live,m){ const c=CH[id]||CH.felicia; m=m||(size<=74&&!live?'mat':'do'); return `<img ${live?'id="felicia" ':''}class="meo" src="${meo(id,m)}" width="${size}" height="${Math.round(size*1.07)}" alt="${c.name}">`; }
 function normDay(d){
   if(d.messages){ d.chats={felicia:d.messages.map(m=>m.r==='ai'?{...m,c:'felicia'}:m)}; delete d.messages; }
@@ -3003,11 +3003,11 @@ const studyDays=()=>Object.values(days).filter(d=>d.turns>0).length;
 const unlocked=k=>DEMO_ALL||studyDays()>=(UNLOCK[k]||0);
 const MODE_IC={daily:'c_doisong',food:'c_an',heart:'c_camxuc',fight:'c_cai',sulk:'c_gianhon',love:'c_yeu',free:'c_tudo',review:'c_hoc',major:'c_ship'};
 /* topic pictures */
-const CD=k=>n=>`<img class="cd" src="anh/ic-${k}.webp?v=52" width="${n}" height="${n}" alt="">`;
+const CD=k=>n=>`<img class="cd" src="anh/ic-${k}.webp?v=53" width="${n}" height="${n}" alt="">`;
 ['loi','yeu','an','doisong','dulich','muasam','dilam','camxuc','cai','ship','hoc','khoe','gianhon','tudo','tron'].forEach(k=>{ I['c_'+k]=CD(k); });
 I.box=n=>`<svg width="${n}" height="${n}" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2a2622" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round"><path d="M3,12 h25 v22 h-25z" fill="#fbe27a"/><path d="M28,19 h9 l7,8 v7 h-16z" fill="#cfe4f5"/><path d="M33,19 v8 h11" fill="none"/><path d="M9,18 v10 M15.500,18 v10 M22,18 v10" fill="none"/><circle cx="12" cy="36" r="4.500" fill="#fff"/><circle cx="36" cy="36" r="4.500" fill="#fff"/></g></svg>`;
-['fire','star','book','fish','blob','heart','sun','cup','bolt','box','cat','gift','ice','bay','dau'].forEach(k=>{ I[k]=n=>`<img src="anh/m-${k}.svg?v=52" width="${n}" height="${n}" alt="">`; });
-const LOCK='<img src="anh/m-lock.svg?v=52" width="30" height="30" alt="">';
+['fire','star','book','fish','blob','heart','sun','cup','bolt','box','cat','gift','ice','bay','dau'].forEach(k=>{ I[k]=n=>`<img src="anh/m-${k}.svg?v=53" width="${n}" height="${n}" alt="">`; });
+const LOCK='<img src="anh/m-lock.svg?v=53" width="30" height="30" alt="">';
 const WD=['CN','T2','T3','T4','T5','T6','T7'];
 let lobTab='', nagI=0, nagOverride='';
 function chainState(){
@@ -3041,7 +3041,7 @@ function renderProf(){ // the learner's page: a cat ID card with their real numb
     pfEdit=true; ed.textContent='Xong'; $('profMe').hidden=false;
     [['name','Tên',24,'Ví dụ: An'],['nghe','Nghề trên thẻ',16,'Con sen']].forEach(([k,l,n,ph],i)=>{ const o=el('input'); o.maxLength=n; o.value=S[k]||''; o.placeholder=ph; o.autocomplete='off'; o.dataset.k=k; o.setAttribute('aria-label',l); o.onkeydown=e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); ed.click(); } }; o.onchange=pfSave; dd[i].style.fontSize=''; dd[i].replaceChildren(o); });
     dd[0].firstChild.focus({preventScroll:true}); }), doi=btn('Đổi đào',next); ed.id='pfSua'; doi.id='pfDoi'; two.append(ed,doi);
-  const st=el('div','pfs giay'), talk=n=>'<img src="anh/m-talk.svg?v=52" width="'+n+'" height="'+n+'" alt="">'; [[I.fire,streak(),'ngày liền'],[I.book,studyDays(),'ngày đã học'],[talk,turns,'câu đã nói']].forEach(([ic,a,b])=>{ const d=el('div'); d.innerHTML=ic(34); d.append(el('b',null,String(a)),el('span',null,b)); st.append(d); });
+  const st=el('div','pfs giay'), talk=n=>'<img src="anh/m-talk.svg?v=53" width="'+n+'" height="'+n+'" alt="">'; [[I.fire,streak(),'ngày liền'],[I.book,studyDays(),'ngày đã học'],[talk,turns,'câu đã nói']].forEach(([ic,a,b])=>{ const d=el('div'); d.innerHTML=ic(34); d.append(el('b',null,String(a)),el('span',null,b)); st.append(d); });
   w.append(the,two); $('profTop').replaceChildren(nm,w);
   const card=el('div','pfc'), wk=el('div','tuan'), go2=btn('Vào học ngay',()=>{ lobClose(); go(); });
   for(let i=0;i<7;i++){ const ix=cs.start+i, d=idxDate(ix), ok=i<cs.n, ice=ok&&(S.frozen||[]).includes(d), s=el('span',ok?'':'cho'); s.innerHTML=ice?I.ice(34):I.star(34); s.append(el('small',null,WD[new Date(ix*864e5).getUTCDay()])); wk.append(s); }
@@ -3096,7 +3096,7 @@ function renderHero(){
     b.append(sp, el('small',null,WD[new Date(ix*864e5).getUTCDay()])); dts.append(b); }
   ch.append(dts);
   $('lobTitle').textContent=LOBT[lobTab]||'';
-  $('iProf').firstElementChild.innerHTML='<img src="anh/ic-hs-'+S.char+'.webp?v=52" width="44" height="45" alt="">'; $('iChar').firstElementChild.innerHTML='<img src="anh/ic-doi.webp?v=52" width="44" height="44" alt="">'; $('iProf').setAttribute('aria-label','Hồ sơ của bé'); $('pProf').hidden=lobTab!=='prof'; $('lobSheet').classList.toggle('prof',lobTab==='prof'); if(lobTab==='prof') renderProf();
+  $('iProf').firstElementChild.innerHTML='<img src="anh/ic-hs-'+S.char+'.webp?v=53" width="44" height="45" alt="">'; $('iChar').firstElementChild.innerHTML='<img src="anh/ic-doi.webp?v=53" width="44" height="44" alt="">'; $('iProf').setAttribute('aria-label','Hồ sơ của bé'); $('pProf').hidden=lobTab!=='prof'; $('lobSheet').classList.toggle('prof',lobTab==='prof'); if(lobTab==='prof') renderProf();
   $('pChars').hidden=lobTab!=='chars'; $('pTopics').hidden=lobTab!=='topics'; $('pStreak').hidden=lobTab!=='streak';
   $('charDesc').textContent=c.name+': '+c.desc;
   const chs=$('chars'); chs.replaceChildren();
@@ -3330,6 +3330,17 @@ function tbLai(){ // phones renew the push address now and then, and people trav
   navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{ if(!s||s.endpoint!==o.e||o.o!==-new Date().getTimezoneOffset()||Date.now()-(o.t||0)>5*864e5) return tbNoi(o.g); }).catch(()=>{});
 }
 setTimeout(tbLai,6000);
+let meoBan=0;
+async function meoKeu(){
+  if(!AC||S.sfx===false||call||micOn||dr.mic) return; const k=['felicia','tao','ech','mun'].includes(S.char)?S.char:'felicia';
+  const f=await fetch('nhac/meo-'+k+'.mp3?v=1'); if(!f.ok) return; const a=await f.arrayBuffer(), het=Date.now()+6e4;
+  const keu=async()=>{ if(call||micOn||dr.mic) return true; if(!mCtx) musCtx(); const c=mCtx; await Promise.race([c.resume(),new Promise(r=>setTimeout(r,350))]).catch(()=>{}); if(c.state!=='running') return false;
+    const b=await new Promise((y,n)=>{ const p=c.decodeAudioData(a.slice(0),y,n); if(p&&p.catch) p.catch(n); }), n=c.createBufferSource(), g=c.createGain(); g.gain.value=.55; n.buffer=b; n.connect(g); g.connect(c.destination); n.start(c.currentTime+.02); return true; };
+  if(await keu().catch(()=>false)) return;
+  const cham=()=>{ removeEventListener('click',cham,true); if(Date.now()<het) keu().catch(()=>{}); }; addEventListener('click',cham,true); // the phone wants one touch before any sound
+}
+async function meoXem(){ if(document.hidden||Date.now()-meoBan<3000||!('caches' in window)||!tbCo()) return; try{ const c=await caches.open('hey-hoc'), r=await c.match('meo'); if(!r) return; meoBan=Date.now(); await c.delete('meo'); if(Date.now()-(await r.json()).t<9e4) await meoKeu(); }catch(e){ console.warn('meo',e); } }
+setTimeout(meoXem,900); document.addEventListener('visibilitychange',()=>setTimeout(meoXem,300)); if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ if(e.data==='meo') setTimeout(meoXem,100); });
 function tickStudy(){
   const now=Date.now();
   day.seconds += day.last ? Math.min(180,Math.max(0,(now-day.last)/1000)) : 20;
@@ -3470,7 +3481,7 @@ let thiF=null;
 function thiMo(on){
   if(!on){ if(thiF){ thiF.remove(); thiF=null; vbRender(); musTick(); } return; }
   if(thiF) return; hush();
-  const f=thiF=document.createElement('iframe'); f.id='thi'; f.title='Các thì'; f.src='thi.html?v=52'; f.onload=()=>{ const g=getComputedStyle($('mep')), d=f.contentDocument; if(d){ d.documentElement.style.setProperty('--at',g.paddingTop); d.documentElement.style.setProperty('--ab',g.paddingBottom); } f.className='on'; f.focus(); };
+  const f=thiF=document.createElement('iframe'); f.id='thi'; f.title='Các thì'; f.src='thi.html?v=53'; f.onload=()=>{ const g=getComputedStyle($('mep')), d=f.contentDocument; if(d){ d.documentElement.style.setProperty('--at',g.paddingTop); d.documentElement.style.setProperty('--ab',g.paddingBottom); } f.className='on'; f.focus(); };
   document.body.append(f);
 }
 const thiNoi=()=>{ try{ return !!(thiF&&thiF.contentWindow.dangNoi&&thiF.contentWindow.dangNoi()); }catch{ return false; } };
@@ -3510,7 +3521,7 @@ document.querySelectorAll('.backbtn').forEach(b=>b.onclick=()=>{ location.hash='
 $('btnGo').onclick=go; $('btnBack').onclick=()=>{ location.hash='chat'; }; $('btnHint').onclick=hint; $('btnRecap').onclick=recap;
 $('btnReview').onclick=()=>{ day.mode='review'; go(); };
 
-const SPK='<img src="anh/nav-loa.svg?v=52" width="34" height="34" alt="">';
+const SPK='<img src="anh/nav-loa.svg?v=53" width="34" height="34" alt="">';
 function spkBtn(fn){ const b=btn('',fn); b.innerHTML=SPK; return b; }
 /* ---------- personal vocab notebook ---------- */
 const cleanW=t=>String(t||'').replace(/^[^A-Za-z']+|[^A-Za-z']+$/g,'');
@@ -4003,7 +4014,7 @@ function musWake(){ // browsers only allow sound after a tap
 }
 addEventListener('click',()=>setTimeout(musWake,0),true); addEventListener('touchend',musWake,true); addEventListener('keydown',musWake,true); document.addEventListener('visibilitychange',musTick);
 addEventListener('click',()=>{ if(mCtx&&mCtx.state!=='running'&&musWant()) mCtx.resume().catch(()=>{}); else if(!mCtx) musWake(); },true);
-const NOTE=on=>'<img src="anh/ic-nhac'+(on?1:0)+'.webp?v=52" width="24" height="24" alt="">';
+const NOTE=on=>'<img src="anh/ic-nhac'+(on?1:0)+'.webp?v=53" width="24" height="24" alt="">';
 function musSet(p){ S.music={...mus(),...p}; store.saveProfile(); musUI(); musWake(); musTick(); }
 function musUI(){
   const m=mus(); document.querySelectorAll('.musb').forEach(b=>{ b.innerHTML=NOTE(m.on); b.setAttribute('aria-pressed',String(m.on)); b.setAttribute('aria-label',m.on?'Tắt nhạc nền':'Bật nhạc nền'); b.hidden=!AC||!OAC; });
