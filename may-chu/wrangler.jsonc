@@ -1,0 +1,10 @@
+{
+  "name": "hey-feli-nhac",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  // SQLite Durable Objects are part of the free plan; nothing else to set up
+  "durable_objects": { "bindings": [ { "name": "MAY", "class_name": "May" }, { "name": "KHOA", "class_name": "Khoa" } ] },
+  "migrations": [ { "tag": "v1", "new_sqlite_classes": ["May", "Khoa"] } ],
+  "vars": { "TRANG": "https://nhi0384823088-glitch.github.io" }
+}
